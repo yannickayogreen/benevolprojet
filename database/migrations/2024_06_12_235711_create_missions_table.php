@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('missions', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('structureId');
+            $table->unsignedBigInteger('categorieId');
+            $table->json('reference');
+            $table->text('description');
+            $table->string('lieu');
+            $table->timestamp('date_debut');
+            $table->timestamp('date_fin')->nullable();
+            $table->integer('effectif');
+            $table->json('conditions');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('missions');
+    }
+};
