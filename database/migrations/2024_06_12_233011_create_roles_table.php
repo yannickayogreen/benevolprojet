@@ -18,11 +18,13 @@ return new class extends Migration
             $table->timestamps();
         });
         DB::table('roles')->insert([
-            ['nom'=>'administrateur'],
-            ['nom'=>'enroleur'],
-            ['nom'=>'benevole'],
-            ['nom'=>'benevole_chef'],
-            ['nom'=>'ministre'],
+            ['nom'=>'OSCN_administrateur'],
+            ['nom'=>'OSCN_structure'],
+            ['nom'=>'Enroleur'],
+            ['nom'=>'Benevole'],
+            ['nom'=>'Benevole_chef'],
+            ['nom'=>'Ministre'],
+            ['nom'=>'Responsable']
         ]);
     }
 

@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('structures', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger("userId")->nullable();
             $table->string('nom');
             $table->string('domaine');
             $table->string('num_enregistrement');
