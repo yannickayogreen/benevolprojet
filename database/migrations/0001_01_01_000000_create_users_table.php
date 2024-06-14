@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('roleId');
-            $table->unsignedBigInteger('structureId')->nullable();
-            $table->unsignedBigInteger('categorieId')->nullable();
+            $table->unsignedBigInteger('role_id');
+            $table->unsignedBigInteger('structure_id')->nullable();
+            $table->unsignedBigInteger('categorie_id')->nullable();
             $table->string('nom');
             $table->string('prenoms')->nullable();
             $table->timestamp('date_naissance')->nullable();

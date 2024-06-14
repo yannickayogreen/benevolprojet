@@ -9,8 +9,8 @@ class Participation extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'userId',
-        'missionId'
+        'user_id',
+        'mission_id'
     ];
     public function user(){
         return $this->belongsTo(User::class);

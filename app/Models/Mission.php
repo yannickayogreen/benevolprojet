@@ -14,9 +14,9 @@ class Mission extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'userId',
-        'structureId',
-        'categorieId',
+        'user_id',
+        'structure_id',
+        'categorie_id',
         'reference',
         'description',
         'statut',

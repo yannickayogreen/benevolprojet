@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 
-class Structure extends Authenticatable
+class Structure extends Model
 {
     use HasFactory;
     protected $fillable = [

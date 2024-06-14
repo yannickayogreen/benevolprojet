@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('missions', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('userId')->nullable();
-            $table->unsignedBigInteger('structureId');
-            $table->unsignedBigInteger('categorieId');
+            $table->unsignedBigInteger('user_id')->nullable();
+            $table->unsignedBigInteger('structure_id');
+            $table->unsignedBigInteger('categorie_id');
             $table->json('reference');
             $table->text('description');
             $table->string('lieu');
