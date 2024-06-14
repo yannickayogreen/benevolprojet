@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('missions', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('userId')->nullable();
             $table->unsignedBigInteger('structureId');
             $table->unsignedBigInteger('categorieId');
             $table->json('reference');
             $table->text('description');
             $table->string('lieu');
+            $table->string('statut');
+            $table->string('rapport')->nullable();
             $table->timestamp('date_debut');
             $table->timestamp('date_fin')->nullable();
             $table->integer('effectif');

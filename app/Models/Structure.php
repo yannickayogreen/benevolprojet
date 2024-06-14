@@ -13,7 +13,6 @@ class Structure extends Authenticatable
     protected $fillable = [
         'nom',
         'domaine',
-        'responsable',
         'num_enregistrement',
         'contacts',
         'email',
@@ -23,7 +22,7 @@ class Structure extends Authenticatable
         'password',
     ];
     public function user(){
-        return $this->belongsTo(User::class);
+        return $this->hasOne(User::class);
     }
     public function missions(){
         return $this->hasMany(Mission::class);

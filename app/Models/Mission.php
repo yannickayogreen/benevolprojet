@@ -14,10 +14,13 @@ class Mission extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'userId',
         'structureId',
         'categorieId',
         'reference',
         'description',
+        'statut',
+        'rapport',
         'lieu',
         'date_debut',
         'date_fin',
@@ -40,6 +43,9 @@ class Mission extends Model
     }
     public function structure(){
         return $this->belongsTo(Structure::class);
+    }
+    public function user(){
+        return $this->belongsTo(User::class);
     }
     public function categorieMission(){
         return $this->belongsTo(CategorieMission::class);

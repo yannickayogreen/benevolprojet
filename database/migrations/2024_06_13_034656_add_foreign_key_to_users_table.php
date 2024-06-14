@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->foreign('roleId')->references('id')->on('users');
+            $table->foreign('roleId')->references('id')->on('roles');
             $table->foreign('categorieId')->references('id')->on('categories');
+            $table->foreign('structureId')->references('id')->on('structures')->onDelete('cascade');
         });
     }
 
@@ -25,6 +26,7 @@ return new class extends Migration
         Schema::table('users', function (Blueprint $table) {
             $table->dropForeign(['roleId']);
             $table->dropForeign(['categorieId']);
+            $table->dropForeign(['structureId']);
         });
     }
 };

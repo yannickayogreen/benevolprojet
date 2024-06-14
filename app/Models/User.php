@@ -18,7 +18,8 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'roleId',
-        'catId',
+        'structureId',
+        'categoryId',
         'nom',
         'prenoms',
         'date_naissance',
@@ -77,9 +78,12 @@ class User extends Authenticatable
         return $this->belongsTo(Categorie::class);
     }
     public function structures(){
-        return $this->hasMany(Structure::class);
+        return $this->belongsTo(Structure::class);
     }
-    public function participation(){
+    public function participations(){
         return $this->hasMany(Participation::class);
+    }
+    public function mission(){
+        return $this->hasOne(Mission::class);
     }
 }
