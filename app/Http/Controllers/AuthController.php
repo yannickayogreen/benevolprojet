@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
+
+
+class AuthController extends Controller
+{
+    //
+
+    public function inscription(Request $request)
+    {
+        // Validation des données du formulaire
+
+        $rules = [
+            'nom' => 'required|string|max:255',
+            'prenoms' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
+            'date_naissance' => 'required|date',
+            'lieu_naissance' => 'required|string|max:255',
+            'lieu_residence' => 'required|string|max:255',
+            'competences' => 'required|array',
+            'sexe' => 'required|string|in:Masculin,Feminin',
+            'handicap' => 'required|string|in:Oui,Non',
+            'nationalite' => 'required|string|in:Oui,Non',
+            'piece' => 'required|string|in:CNI,Attestation d’identité,Extrait de Naissance,Passport',
+            'num_piece' => 'required|string|max:255',
+        ];
+
+
+        $errors = Validator::make($request->all(), $rules);
+
+        // Vérifier si la validation échoue
+        if ($errors->fails()) {
+            return redirect()->back()
+                ->withErrors($errors)
+                ->withInput();
+        }
+
+
+
+
+        // Création du nouvel utilisateur
+        $user = User::create([
+            'roleId' => 3,
+            'nom' => $request->post('nom'),
+            'prenoms' => $request->post('prenoms'),
+            'email' => $request->post('email'),
+            'password' => Hash::make($request->post('password')),
+            'date_naissance' => $request->post('date_naissance'),
+            'lieu_residence' => $request->post('lieu_residence'),
+            'lieu_naissance' => $request->post('lieu_naissance'),
+            'sexe' => $request->post('sexe'),
+            'nationnalite' => $request->post('nationalite'),
+            'handicap' => $request->post('handicap'),
+            'piece' => $request->post('piece'),
+            'num_piece' => $request->post('num_piece'),
+            'contact' => $request->post('contact'),
+            'competences' => json_encode($request->post('competences')),
+        ]);
+
+        // Redirection ou autre action après l'inscription
+        return redirect('/')->with('success', 'Inscription réussie !');
+    }
+
+
+    public function login(Request $request)
+    {
+        // Validation des champs
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string|min:6',
+        ]);
+
+
+        // Tentative de connexion
+        if (Auth::attempt($credentials)) {
+            if(Auth::user()->roleId=="3"){
+
+                return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+            }
+
+            if(Auth::user()->roleId=="1"){
+
+                return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
+            }
+
+            // Redirection après connexion réussie
+
+        }
+
+
+        return redirect('/')->with('errors', 'Email ou mot de passe incorrect.');
+        // Redirection après échec de la connexion
+
+    }
+
+    public function logout()
+    {
+        Auth::logout();
+        return redirect('/')->with('success', 'Déconnexion réussie.');
+    }
+
+}
