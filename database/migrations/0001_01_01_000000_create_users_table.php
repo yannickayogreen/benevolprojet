@@ -13,45 +13,35 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('roleId');
-            $table->unsignedBigInteger('structureId')->nullable();
-            $table->unsignedBigInteger('categorieId')->nullable();
-            $table->string('nom')->nullable();
+            $table->unsignedBigInteger('role_id');
+            $table->unsignedBigInteger('structure_id')->nullable();
+            $table->unsignedBigInteger('categorie_id')->nullable();
+            $table->string('nom');
             $table->string('prenoms')->nullable();
             $table->timestamp('date_naissance')->nullable();
             $table->string('lieu_naissance')->nullable();
             $table->string('sexe')->nullable();
-            $table->string('nationnalite')->nullable();
-            $table->string('contact')->nullable();
+            $table->boolean('nationnalite')->nullable();
+            $table->string('contact');
             $table->string('contact2')->nullable();
             $table->string('piece')->nullable();
             $table->string('num_piece')->nullable();
             $table->string('lieu_residence')->nullable();
-            $table->string('handicap')->nullable();
-            $table->string('scolarise')->nullable();
+            $table->boolean('handicap')->nullable();
+            $table->boolean('scolarise')->nullable();
             $table->string('diplome')->nullable();
             $table->string('situation_pro')->nullable();
             $table->string('situation_acad')->nullable();
             $table->string('langue')->nullable();
             $table->string('disponibilite')->nullable();
             $table->json('competences')->nullable();
-            $table->string('old_benevole')->nullable();
+            $table->boolean('old_benevole')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
         });
-
-        DB::table('users')->insert(array(
-            array(
-                'email'    => 'yannickpacker@gmail.com',
-                'password' => Hash::make('@12345678'),
-                'roleId'   => '1',
-                'created_at' => now(),
-                'updated_at' => now(),
-                )
-            ));
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();

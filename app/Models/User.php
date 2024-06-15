@@ -17,9 +17,9 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'roleId',
-        'structureId',
-        'categoryId',
+        'role_id',
+        'structure_id',
+        'categorie_Id',
         'nom',
         'prenoms',
         'date_naissance',
@@ -77,7 +77,7 @@ class User extends Authenticatable
     public function categorie(){
         return $this->belongsTo(Categorie::class);
     }
-    public function structures(){
+    public function structure(){
         return $this->belongsTo(Structure::class);
     }
     public function participations(){
