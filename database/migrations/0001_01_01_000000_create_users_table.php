@@ -1,7 +1,10 @@
 <?php
 
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -21,27 +24,37 @@ return new class extends Migration
             $table->timestamp('date_naissance')->nullable();
             $table->string('lieu_naissance')->nullable();
             $table->string('sexe')->nullable();
-            $table->boolean('nationnalite')->nullable();
-            $table->string('contact');
+            $table->string('nationnalite')->nullable();
+            $table->string('contact')->nullable();
             $table->string('contact2')->nullable();
             $table->string('piece')->nullable();
             $table->string('num_piece')->nullable();
             $table->string('lieu_residence')->nullable();
-            $table->boolean('handicap')->nullable();
-            $table->boolean('scolarise')->nullable();
+            $table->string('handicap')->nullable();
+            $table->string('scolarise')->nullable();
             $table->string('diplome')->nullable();
             $table->string('situation_pro')->nullable();
             $table->string('situation_acad')->nullable();
             $table->string('langue')->nullable();
             $table->string('disponibilite')->nullable();
             $table->json('competences')->nullable();
-            $table->boolean('old_benevole')->nullable();
+            $table->string('old_benevole')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
         });
+
+        DB::table('users')->insert(array(
+            array(
+                'email'    => 'yannickpacker@gmail.com',
+                'password' => Hash::make('@12345678'),
+                'roleId'   => '1',
+                'created_at' => now(),
+                'updated_at' => now(),
+                )
+            ));
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
