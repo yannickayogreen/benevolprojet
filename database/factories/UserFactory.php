@@ -35,11 +35,11 @@ class UserFactory extends Factory
             'Compétences en enseignement'
         ];
         $selectedCompetencesBenevoles = $this->faker->randomElements($competencesBenevoles, rand(1, count($competencesBenevoles)));
-        $roleId = Role::where('nom','Benevole')->first();
+        $role_id = Role::where('nom','Benevole')->first();
         $categorieIds = Categorie::all()->pluck('id')->toArray();
         return [
-            'roleId' => $roleId->id,
-            'categorieId' => $this->faker->randomElement($categorieIds),
+            'role_id' => $role_id->id,
+            'categorie_id' => $this->faker->randomElement($categorieIds),
             'nom' => $this->faker->lastName,
             'prenoms' => $this->faker->firstName,
             'date_naissance' => $this->faker->dateTimeBetween('-50 years', '-18 years'),

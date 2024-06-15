@@ -32,8 +32,8 @@ class MissionFactory extends Factory
         $structureIds = Structure::all()->pluck('id')->toArray();
         $categorieMissionIds = CategorieMission::all()->pluck('id')->toArray();
         return [
-            'structureId' => $this->faker->randomElement($structureIds), // Crée une nouvelle structure si nécessaire
-            'categorieId' => $this->faker->randomElement($categorieMissionIds), // Crée une nouvelle catégorie si nécessaire
+            'structure_id' => $this->faker->randomElement($structureIds), // Crée une nouvelle structure si nécessaire
+            'categorie_id' => $this->faker->randomElement($categorieMissionIds), // Crée une nouvelle catégorie si nécessaire
             'reference' => json_encode([
                 'code' => $this->faker->regexify('[A-Za-z0-9]{10}'),
                 'type' => $this->faker->word,
