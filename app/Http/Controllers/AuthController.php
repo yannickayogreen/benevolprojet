@@ -49,7 +49,7 @@ class AuthController extends Controller
 
         // Création du nouvel utilisateur
         $user = User::create([
-            'roleId' => 3,
+            'role_id' => 3,
             'nom' => $request->post('nom'),
             'prenoms' => $request->post('prenoms'),
             'email' => $request->post('email'),
@@ -82,12 +82,12 @@ class AuthController extends Controller
 
         // Tentative de connexion
         if (Auth::attempt($credentials)) {
-            if(Auth::user()->roleId=="3"){
+            if(Auth::user()->role_id=="3"){
 
                 return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
             }
 
-            if(Auth::user()->roleId=="1"){
+            if(Auth::user()->role_id=="1"){
 
                 return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
             }

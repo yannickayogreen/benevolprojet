@@ -50,7 +50,7 @@ return new class extends Migration
             array(
                 'email'    => 'yannickpacker@gmail.com',
                 'password' => Hash::make('@12345678'),
-                'roleId'   => '1',
+                'role_id'   => '1',
                 'created_at' => now(),
                 'updated_at' => now(),
                 )
