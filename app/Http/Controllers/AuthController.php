@@ -8,7 +8,9 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Password;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -107,5 +109,45 @@ class AuthController extends Controller
         Auth::logout();
         return redirect('/')->with('success', 'Déconnexion réussie.');
     }
+        public function forgot_password(Request $request){
+        if($request->method()=="GET"){
+            return view('structure.forgot_password');
+        }
+        $request->validate(['email' => 'required|email']);
+        $status = Password::sendResetLink(
+            $request->only('email')
+        );
+
+        return $status === Password::RESET_LINK_SENT
+                    ? back()->with(['status' => __($status)])
+                    : back()->withErrors(['email' => __($status)]);
+
+    }
+    public function reset_password(Request $request, $token){
+        if($request->method()=="GET"){
+            return view('structure.reset_password', ['token' => $token]);
+        }
+        $request->validate([
+            'token' =>'required',
+            'email' =>'required|email',
+            'password' => 'confirmed|min:8|max:255',
+        ]);
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (User $user, string $password) {
+                $user->forceFill([
+                    'password' =>  $password,
+                ])->setRememberToken(Str::random(60));
+
+                $user->save();
+
+                event(new PasswordReset($user));
+            }
+        );
+        return $status == Password::PASSWORD_RESET
+                   ? redirect()->route('structure.login')->with(['status' => __($status)])
+                    : back()->withErrors(['email' => [__($status)]]);
+    }
+
 
 }
