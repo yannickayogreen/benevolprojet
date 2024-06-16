@@ -14,7 +14,7 @@ class StructureController extends Controller
     public function index(){
         $page=['mission','index'];
         //$user=Auth::user();
-        $user=User::find(1);
+        $user=User::find(2);
         $missions=null;
         if($user->structure->missions!==null){
             $missions=$user->structure->missions->all();
@@ -26,7 +26,7 @@ class StructureController extends Controller
             $page=['mission','create'];
             return view('structure.missions.create',['page'=>$page]);
         }
-        $user=User::find(1);
+        $user=User::find(2);
         $validate=Validator::make($request->all(),[
             'nom'=>'required|max:50',
             'prenom'=>'required|max:2555',
@@ -74,7 +74,7 @@ class StructureController extends Controller
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);
     }
     public function choose(Mission $mission, User $user){
-        $mission->user = $user;
+        $mission->user_id = $user->id;
         $mission->statut="EN EXECUTION";
         $mission->save();
         return redirect()->back()->with('success','Bénévole-chef choisi');

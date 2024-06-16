@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BenevoleController;
 use App\Http\Controllers\AdministrateurController;
+use App\Models\Participation;
+use App\Models\User;
 
 
 // Route::match(['get','post'],'/structure/login',[StructureController::class,'login'])->name('structure.login');
@@ -17,7 +19,12 @@ Route::get('/structure/missions/show/{mission}',[StructureController::class,'sho
 Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose'])->name('structure.missions.choose');
 
 Route::get('/', function () {
-    return view('structure.missions.index');
+    $structure=User::find(2)->structure;
+    foreach($structure->missions as $mission){
+        for($i=0;$i<15;$i++){
+            $mission->participations[$i]=Participation::create(['user_id'=>$i+20,'mission_id'=>$mission->id]);
+        }
+    }
 });
 
 

@@ -26,6 +26,7 @@
     @include('structure.inclusion.header')
     @include('structure.inclusion.sidebar')
     <main id="main" class="main">
+        @include('structure.inclusion.messages')
         <div class="page-title">
             <h1>@yield('title')</h1>
         </div>
