@@ -53,4 +53,7 @@ class Mission extends Model
     public function participations(){
         return $this->hasMany(Participation::class);
     }
+    public function activites(){
+        return $this->hasMany(Activite::class);
+    }
 }
