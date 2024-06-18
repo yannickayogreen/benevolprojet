@@ -59,6 +59,19 @@ return new class extends Migration
                 )
             ));
 
+            DB::table('users')->insert(array(
+                array(
+                    'nom'    => 'amouan',
+                    'prenoms'    => 'adja yannick',
+                    'email'    => 'amouanadjayannick1@gmail.com',
+                    'password' => Hash::make('@12345678'),
+                    'contact'   => '+2250140985167',
+                    'role_id'   => '2',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                    )
+                ));
+
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');

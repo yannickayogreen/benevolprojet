@@ -75,4 +75,6 @@ Route::resource('charge-structur/structures', ChargeStructurController::class)->
     Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
     Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
 
+    Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
+
 

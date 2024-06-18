@@ -96,6 +96,18 @@ class AuthController extends Controller
 
                 return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
             }
+            if(Auth::user()->role_id=="2"){
+
+                return redirect('/charge-structur/structures/index')->with('success', 'Connexion réussie.');
+            }
+
+
+
+
+            if(Auth::user()->role_id=="7"){
+
+                return redirect('/structure/missions/index')->with('success', 'Connexion réussie.');
+            }
 
             // Redirection après connexion réussie
 

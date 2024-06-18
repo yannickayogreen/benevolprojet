@@ -5,6 +5,7 @@ use App\Models\User;
 use App\Models\Structure;
 use App\Models\Mission;
 use App\Models\Role;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
@@ -42,9 +43,9 @@ class AdminController extends Controller
 
         User::create([
 
-            'password'=>'1234',
+
              'role_id'=>$request->post('role_id'),
-             'password'=>'1234',
+             'password'=>Hash::make('12345678'),
              'nom'=>$request->post('nom'),
              'prenoms'=>$request->post('prenoms'),
              'email'=>$request->post('email'),

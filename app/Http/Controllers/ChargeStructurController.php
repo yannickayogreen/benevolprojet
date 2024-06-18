@@ -12,7 +12,8 @@ class ChargeStructurController extends Controller
     public function index()
     {
         $structures = Structure::all();
-        return view('charge-structur.structures.index', compact('structures'));
+        return view('chargé_structure.Dashboard', compact('structures'));
+
     }
 
     // Formulaire de création d'une structure
@@ -83,5 +84,19 @@ class ChargeStructurController extends Controller
     public function consolideRapports()
     {
         // Logique pour consolider les rapports
+    }
+
+
+
+    public function liste_mission(){
+
+  $Mission=Mission::all();
+  $benevole=User::where('role_id','4')->get();
+
+
+  return view('chargé_structure.Liste_mission',compact('Mission','benevole'));
+
+
+
     }
 }
