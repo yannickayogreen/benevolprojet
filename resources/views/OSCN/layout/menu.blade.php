@@ -3,7 +3,7 @@
     <ul class="sidebar-nav" id="sidebar-nav">
 
       <li class="nav-item">
-        <a class="nav-link collapsed" href="/dashboard_benevole">
+        <a class="nav-link collapsed" href="/dashboard_administrateur">
           <i class="bi bi-grid"></i>
           <span>Accueil</span>
         </a>
@@ -15,17 +15,15 @@
         </a>
         <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
-            <a href="/consulter_mission_benevole">
-              <i class="bi bi-circle"></i><span>Consulter les missions</span>
+            <a href="/Ajoute_acteurView">
+              <i class="bi bi-circle"></i><span>Creation des acteurs</span>
             </a>
           </li>
           <li>
-            <a href="/boitereception_mission_benevole">
-              <i class="bi bi-circle"></i><span>Boite de réponses</span>
+            <a href="/Liste_acteur">
+              <i class="bi bi-circle"></i><span>Liste des acteurs</span>
             </a>
-            <a href="components-accordion.html">
-                <i class="bi bi-circle"></i><span>Historiques des missions</span>
-              </a>
+
           </li>
 
         </ul>
@@ -38,7 +36,7 @@
         <ul id="components-nav1" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
             <a href="/consulter_mission_benevole">
-              <i class="bi bi-circle"></i><span>Consulter les missions</span>
+              <i class="bi bi-circle"></i><span>Liste des bénevoles</span>
             </a>
           </li>
           <li>

@@ -1,0 +1,83 @@
+@extends("OSCN.layout.master")
+@section('content')
+<main id="main" class="main">
+
+    <div class="pagetitle">
+      <h1>Liste des acteurs </h1>
+
+    </div><!-- End Page Title -->
+
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title"></h5>
+
+
+                  <div id="success-alert">
+                    @if (Session('success'))
+                        <div class="alert alert-success text-center alert-dismissible fade show"
+                            role="alert">
+                            <i class="bi bi-check-circle me-1"></i>
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if (Session('errors'))
+                        <div class="alert alert-danger text-center alert-dismissible fade show"
+                            role="alert">
+                            <i class="bi bi-exclamation-octagon me-1"></i>
+                            {{ session('errors') }}
+                        </div>
+                    @endif
+                  </div>
+                  <!-- Table with stripped rows -->
+                  <table class="table datatable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prénoms</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Rôle</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($acteurs as $acteur)
+            <tr>
+                <td>{{ $acteur->id }}</td>
+                <td>{{ $acteur->nom }}</td>
+                <td>{{ $acteur->prenoms }}</td>
+                <td>{{ $acteur->email }}</td>
+                <td>{{ $acteur->contact }}</td>
+                <td>{{ $acteur->role->nom }}</td> <!-- Assurez-vous que la relation est définie -->
+                <td>
+                    <a href="/edit_acteurView/{{$acteur->id}}" class="btn btn-warning"><i class="bi bi-pencil"></i></a>
+                    <form action="/delete_acteur/{{$acteur->id}}" method="POST" style="display:inline-block;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet acteur ?')"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+            @endforeach
+
+                    </tbody>
+                  </table>
+                  <!-- End Table with stripped rows -->
+
+                </div>
+              </div>
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+
+
+
+@endsection

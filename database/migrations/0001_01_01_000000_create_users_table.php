@@ -27,8 +27,8 @@ return new class extends Migration
             $table->string('piece')->nullable();
             $table->string('num_piece')->nullable();
             $table->string('lieu_residence')->nullable();
-            $table->boolean('handicap')->nullable();
-            $table->boolean('scolarise')->nullable();
+            $table->string('handicap')->nullable();
+            $table->string('scolarise')->nullable();
             $table->string('diplome')->nullable();
             $table->string('situation_pro')->nullable();
             $table->string('situation_acad')->nullable();
@@ -42,6 +42,19 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
+
+        DB::table('users')->insert(array(
+            array(
+                'nom'    => 'amouan',
+                'prenoms'    => 'adja yannick',
+                'email'    => 'amouanadjayannick@gmail.com',
+                'password' => Hash::make('@12345678'),
+                'contact'   => '+2250140985168',
+                'role_id'   => '1',
+                'created_at' => now(),
+                'updated_at' => now(),
+                )
+            ));
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();

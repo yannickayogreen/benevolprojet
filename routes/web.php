@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BenevoleController;
 use App\Http\Controllers\AdministrateurController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ChargeStructurController;
 
 
 // Route::match(['get','post'],'/structure/login',[StructureController::class,'login'])->name('structure.login');
@@ -21,7 +23,6 @@ Route::get('/', function () {
     return view('Auth.login');
 
 
-    return view('structure.missions.index');
 });
 
 
@@ -49,4 +50,27 @@ Route::get('/boitereception_mission_benevole', [BenevoleController::class, 'boit
 
 //Administrateur
 
-Route::get('/dashboard_administrateur', [AdministrateurController::class, 'index']);
+//Route::get('/dashboard_administrateur', [AdministrateurController::class, 'index']);
+
+Route::get('/dashboard_administrateur', [AdminController::class,'index']);
+Route::get('/Liste_acteur', [AdminController::class,'ListeUser']);
+Route::get('/edit_acteurView/{id}', [AdminController::class,'edit']);
+Route::any('/edit_acteur/{id}', [AdminController::class,'update']);
+Route::any('/delete_acteur/{id}', [AdminController::class,'destroy']);
+Route::get('/Ajoute_acteurView', [AdminController::class,'create']);
+Route::post('/Ajoute_acteur', [AdminController::class,'store']);
+
+
+
+Route::get('/admin_statistiques', [AdminController::class, 'statistiques']);
+Route::post('admin_envoi-attestations', [AdminController::class, 'envoiAttestations']);
+
+
+// Routes pour le chargé de structure
+Route::resource('charge-structur/structures', ChargeStructurController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    Route::resource('charge-structur/missions', ChargeStructurController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    Route::post('charge-structur/categorise-benevoles', [ChargeStructurController::class, 'categoriseBenevoles']);
+    Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
+    Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
+
+

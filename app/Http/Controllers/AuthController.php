@@ -73,6 +73,9 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
+        if($request->method()=="GET"){
+            return redirect('/');
+        }
         // Validation des champs
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -106,34 +109,11 @@ class AuthController extends Controller
     {
         Auth::logout();
         return redirect('/')->with('success', 'Déconnexion réussie.');
-use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Support\Str;
 
-class AuthController extends Controller
-{
-    public function login(Request $request){
-        if($request->method()=="GET"){
-            return view('structure.login');
-        }
-        $validate=Validator::make($request->all(),[
-            'email'=>'required|email|max:50',
-            'password'=>'required|max:255',
-        ]);
-        if($validate->fails()){
-            return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
-        }
-        $email=$request->input('email');
-        $password=$request->input('password');
-        if(Auth::attempt(['email'=>$email,'password'=>$password])){
-            return redirect()->route('structure.index');
-        }
-        return redirect()->route('structure.login')->withErrors('Email ou mot de passe incorrect')->withInput($request->input('email'));
+
     }
+
+
     public function forgot_password(Request $request){
         if($request->method()=="GET"){
             return view('structure.forgot_password');
@@ -148,6 +128,7 @@ class AuthController extends Controller
                     : back()->withErrors(['email' => __($status)]);
 
     }
+
     public function reset_password(Request $request, $token){
         if($request->method()=="GET"){
             return view('structure.reset_password', ['token' => $token]);
@@ -173,5 +154,4 @@ class AuthController extends Controller
                    ? redirect()->route('structure.login')->with(['status' => __($status)])
                     : back()->withErrors(['email' => [__($status)]]);
     }
-
 }
