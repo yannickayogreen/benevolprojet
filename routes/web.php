@@ -8,6 +8,7 @@ use App\Http\Controllers\AdministrateurController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChargeStructurController;
 use App\Http\Controllers\CategorieMissionController;
+use App\Http\Controllers\CategorieController;
 use App\Models\Participation;
 use App\Models\User;
 
@@ -79,3 +80,4 @@ Route::post('charge-structur/rapports', [ChargeStructurController::class, 'conso
 Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
 
 Route::resource('categorie_missions', CategorieMissionController::class);
+Route::resource('categories', CategorieController::class);
