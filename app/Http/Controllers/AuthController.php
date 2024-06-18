@@ -8,7 +8,9 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Password;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -49,7 +51,7 @@ class AuthController extends Controller
 
         // Création du nouvel utilisateur
         $user = User::create([
-            'roleId' => 3,
+            'role_id' => 3,
             'nom' => $request->post('nom'),
             'prenoms' => $request->post('prenoms'),
             'email' => $request->post('email'),
@@ -85,12 +87,12 @@ class AuthController extends Controller
 
         // Tentative de connexion
         if (Auth::attempt($credentials)) {
-            if(Auth::user()->roleId=="3"){
+            if(Auth::user()->role_id=="3"){
 
                 return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
             }
 
-            if(Auth::user()->roleId=="1"){
+            if(Auth::user()->role_id=="1"){
 
                 return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
             }
@@ -109,12 +111,8 @@ class AuthController extends Controller
     {
         Auth::logout();
         return redirect('/')->with('success', 'Déconnexion réussie.');
-
-
     }
-
-
-    public function forgot_password(Request $request){
+        public function forgot_password(Request $request){
         if($request->method()=="GET"){
             return view('structure.forgot_password');
         }
@@ -128,7 +126,6 @@ class AuthController extends Controller
                     : back()->withErrors(['email' => __($status)]);
 
     }
-
     public function reset_password(Request $request, $token){
         if($request->method()=="GET"){
             return view('structure.reset_password', ['token' => $token]);
@@ -154,4 +151,6 @@ class AuthController extends Controller
                    ? redirect()->route('structure.login')->with(['status' => __($status)])
                     : back()->withErrors(['email' => [__($status)]]);
     }
+
+
 }

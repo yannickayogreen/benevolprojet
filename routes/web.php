@@ -7,6 +7,8 @@ use App\Http\Controllers\BenevoleController;
 use App\Http\Controllers\AdministrateurController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChargeStructurController;
+use App\Models\Participation;
+use App\Models\User;
 
 
 // Route::match(['get','post'],'/structure/login',[StructureController::class,'login'])->name('structure.login');
