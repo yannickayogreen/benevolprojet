@@ -20,7 +20,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{route('structure.missions.create')}}"" class="{{$page[1]!="create" ? '' : 'active'}}">
+                    <a href="{{route('structure.missions.create')}}" class="{{$page[1]!="create" ? '' : 'active'}}">
                         <i class=""></i><span>Ajouter</span>
                     </a>
                 </li>

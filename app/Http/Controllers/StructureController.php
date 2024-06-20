@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Validator;
 
 class StructureController extends Controller
 {
-    public function index(){
+    public function index_mission(){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
@@ -21,7 +21,7 @@ class StructureController extends Controller
         }
         return view('structure.missions.index',['missions'=>$missions,'page'=>$page]);
     }
-    public function create(Request $request){
+    public function create_mission(Request $request){
         if($request->method() == 'GET'){
             $page=['mission','create'];
             return view('structure.missions.create',['page'=>$page]);
@@ -32,6 +32,7 @@ class StructureController extends Controller
             'prenom'=>'required|max:2555',
             'contact'=>'required|max:100',
             'email'=>'required|email|max:50',
+            'titre'=>'required|max:255',
             'description'=>'required',
             'lieu'=>'required|max:255',
             'date_debut'=>'required',
@@ -45,6 +46,7 @@ class StructureController extends Controller
         $prenom=$request->input('prenom');
         $contact=$request->input('contact');
         $email=$request->input('email');
+        $titre=$request->input('titre');
         $description=$request->input('description');
         $lieu=$request->input('lieu');
         $date_debut=$request->input('date_debut');
@@ -59,9 +61,10 @@ class StructureController extends Controller
                 'contact'=>$contact,
                 'email'=>$email,
             ],
+            'titre'=>$titre,
             'description'=>$description,
             'lieu'=>$lieu,
-            'statut'=>'EN ATTENTE DE VALIDATION',
+            'statut'=>'EN ATTENTE',
             'date_debut'=>$date_debut,
             'date_fin'=>$date_fin,
             'effectif'=>$effectif,
@@ -69,11 +72,11 @@ class StructureController extends Controller
         ]);
         return redirect()->route('structure.missions.index')->with('success','Mission ajoutée avec succès');
     }
-    public function show(Mission $mission){
+    public function show_mission(Mission $mission){
         $page=['mission','show'];
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);
     }
-    public function choose(Mission $mission, User $user){
+    public function choose_chief(Mission $mission, User $user){
         $mission->user_id = $user->id;
         $mission->statut="EN EXECUTION";
         $mission->save();

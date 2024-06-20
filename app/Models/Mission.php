@@ -17,6 +17,7 @@ class Mission extends Model
         'user_id',
         'structure_id',
         'reference',
+        'titre',
         'description',
         'statut',
         'rapport',
