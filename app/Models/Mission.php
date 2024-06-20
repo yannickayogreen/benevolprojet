@@ -44,10 +44,10 @@ class Mission extends Model
     public function structure(){
         return $this->belongsTo(Structure::class);
     }
-    public function user(){
+    public function users(){
         return $this->belongsToMany(User::class);
     }
-    public function categorie(){
+    public function categories(){
         return $this->belongsToMany(Categorie::class);
     }
 }

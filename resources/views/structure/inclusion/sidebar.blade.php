@@ -5,18 +5,18 @@
         <li class="nav-item ">
             <a class="nav-link collapsed" href="#">
                 <i class="bi bi-grid"></i>
-                <span>Dashboard</span>
+                <span>Tableau de bord</span>
             </a>
         </li><!-- End Dashboard Nav -->
 
         <li class="nav-item">
             <a class="nav-link {{$page[0]!="mission" ? 'collapsed' : ''}}" data-bs-target="#mission-nav" data-bs-toggle="collapse" href="#">
-                <span>Misssion</span><i class="bi bi-chevron-down ms-auto"></i>
+                <span>Mission</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="mission-nav" class="nav-content collapse {{$page[0]!="mission" ? '' : 'show'}}" data-bs-parent="#sidebar-nav">
                 <li>
                     <a href="{{route('structure.missions.index')}}" class="{{$page[1]!="index" ? '' : 'active'}}">
-                        <i class=""></i><span>Toutes les missions</span>
+                        <i class=""></i><span>Mes missions</span>
                     </a>
                 </li>
                 <li>
