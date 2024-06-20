@@ -61,7 +61,7 @@ class AuthController extends Controller
             'lieu_residence' => $request->post('lieu_residence'),
             'lieu_naissance' => $request->post('lieu_naissance'),
             'sexe' => $request->post('sexe'),
-            'nationnalite' => $request->post('nationalite'),
+           'nationnalite' => $request->post('nationalite'),
             'handicap' => $request->post('handicap'),
             'piece' => $request->post('piece'),
             'num_piece' => $request->post('num_piece'),

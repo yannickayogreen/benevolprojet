@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Validator;
 
 class StructureController extends Controller
 {
-    public function index_mission(){
+    public function index(){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
@@ -28,10 +28,6 @@ class StructureController extends Controller
         }
         $user=Auth::user();
         $validate=Validator::make($request->all(),[
-            'nom'=>'required|max:50',
-            'prenom'=>'required|max:2555',
-            'contact'=>'required|max:100',
-            'email'=>'required|email|max:50',
             'titre'=>'required|max:255',
             'description'=>'required',
             'lieu'=>'required|max:255',
@@ -42,10 +38,10 @@ class StructureController extends Controller
         if($validate->fails()){
             return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
         }
-        $nom=$request->input('nom');
-        $prenom=$request->input('prenom');
-        $contact=$request->input('contact');
-        $email=$request->input('email');
+        $nom="ok";
+        $prenom="ok";
+        $contact="ok";
+        $email="ok";
         $titre=$request->input('titre');
         $description=$request->input('description');
         $lieu=$request->input('lieu');
@@ -73,7 +69,10 @@ class StructureController extends Controller
         return redirect()->route('structure.missions.index')->with('success','Mission ajoutée avec succès');
     }
     public function show_mission(Mission $mission){
+
         $page=['mission','show'];
+
+
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);
     }
     public function choose_chief(Mission $mission, User $user){

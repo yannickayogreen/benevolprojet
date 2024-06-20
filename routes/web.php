@@ -14,7 +14,7 @@ use App\Models\User;
 // Route::match(['get','post'],'/structure/forgot_password',[StructureController::class,'forgot_password'])->name('structure.forgot_password');
 // Route::match(['get','post'],'/structure/reset_password/{token?}',[StructureController::class,'reset_password'])->name('structure.reset_password');
 
-Route::get('/structure/missions/index',[StructureController::class,'index_mission'])->name('structure.missions.index');
+Route::get('/structure/missions/index',[StructureController::class,'index'])->name('structure.missions.index');
 Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create_mission'])->name('structure.missions.create');
 Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
 Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose_chief'])->name('structure.missions.choose');

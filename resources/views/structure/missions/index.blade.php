@@ -1,7 +1,7 @@
 @extends('structure.inclusion.main')
 @section('title', 'Toutes les missions')
 @section('content')
-<h3>Sont répertoriés ici, toutes les missions proposées par votre structure</h3>
+
     @if ($missions==null)
         <div class="d-flex flex-sm-column justify-content-center align-items-center">
             <div class="text-center mt-3">

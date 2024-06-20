@@ -139,7 +139,7 @@ class ChargeStructurController extends Controller
 
     public function liste_mission(){
 
-        $Mission=Mission::all();
+        $Mission=Mission::where('statut','en attente')->get();
      return view('chargé_structure.Liste_mission',compact('Mission'));
 
     }

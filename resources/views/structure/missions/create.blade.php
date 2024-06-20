@@ -5,8 +5,8 @@
     <h3>Mettez les informations de la mission à proposer ici</h3>
     <form action="{{ route('structure.missions.create') }}" method="POST">
         @csrf
-        <h4 class="mt-4">Références de la missions</h4>
-        <!-- Nom et Prénom -->
+        <!--h4 class="mt-4">Références de la missions</h4>
+        < Nom et Prénom >
         <div class="row mt-3">
             <div class="form-group col-md-6">
                 <label for="nom">Nom</label>
@@ -24,7 +24,7 @@
             </div>
         </div>
 
-        <!-- Contact et Email -->
+        <!-- Contact et Email >
         <div class="row mt-3">
             <div class="form-group col-md-6">
                 <label for="contact">Contact</label>
@@ -42,7 +42,7 @@
             </div>
         </div>
 
-        <!-- Description -->
+        < Description -->
         <h4 class="mt-4">Autres informations</h4>
         <div class="form-group">
             <label for="lieu">Titre de la mission</label>

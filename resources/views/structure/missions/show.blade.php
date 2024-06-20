@@ -76,27 +76,25 @@
                 <div>
                     <h5>Liste des bénévoles</h5>
                 </div>
-                @if (count($mission->participations) == 0)
+                @if (count($mission->users) == 0)
                     <div class="d-flex flex-sm-column justify-content-center align-items-center">
                         <div class="text-center mt-3">
                             Aucun bénévole proposé pour le moment
                         </div>
                     </div>
                 @else
-                    <div class="accordion" id="participation">
-                        @foreach ($mission->participations as $participation)
+                    <div class="accordion" id="user">
+                        @foreach ($mission->users as $user)
                             <div class="accordion-item">
                                 <h2 class="accordion-header">
                                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#{{ $participation->user_id }}" aria-expanded="true"
-                                        aria-controls="{{ $participation->user_id }}">
-                                        {{ $participation->user->nom }} {{ $participation->user->prenoms }} @if ($mission->user_id !=null && $mission->user_id == $participation->user_id)
-                                            <strong>(Bénévole-chef)</strong>
-                                        @endif
+                                        data-bs-target="#{{ $user->id }}" aria-expanded="true"
+                                        aria-controls="{{ $user->id }}">
+                                        {{ $user->nom }} {{ $user->prenoms }}
                                     </button>
                                 </h2>
-                                <div id="{{ $participation->user_id }}" class="accordion-collapse collapse"
-                                    data-bs-parent="#participation">
+                                <div id="{{ $user->user_id }}" class="accordion-collapse collapse"
+                                    data-bs-parent="#user">
                                     <div class="accordion-body">
                                         <div class="container">
                                             <h2 class="mb-4">Détails du bénévole</h2>
@@ -107,12 +105,12 @@
                                                         <div class="col-md-6">
                                                             <h5>Nom</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->nom }}</p>
+                                                                {{ $user->user->nom }}</p>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <h5>Prénoms</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->prenoms }}</p>
+                                                                {{ $user->user->prenoms }}</p>
                                                         </div>
                                                     </div>
 
@@ -120,7 +118,7 @@
                                                     <div class="form-group mb-3">
                                                         <h5>Email</h5>
                                                         <p class="form-control-plaintext border p-2">
-                                                            {{ $participation->user->email }}</p>
+                                                            {{ $user->user->email }}</p>
                                                     </div>
 
                                                     <!-- Date de Naissance et Lieu de Naissance -->
@@ -128,13 +126,13 @@
                                                         <div class="col-md-6">
                                                             <h5>Date de Naissance</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->date_naissance->format('d-m-Y') }}
+                                                                {{ $user->user->date_naissance->format('d-m-Y') }}
                                                             </p>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <h5>Lieu de Naissance</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->lieu_naissance }}</p>
+                                                                {{ $user->user->lieu_naissance }}</p>
                                                         </div>
                                                     </div>
 
@@ -142,7 +140,7 @@
                                                     <div class="form-group mb-3">
                                                         <h5>Lieu de Résidence</h5>
                                                         <p class="form-control-plaintext border p-2">
-                                                            {{ $participation->user->lieu_residence }}</p>
+                                                            {{ $user->user->lieu_residence }}</p>
                                                     </div>
 
                                                     <!-- Sexe et Handicap -->
@@ -150,12 +148,12 @@
                                                         <div class="col-md-6">
                                                             <h5>Sexe</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->sexe }}</p>
+                                                                {{ $user->user->sexe }}</p>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <h5>Handicap</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->handicap }}</p>
+                                                                {{ $user->user->handicap }}</p>
                                                         </div>
                                                     </div>
 
@@ -163,7 +161,7 @@
                                                     <div class="form-group mb-3">
                                                         <h5>Nationalité</h5>
                                                         <p class="form-control-plaintext border p-2">
-                                                            {{ $participation->user->nationalite }}</p>
+                                                            {{ $user->user->nationalite }}</p>
                                                     </div>
 
                                                     <!-- Pièce et Numéro de Pièce -->
@@ -171,20 +169,20 @@
                                                         <div class="col-md-6">
                                                             <h5>Pièce d'Identité</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->piece }}</p>
+                                                                {{ $user->user->piece }}</p>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <h5>Numéro de Pièce</h5>
                                                             <p class="form-control-plaintext border p-2">
-                                                                {{ $participation->user->num_piece }}</p>
+                                                                {{ $user->user->num_piece }}</p>
                                                         </div>
                                                     </div>
 
                                                     <!-- Compétences -->
                                                     <div class="form-group mb-3">
                                                         <h5>Compétences</h5>
-                                                        @if ($participation->user->competences && count($participation->user->competences) > 0)
-                                                            @foreach ($participation->user->competences as $competence)
+                                                        @if ($user->user->competences && count($user->user->competences) > 0)
+                                                            @foreach ($user->user->competences as $competence)
                                                                 <p class="form-control-plaintext border p-2">
                                                                     {{ $competence }}</p>
                                                             @endforeach
@@ -194,15 +192,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                                @if ($mission->user_id == null)
-                                                    <div class="card-footer">
-                                                        <button type="button" class="btn btn-primary"
-                                                            data-bs-toggle="modal"
-                                                            data-bs-target="#{{ $participation->user_id }}chef">
-                                                            Choisir comme bénévole-chef
-                                                        </button>
-                                                    </div>
-                                                @endif
+
 
                                             </div>
                                         </div>
@@ -210,7 +200,7 @@
                                 </div>
                             </div>
                             @if ($mission->user_id == null)
-                                <div class="modal fade" id="{{ $participation->user_id }}chef" tabindex="-1"
+                                <div class="modal fade" id="{{ $user->user_id }}chef" tabindex="-1"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
@@ -221,15 +211,15 @@
                                                     aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
-                                                Voulez vous choisir <strong>{{ $participation->user->nom }}
-                                                    {{ $participation->user->prenoms }}</strong> Comme bénévole
+                                                Voulez vous choisir <strong>{{ $user->user->nom }}
+                                                    {{ $user->user->prenoms }}</strong> Comme bénévole
                                                 chef?(Attention, vous ne pourrez plus changer!)
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary"
                                                     data-bs-dismiss="modal">Non</button>
 
-                                                <a href="{{ route('structure.missions.choose', ['mission' => $mission->id, 'user' => $participation->user_id]) }}"
+                                                <a href="{{ route('structure.missions.choose', ['mission' => $mission->id, 'user' => $user->user_id]) }}"
                                                     class="btn btn-primary">Oui</a>
                                             </div>
                                         </div>

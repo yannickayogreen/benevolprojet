@@ -84,7 +84,9 @@ class BenevoleController extends Controller
 
     public function consultermission()
     {
-        return view('benevole.consultermission');
+
+        $mission=Mission::where('statut','accepté')->get();
+        return view('benevole.consultermission',compact('mission'));
     }
     public function missions_dispo(){
         $missions=[];
