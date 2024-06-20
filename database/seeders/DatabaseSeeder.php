@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
                     'structure_id' => $structure->id,
                 ]);
         });
+        $this->call(MissionsTableSeeder::class);
         User::factory(30)->create();
         User::factory()->create([
             'nom'=>'admin_OSCN',

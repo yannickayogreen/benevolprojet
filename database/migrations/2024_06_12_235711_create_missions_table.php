@@ -20,8 +20,6 @@ return new class extends Migration
             $table->string('lieu')->nullable();
             $table->string('statut')->nullable();
             $table->string('rapport')->nullable();
-            $table->string('titre')->nullable();
-            $table->timestamp('date_debut');
             $table->timestamp('date_debut')->nullable();
             $table->timestamp('date_fin')->nullable();
             $table->integer('effectif')->nullable();

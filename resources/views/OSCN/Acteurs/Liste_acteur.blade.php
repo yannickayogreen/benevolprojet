@@ -38,8 +38,8 @@
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Nom</th>
-                            <th>Prénoms</th>
+                            <th>Nom/Prénoms</th>
+
                             <th>Email</th>
                             <th>Contact</th>
                             <th>Rôle</th>
@@ -49,9 +49,8 @@
                     <tbody>
                         @foreach($acteurs as $acteur)
             <tr>
-                <td>{{ $acteur->id }}</td>
-                <td>{{ $acteur->nom }}</td>
-                <td>{{ $acteur->prenoms }}</td>
+
+                <td>{{ $acteur->nom }} {{ $acteur->prenoms }}</td>
                 <td>{{ $acteur->email }}</td>
                 <td>{{ $acteur->contact }}</td>
                 <td>{{ $acteur->role->nom }}</td> <!-- Assurez-vous que la relation est définie -->

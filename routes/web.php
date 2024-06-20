@@ -40,6 +40,7 @@ Route::get('/create_compte', function () {
 
 Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
 Route::post('/login',[AuthController::class,'login'])->name("login");
+Route::get('/logout',[AuthController::class,'logout'])->name("logout");
 
 
 
@@ -78,5 +79,19 @@ Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'in
 Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
 
 Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
+Route::get('mission_accepte', [ChargeStructurController::class, 'mission_accepte']);
+Route::get('liste_benevole_structure', [ChargeStructurController::class, 'liste_benevole_structure']);
+Route::get('add_catégorie_view', [ChargeStructurController::class, 'add_catégorie_view']);
+
+Route::post('Ajoute_catégorie', [ChargeStructurController::class, 'Ajoute_catégorie']);
+Route::get('Editer_catégorieview/{id}', [ChargeStructurController::class, 'editcategorie']);
+
+Route::post('Editer_catégorie/{id}', [ChargeStructurController::class, 'updatecategorie']);
+Route::any('Supprimer_catégorie/{id}', [ChargeStructurController::class, 'deletecategorie']);
+
+
+
+
+Route::get('/update_statut_mission/{id}/{valeur}', [ChargeStructurController::class, 'updateStatus'])->name('missions.accepter');
 
 Route::resource('categories', CategorieController::class);

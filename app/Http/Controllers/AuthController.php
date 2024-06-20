@@ -90,7 +90,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             switch(Auth::user()->role_id){
                 case "1": return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
-                case "2": return redirect('/charge-structur/structures/index')->with('success', 'Connexion réussie.');
+                case "2": return redirect('/charge-structur/structures')->with('success', 'Connexion réussie.');
                 case "3": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
                 case "4": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
                 case "7": return redirect('/structure/missions/index')->with('success', 'Connexion réussie.');
