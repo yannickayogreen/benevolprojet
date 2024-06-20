@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('activites', function (Blueprint $table) {
-            $table->foreign('mission_id')->references('id')->on('missions')->onDelete('cascade');
+        Schema::create('categorie_user', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('categorie_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->timestamps();
         });
     }
 
@@ -21,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('activites', function (Blueprint $table) {
-            $table->dropForeign(['mission_id']);
-        });
+        Schema::dropIfExists('categorie_user');
     }
 };

@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class BenevoleController extends Controller
 {
@@ -26,7 +27,6 @@ class BenevoleController extends Controller
         // Vous pouvez ajouter des données supplémentaires à passer à la vue
 
         $user = Auth::user();
-        $user->competences = json_decode($user->competences);
         return view('benevole.Profile', compact('user'));
     }
 
@@ -52,9 +52,7 @@ class BenevoleController extends Controller
             'situation_pro' => 'string|in:Travailleur,Etudiant,Elève',
 
         ]);
-
-
-
+        /** @var \App\Models\User $user **/
         $user = Auth::user();
         $user->nom = $request->post('nom');
         $user->prenoms = $request->post('prenoms');
@@ -70,28 +68,23 @@ class BenevoleController extends Controller
         $user->num_piece = $request->post('num_piece');
         $user->lieu_residence = $request->post('lieu_residence');
         $user->situation_pro = $request->post('situation_pro');
-
         $user->save();
-
         return redirect()->back()->with('success', 'Profile updated successfully.');
     }
 
 
 
-    public function consultermission(){
-
-
+    public function consultermission()
+    {
         return view('benevole.consultermission');
     }
 
 
 
-    public function boitereception(){
+    public function boitereception()
+    {
 
 
         return view('benevole.boitereception');
-
     }
-
-
 }

@@ -16,7 +16,6 @@ class Mission extends Model
     protected $fillable = [
         'user_id',
         'structure_id',
-        'categorie_id',
         'reference',
         'description',
         'statut',
@@ -45,15 +44,9 @@ class Mission extends Model
         return $this->belongsTo(Structure::class);
     }
     public function user(){
-        return $this->belongsTo(User::class);
+        return $this->belongsToMany(User::class);
     }
-    public function categorieMission(){
-        return $this->belongsTo(CategorieMission::class);
-    }
-    public function participations(){
-        return $this->hasMany(Participation::class);
-    }
-    public function activites(){
-        return $this->hasMany(Activite::class);
+    public function categorie(){
+        return $this->belongsToMany(Categorie::class);
     }
 }

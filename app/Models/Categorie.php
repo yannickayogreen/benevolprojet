@@ -13,6 +13,9 @@ class Categorie extends Model
         'nom',
     ];
     public function users(){
-        return $this->hasMany(User::class);
+        return $this->belongsToMany(User::class);
+    }
+    public function missions(){
+        return $this->belongsToMany(Mission::class);
     }
 }

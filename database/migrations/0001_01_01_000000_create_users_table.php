@@ -16,16 +16,15 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('role_id');
+            $table->unsignedBigInteger('role_id')->nullable();
             $table->unsignedBigInteger('structure_id')->nullable();
-            $table->unsignedBigInteger('categorie_id')->nullable();
             $table->string('nom')->nullable();
             $table->string('prenoms')->nullable();
             $table->timestamp('date_naissance')->nullable();
             $table->string('lieu_naissance')->nullable();
             $table->string('sexe')->nullable();
             $table->boolean('nationnalite')->nullable();
-            $table->string('contact');
+            $table->string('contact')->nullable();
             $table->string('contact2')->nullable();
             $table->string('piece')->nullable();
             $table->string('num_piece')->nullable();
@@ -37,7 +36,6 @@ return new class extends Migration
             $table->string('situation_acad')->nullable();
             $table->string('langue')->nullable();
             $table->string('disponibilite')->nullable();
-            $table->json('competences')->nullable();
             $table->boolean('old_benevole')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();

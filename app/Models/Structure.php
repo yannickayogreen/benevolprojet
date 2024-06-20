@@ -15,8 +15,6 @@ class Structure extends Model
         'domaine',
         'num_enregistrement',
         'contacts',
-        'email',
-        'password',
     ];
     protected $hidden = [
         'password',

@@ -17,8 +17,6 @@ return new class extends Migration
             $table->string('domaine');
             $table->string('num_enregistrement');
             $table->string('contacts');
-            $table->string('email');
-            $table->string('password');
             $table->timestamps();
         });
     }

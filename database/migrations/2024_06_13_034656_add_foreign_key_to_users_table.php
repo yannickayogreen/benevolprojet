@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->foreign('role_id')->references('id')->on('roles');
-            $table->foreign('categorie_id')->references('id')->on('categories');
             $table->foreign('structure_id')->references('id')->on('structures')->onDelete('cascade');
         });
     }
@@ -25,7 +24,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropForeign(['role_id']);
-            $table->dropForeign(['categorie_id']);
             $table->dropForeign(['structure_id']);
         });
     }

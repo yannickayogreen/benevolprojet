@@ -20,7 +20,6 @@ class User extends Authenticatable
         'id',
         'role_id',
         'structure_id',
-        'categorie_Id',
         'nom',
         'prenoms',
         'date_naissance',
@@ -39,7 +38,6 @@ class User extends Authenticatable
         'situation_acad',
         'langue',
         'disponibilite',
-        'competences',
         'old_benevole',
         'email',
         'email_verified_at',
@@ -69,22 +67,18 @@ class User extends Authenticatable
             'handicap' => 'boolean',
             'scolarise' => 'boolean',
             'old_benevole' => 'boolean',
-            'competences' => 'array',
         ];
     }
     public function role(){
         return $this->belongsTo(Role::class);
     }
-    public function categorie(){
-        return $this->belongsTo(Categorie::class);
-    }
     public function structure(){
         return $this->belongsTo(Structure::class);
     }
-    public function participations(){
-        return $this->hasMany(Participation::class);
+    public function categories(){
+        return $this->belongToMany(Categorie::class);
     }
-    public function mission(){
-        return $this->hasOne(Mission::class);
+    public function missions(){
+        return $this->belongsToMany(Mission::class);
     }
 }

@@ -13,18 +13,17 @@ return new class extends Migration
     {
         Schema::create('missions', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id')->nullable();
-            $table->unsignedBigInteger('structure_id');
-            $table->unsignedBigInteger('categorie_id')->nullable();
-            $table->json('reference');
-            $table->text('description');
-            $table->string('lieu');
-            $table->string('statut');
+            $table->unsignedBigInteger('structure_id')->nullable();
+            $table->json('reference')->nullable();
+            $table->string('titre')->nullable();
+            $table->text('description')->nullable();
+            $table->string('lieu')->nullable();
+            $table->string('statut')->nullable();
             $table->string('rapport')->nullable();
-            $table->timestamp('date_debut');
+            $table->timestamp('date_debut')->nullable();
             $table->timestamp('date_fin')->nullable();
-            $table->integer('effectif');
-            $table->json('conditions');
+            $table->integer('effectif')->nullable();
+            $table->json('conditions')->nullable();
             $table->timestamps();
         });
     }

@@ -17,8 +17,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Categorie::factory(7)->create();
-        CategorieMission::factory(7)->create();
         Structure::factory(15)->create()->each(function($structure){
             $responsableRole = Role::where('nom', 'Responsable')->first();
             User::factory()->create([
@@ -27,7 +25,7 @@ class DatabaseSeeder extends Seeder
                     'structure_id' => $structure->id,
                 ]);
         });
-        User::factory(100)->create();
+        User::factory(30)->create();
         User::factory()->create([
             'nom'=>'admin_OSCN',
             'role_id' => Role::where('nom', 'OSCN_administrateur')->first()->id,
