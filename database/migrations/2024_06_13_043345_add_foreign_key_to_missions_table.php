@@ -12,9 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('missions', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
             $table->foreign('structure_id')->references('id')->on('structures')->onDelete('cascade');
-            $table->foreign('categorie_id')->references('id')->on('categorie_missions')->onDelete('cascade');
+
         });
     }
 
@@ -24,9 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('missions', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
             $table->dropForeign(['structure_id']);
-            $table->dropForeign(['categorie_id']);
+
         });
     }
 };

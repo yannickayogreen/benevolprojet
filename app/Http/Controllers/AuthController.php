@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Str;
+use PhpParser\Node\Stmt\Break_;
 
 class AuthController extends Controller
 {
@@ -87,33 +88,14 @@ class AuthController extends Controller
 
         // Tentative de connexion
         if (Auth::attempt($credentials)) {
-            if(Auth::user()->role_id=="3"){
-
-                return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+            switch(Auth::user()->role_id){
+                case "1": return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
+                case "2": return redirect('/charge-structur/structures/index')->with('success', 'Connexion réussie.');
+                case "3": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+                case "4": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+                case "7": return redirect('/structure/missions/index')->with('success', 'Connexion réussie.');
             }
-
-            if(Auth::user()->role_id=="1"){
-
-                return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
-            }
-            if(Auth::user()->role_id=="2"){
-
-                return redirect('/charge-structur/structures/index')->with('success', 'Connexion réussie.');
-            }
-
-
-
-
-            if(Auth::user()->role_id=="7"){
-
-                return redirect('/structure/missions/index')->with('success', 'Connexion réussie.');
-            }
-
-            // Redirection après connexion réussie
-
         }
-
-
         return redirect('/')->with('errors', 'Email ou mot de passe incorrect.');
         // Redirection après échec de la connexion
 

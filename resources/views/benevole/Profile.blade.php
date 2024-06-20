@@ -81,7 +81,6 @@
                       <div class="row">
                     <div class="col-lg-3 col-md-4 label">Competences</div>
                     <div class="col-lg-9 col-md-8">
-
                         @foreach($user->competences as $competence)
                           {{ $competence }},
                         @endforeach

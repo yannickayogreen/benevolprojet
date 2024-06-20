@@ -7,6 +7,8 @@ use App\Http\Controllers\BenevoleController;
 use App\Http\Controllers\AdministrateurController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChargeStructurController;
+use App\Http\Controllers\CategorieMissionController;
+use App\Http\Controllers\CategorieController;
 use App\Models\Participation;
 use App\Models\User;
 
@@ -70,13 +72,11 @@ Route::post('admin_envoi-attestations', [AdminController::class, 'envoiAttestati
 
 // Routes pour le chargé de structure
 Route::resource('charge-structur/structures', ChargeStructurController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
-    Route::resource('charge-structur/missions', ChargeStructurController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
-    Route::post('charge-structur/categorise-benevoles', [ChargeStructurController::class, 'categoriseBenevoles']);
-    Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
-    Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
+Route::resource('charge-structur/missions', ChargeStructurController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+Route::post('charge-structur/categorise-benevoles', [ChargeStructurController::class, 'categoriseBenevoles']);
+Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
+Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
 
-    Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
-    Route::get('Analyser_mission/{id}', [ChargeStructurController::class, 'analyser']);
+Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
 
-
-
+Route::resource('categories', CategorieController::class);

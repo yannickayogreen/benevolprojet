@@ -25,21 +25,11 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
-        $competencesBenevoles = [
-            'Gestion de projet',
-            'Communication',
-            'Travail en équipe',
-            'Organisation d\'événements',
-            'Sens de l\'initiative',
-            'Connaissances informatiques',
-            'Compétences en enseignement'
-        ];
-        $selectedCompetencesBenevoles = $this->faker->randomElements($competencesBenevoles, rand(1, count($competencesBenevoles)));
-        $role_id = Role::where('nom','Benevole')->first();
-        $categorieIds = Categorie::all()->pluck('id')->toArray();
+
+
+        $role_id = Role::where('nom', 'Benevole')->first();
         return [
             'role_id' => $role_id->id,
-            'categorie_id' => $this->faker->randomElement($categorieIds),
             'nom' => $this->faker->lastName,
             'prenoms' => $this->faker->firstName,
             'date_naissance' => $this->faker->dateTimeBetween('-50 years', '-18 years'),
@@ -58,7 +48,6 @@ class UserFactory extends Factory
             'situation_acad' => $this->faker->optional()->word,
             'langue' => $this->faker->randomElement(['Français', 'Anglais']),
             'disponibilite' => $this->faker->optional()->word,
-            'competences' => $selectedCompetencesBenevoles,
             'old_benevole' => $this->faker->boolean(false),
             'email' => $this->faker->unique()->safeEmail,
             'email_verified_at' => $this->faker->optional()->dateTime,

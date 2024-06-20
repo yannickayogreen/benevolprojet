@@ -23,8 +23,6 @@ class StructureFactory extends Factory
             'domaine' => $this->faker->word,
             'num_enregistrement' => $this->faker->unique()->regexify('[A-Za-z0-9]{10}'),
             'contacts' => $this->faker->phoneNumber,
-            'email' => $this->faker->unique()->safeEmail,
-            'password' => bcrypt('password'), // ou vous pouvez utiliser Hash::make('password')
             'created_at' => now(),
             'updated_at' => now(),
         ];
