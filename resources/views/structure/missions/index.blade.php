@@ -1,7 +1,6 @@
 @extends('structure.inclusion.main')
 @section('title', 'Toutes les missions')
 @section('content')
-
     @if ($missions==null)
         <div class="d-flex flex-sm-column justify-content-center align-items-center">
             <div class="text-center mt-3">
@@ -12,26 +11,32 @@
             </div>
         </div>
     @else
-        @foreach ($missions as $mission)
-            <div class="accordion" id="accordionPanelsStayOpenExample">
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
-                            aria-controls="panelsStayOpen-collapseOne">
-                            {{$mission->titre}} | {{$mission->statut}}
-                        </button>
-                    </h2>
-                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse">
-                        <div class="accordion-body">
-                            <strong>Description: </strong> {{$mission->description}}
-                        </div>
-                        <div class="accordion-body">
-                            <a href="{{route('structure.missions.show',$mission->id)}}" class="btn btn-primary">Plus d'informations</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endforeach
+    <table class="table datatable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Intitulé</th>
+                <th>Lieu</th>
+                <th>Période</th>
+                <th>Effectif</th>
+                <th>Statut</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($missions as $mission)
+                <tr>
+                    <td>{{$loop->index+1}}</td>
+                    <td>{{$mission->titre}}</td>
+                    <td>{{$mission->lieu}}</td>
+                    <td>Du {{$mission->date_debut->format('d-m-Y')}} au {{$mission->date_fin->format('d-m-Y')}}</td>
+                    <td>{{$mission->effectif}}</td>
+                    <td>{{$mission->statut}}</td>
+                    <td><a class="btn btn-primary" href="{{route('structure.missions.show',$mission->id)}}">Informations</a></td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
     @endif
 @endsection

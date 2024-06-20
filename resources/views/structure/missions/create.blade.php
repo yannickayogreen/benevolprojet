@@ -5,45 +5,6 @@
     <h3>Mettez les informations de la mission à proposer ici</h3>
     <form action="{{ route('structure.missions.create') }}" method="POST">
         @csrf
-        <!--h4 class="mt-4">Références de la missions</h4>
-        < Nom et Prénom >
-        <div class="row mt-3">
-            <div class="form-group col-md-6">
-                <label for="nom">Nom</label>
-                <input type="text" class="form-control @error('nom') is-invalid @enderror" id="nom" name="nom" value="{{ old('nom') }}" required maxlength="50">
-                @error('nom')
-                <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-            <div class="form-group col-md-6">
-                <label for="prenom">Prénom</label>
-                <input type="text" class="form-control @error('prenom') is-invalid @enderror" id="prenom" name="prenom" value="{{ old('prenom') }}" required maxlength="255">
-                @error('prenom')
-                <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-        </div>
-
-        <!-- Contact et Email >
-        <div class="row mt-3">
-            <div class="form-group col-md-6">
-                <label for="contact">Contact</label>
-                <input type="text" class="form-control @error('contact') is-invalid @enderror" id="contact" name="contact" value="{{ old('contact') }}" required maxlength="100">
-                @error('contact')
-                <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-            <div class="form-group col-md-6">
-                <label for="email">Email</label>
-                <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" required maxlength="50">
-                @error('email')
-                <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-        </div>
-
-        < Description -->
-        <h4 class="mt-4">Autres informations</h4>
         <div class="form-group">
             <label for="lieu">Titre de la mission</label>
             <input type="text" class="form-control @error('titre') is-invalid @enderror" id="titre" name="titre" value="{{ old('titre') }}" required maxlength="255">
@@ -94,6 +55,17 @@
         </div>
 
         <!-- Conditions (Checkboxes) -->
+        <div class="row mt-3">
+            <label for="catégories">Catégories</label>
+            <div class="form-group">
+                @foreach ($categories as $categorie)
+                    <div class="form-check mt-2">
+                        <input class="form-check-input @error('categories') is-invalid @enderror" type="checkbox" id="condition_{{$categorie->id}}" name="categories[]" value="{{$categorie->id}}">
+                        <label class="form-check-label" for="condition_{{$categorie->id}}">{{$categorie->nom}}</label>
+                    </div>
+                @endforeach
+            </div>
+        </div>
         <div class="row mt-3">
             <label for="conditions">Conditions</label>
             <div class="form-group col-md-6">

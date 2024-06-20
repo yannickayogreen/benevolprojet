@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -23,8 +24,9 @@ class StructureController extends Controller
     }
     public function create_mission(Request $request){
         if($request->method() == 'GET'){
+            $categories=Categorie::all();
             $page=['mission','create'];
-            return view('structure.missions.create',['page'=>$page]);
+            return view('structure.missions.create',compact('categories','page'));
         }
         $user=Auth::user();
         $validate=Validator::make($request->all(),[
@@ -34,6 +36,7 @@ class StructureController extends Controller
             'date_debut'=>'required',
             'date_fin'=>'required',
             'effectif'=>'required',
+            'categories'=>'required|array',
         ]);
         if($validate->fails()){
             return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
@@ -49,7 +52,8 @@ class StructureController extends Controller
         $date_fin=$request->input('date_fin');
         $effectif=$request->input('effectif');
         $conditions=$request->input('options', []);
-        Mission::create([
+        $categories=$request->input('categories', []);
+        $mission=Mission::create([
             'structure_id'=>$user->structure->id,
             'reference'=>[
                 'nom'=>$nom,
@@ -66,6 +70,10 @@ class StructureController extends Controller
             'effectif'=>$effectif,
             'conditions'=>$conditions
         ]);
+        foreach($categories as $categorie){
+            $categorie=Categorie::find($categorie);
+            $categorie->missions()->attach($mission->id);
+        }
         return redirect()->route('structure.missions.index')->with('success','Mission ajoutée avec succès');
     }
     public function show_mission(Mission $mission){

@@ -47,7 +47,7 @@ class Mission extends Model
     public function users(){
         return $this->belongsToMany(User::class);
     }
-    public function categorie(){
+    public function categories(){
         return $this->belongsToMany(Categorie::class);
     }
 }
