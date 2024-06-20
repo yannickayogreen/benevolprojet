@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('lieu');
             $table->string('statut');
             $table->string('rapport')->nullable();
+            $table->string('titre')->nullable();
             $table->timestamp('date_debut');
             $table->timestamp('date_fin')->nullable();
             $table->integer('effectif');

@@ -96,7 +96,19 @@ class ChargeStructurController extends Controller
 
   return view('chargé_structure.Liste_mission',compact('Mission','benevole'));
 
-
-
     }
+
+    public function analyser($id){
+
+
+        $benevole=User::where('id','4')->get();
+        $mission=Mission::where('id',$id)->first();
+
+
+        return view('chargé_structure.analyser',compact('mission','benevole'));
+
+          }
+
+
 }
+

@@ -11,17 +11,17 @@
 
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
-          <i class="bi bi-menu-button-wide"></i><span>Gestion des acteurs</span><i class="bi bi-chevron-down ms-auto"></i>
+          <i class="bi bi-menu-button-wide"></i><span>Gestion des missions</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
           <li>
             <a href="/Ajoute_acteurView">
-              <i class="bi bi-circle"></i><span>Creation des acteurs</span>
+              <i class="bi bi-circle"></i><span>Creation de missions</span>
             </a>
           </li>
           <li>
-            <a href="/Liste_acteur">
-              <i class="bi bi-circle"></i><span>Liste des acteurs</span>
+            <a href="/liste_mission">
+              <i class="bi bi-circle"></i><span>Liste des missions</span>
             </a>
 
           </li>
