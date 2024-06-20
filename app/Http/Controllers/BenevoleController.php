@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Categorie;
+use App\Models\Mission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -25,9 +27,9 @@ class BenevoleController extends Controller
     public function profile()
     {
         // Vous pouvez ajouter des données supplémentaires à passer à la vue
-
+        $categories=Categorie::all();
         $user = Auth::user();
-        return view('benevole.Profile', compact('user'));
+        return view('benevole.Profile', compact('user','categories'));
     }
 
 
@@ -45,7 +47,6 @@ class BenevoleController extends Controller
             'nationnalite' => 'string|in:Oui,Non',
             'scolarise' => 'string|in:Oui,Non',
             'handicap' => 'string|in:Oui,Non',
-            'competences' => 'nullable|array',
             'piece' => 'string|in:CNI,Attestation d’identité,Extrait de Naissance,Passport',
             'num_piece' => 'string|max:255',
             'lieu_residence' => 'string|max:255',
@@ -63,11 +64,18 @@ class BenevoleController extends Controller
         $user->nationnalite = $request->post('nationnalite');
         $user->scolarise = $request->post('scolarise');
         $user->handicap = $request->post('handicap');
-        $user->competences = json_encode($request->post('competences'));
         $user->piece = $request->post('piece');
         $user->num_piece = $request->post('num_piece');
         $user->lieu_residence = $request->post('lieu_residence');
         $user->situation_pro = $request->post('situation_pro');
+        foreach(Categorie::all() as $categorie){
+            if($user->categories->contains('nom',$categorie->nom)){
+                $user->categories()->detach($categorie->id);
+            }
+        }
+        foreach($request->post('categories',[]) as $categorie){
+            $user->categories()->attach($categorie);
+        }
         $user->save();
         return redirect()->back()->with('success', 'Profile updated successfully.');
     }
@@ -77,6 +85,43 @@ class BenevoleController extends Controller
     public function consultermission()
     {
         return view('benevole.consultermission');
+    }
+    public function missions_dispo(){
+        $missions=[];
+        $user=Auth::user();
+        $categories=$user->categories;
+        foreach(Mission::all() as $mission){
+            if($mission->statut=='ACCEPTE'){
+                if(empty(array_intersect($mission->categories,$categories))){
+                    $missions[]=$mission;
+                }
+            }
+        }
+        return view('benevole.missions_dispo',compact('missions','user'));
+    }
+    public function postuler($id){
+        /** @var \App\Models\User $user **/
+        $user=Auth::user();
+        $user->missions()->attach(Mission::find($id));
+        return redirect()->back()->with('success', 'Mission postulée');
+    }
+    public function depostuler($id){
+        /** @var \App\Models\User $user **/
+        $user=Auth::user();
+        $user->missions()->detach(Mission::find($id));
+        return redirect()->back()->with('success', 'Mission dépostulée');
+    }
+    public function missions_postule(){
+        $user=Auth::user();
+        return view('benevole.missions.postulee',compact('user'));
+    }
+    public function en_cours(){
+        $user=Auth::user();
+        return view('benevole.missions.en_cours',compact('user'));
+    }
+    public function missions_terminees(){
+        $user=Auth::user();
+        return view('benevole.missions.missions_terminees',compact('user'));
     }
 
 

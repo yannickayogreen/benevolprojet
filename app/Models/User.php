@@ -76,7 +76,7 @@ class User extends Authenticatable
         return $this->belongsTo(Structure::class);
     }
     public function categories(){
-        return $this->belongToMany(Categorie::class);
+        return $this->belongsToMany(Categorie::class);
     }
     public function missions(){
         return $this->belongsToMany(Mission::class);

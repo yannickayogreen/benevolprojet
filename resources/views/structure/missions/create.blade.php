@@ -45,6 +45,13 @@
         <!-- Description -->
         <h4 class="mt-4">Autres informations</h4>
         <div class="form-group">
+            <label for="lieu">Titre de la mission</label>
+            <input type="text" class="form-control @error('titre') is-invalid @enderror" id="titre" name="titre" value="{{ old('titre') }}" required maxlength="255">
+            @error('titre')
+            <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
+        </div>
+        <div class="form-group mt-3">
             <label for="description">Description</label>
             <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" required>{{ old('description') }}</textarea>
             @error('description')
@@ -124,7 +131,7 @@
                 @enderror
             </div>
         </div>
-        
+
 
         <!-- Submit Button -->
         <div class="d-flex justify-content-center align-items-center mt-3 mb-3">

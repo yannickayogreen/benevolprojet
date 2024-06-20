@@ -7,9 +7,6 @@ use App\Http\Controllers\BenevoleController;
 use App\Http\Controllers\AdministrateurController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChargeStructurController;
-use App\Http\Controllers\CategorieMissionController;
-use App\Http\Controllers\CategorieController;
-use App\Models\Participation;
 use App\Models\User;
 
 
@@ -17,10 +14,10 @@ use App\Models\User;
 // Route::match(['get','post'],'/structure/forgot_password',[StructureController::class,'forgot_password'])->name('structure.forgot_password');
 // Route::match(['get','post'],'/structure/reset_password/{token?}',[StructureController::class,'reset_password'])->name('structure.reset_password');
 
-Route::get('/structure/missions/index',[StructureController::class,'index'])->name('structure.missions.index');
-Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create'])->name('structure.missions.create');
-Route::get('/structure/missions/show/{mission}',[StructureController::class,'show'])->name('structure.missions.show');
-Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose'])->name('structure.missions.choose');
+Route::get('/structure/missions/index',[StructureController::class,'index_mission'])->name('structure.missions.index');
+Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create_mission'])->name('structure.missions.create');
+Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
+Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose_chief'])->name('structure.missions.choose');
 
 Route::get('/', function () {
 
@@ -79,4 +76,9 @@ Route::post('charge-structur/rapports', [ChargeStructurController::class, 'conso
 
 Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
 
-Route::resource('categories', CategorieController::class);
+Route::get('/missions/disponibles', [BenevoleController::class, 'missions_dispo'])->name('missions.disponibles');
+Route::get('/missions/postuler/{id}', [BenevoleController::class, 'postuler'])->name('missions.postuler');
+Route::get('/missions/depostuler/{id}', [BenevoleController::class, 'depostuler'])->name('missions.depostuler');
+Route::get('/missions/postulees', [BenevoleController::class, 'missions_postule'])->name('missions.postulees');
+Route::get('/missions/en-cours', [BenevoleController::class, 'en_cours'])->name('missions.en_cours');
+Route::get('/missions/terminees', [BenevoleController::class, 'missions_terminees'])->name('missions.terminees');

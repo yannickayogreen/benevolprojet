@@ -34,6 +34,10 @@
 
                 <!-- Description -->
                 <div class="form-group mb-3">
+                    <h5>Titre</h5>
+                    <p id="lieu" class="form-control-plaintext border p-2">{{ $mission->titre }}</p>
+                </div>
+                <div class="form-group mb-3">
                     <h5>Description</h5>
                     <p id="description" class="form-control-plaintext border p-2">{{ $mission->description }}</p>
                 </div>
