@@ -2,33 +2,43 @@
 
     <ul class="sidebar-nav" id="sidebar-nav">
 
-        <li class="nav-item ">
-            <a class="nav-link collapsed" href="#">
-                <i class="bi bi-grid"></i>
-                <span>Tableau de bord</span>
-            </a>
-        </li><!-- End Dashboard Nav -->
+      <li class="nav-item">
+        <a class="nav-link collapsed" href="/structure/missions/index">
+          <i class="bi bi-house"></i>
+          <span>Tableau de bord</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
 
-        <li class="nav-item">
-            <a class="nav-link {{$page[0]!="mission" ? 'collapsed' : ''}}" data-bs-target="#mission-nav" data-bs-toggle="collapse" href="#">
-                <span>Mission</span><i class="bi bi-chevron-down ms-auto"></i>
-            </a>
-            <ul id="mission-nav" class="nav-content collapse {{$page[0]!="mission" ? '' : 'show'}}" data-bs-parent="#sidebar-nav">
-                <li>
-                    <a href="{{route('structure.missions.index')}}" class="{{$page[1]!="index" ? '' : 'active'}}">
-                        <i class=""></i><span>Mes missions</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{route('structure.missions.create')}}" class="{{$page[1]!="create" ? '' : 'active'}}">
-                        <i class=""></i><span>Ajouter</span>
-                    </a>
-                </li>
-            </ul>
-        </li><!-- End Components Nav -->
+      <li class="nav-item">
+        <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+          <i class="bi bi-calendar2-check-fill"></i><span>Gestion des missions</span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
 
-        <li class="nav-heading">Pages</li>
+          <li>
+
+               <ul id="components-nav1" class="nav-content collapse1 " data-bs-parent="#sidebar-nav1">
+
+                <li>
+                    <a href="/mesMissions">
+                      <i class="bi bi-circle"></i><span>Mes missions</span>
+                    </a>
+                    <a href="{{route('structure.missions.create')}}">
+                        <i class="bi bi-circle"></i><span>Ajouter</span>
+                      </a>
+
+                  </li>
+
+                </ul>
+          </li>
+
+
+
+        </ul>
+      </li>
+
+
 
     </ul>
 
-</aside>
+  </aside><!-- End Sidebar-->

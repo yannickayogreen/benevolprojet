@@ -1,8 +1,21 @@
-@extends('structure.inclusion.main')
-@section('title', 'Détails de la Mission')
+@extends('structure.inclusion.master')
 @section('content')
-    <div class="container">
-        <div class="card">
+
+
+<main id="main" class="main">
+
+
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+
+
+          <div class="card">
+            <div class="pagetitle">
+                <h1>Detail de missions </h1>
+
+              </div><!-- End Page Title -->
+
             <div class="card-body">
                 <div class="form-group mb-3 mt-3">
                     <h5>Statut:</h5>
@@ -84,11 +97,24 @@
                         @endforeach
                     </tbody>
                 </table>
+                <div class="card-footer">
+                    <a href="{{ route('structure.missions.index') }}" class="btn btn-secondary">Retour à la liste</a>
+                </div>
 
             </div>
-            <div class="card-footer">
-                <a href="{{ route('structure.missions.index') }}" class="btn btn-secondary">Retour à la liste</a>
+
+
+              <!-- End Default Table Example -->
             </div>
-        </div>
-    </div>
+          </div>
+
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+
 @endsection
+
+
+

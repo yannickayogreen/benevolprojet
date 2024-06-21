@@ -22,6 +22,8 @@ Route::get('/structure/missions/launch/{mission}',[StructureController::class,'l
 Route::get('/structure/missions/accept/{mission}/{user}',[StructureController::class,'accept_user'])->name('structure.missions.accept_user');
 Route::get('/structure/missions/refuse/{mission}/{user}',[StructureController::class,'refuse_user'])->name('structure.missions.refuse_user');
 
+Route::get('/mesMissions',[StructureController::class,'index2']);
+
 Route::get('/', function () {
 
     return view('Auth.login');

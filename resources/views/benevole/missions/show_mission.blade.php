@@ -1,8 +1,59 @@
-@extends('structure.inclusion.main')
-@section('title', 'Détails de la Mission')
+@extends('layout.masterBenevole')
 @section('content')
-    <div class="container">
-        <div class="card">
+<style>
+    .pagetitle {
+        display: flex;
+        align-items: center;
+        margin-left: 8px;
+        font-weight: bold;
+         color: #ee771a;
+    }
+
+    .pagetitle i {
+        font-weight: bold;
+        margin-right: 10px; /* Adjust as needed */
+    }
+
+
+</style>
+
+
+
+<main id="main" class="main">
+
+    <section class="section">
+      <div class="row">
+        <div class="col-lg-12">
+
+            <div id="success-alert">
+                @if (Session('success'))
+                    <div class="alert alert-success text-center alert-dismissible fade show"
+                        role="alert">
+                        <i class="bi bi-check-circle me-1"></i>
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if (Session('errors'))
+                    <div class="alert alert-danger text-center alert-dismissible fade show"
+                        role="alert">
+                        <i class="bi bi-exclamation-octagon me-1"></i>
+                        {{ session('errors') }}
+                    </div>
+                @endif
+              </div>
+          <div class="card">
+
+            <br>
+
+            <div  class="pagetitle d-flex justify-content-between align-items-center">
+
+                <h1 ><i class="bi bi-eye"></i>Détail de la mission</h1>
+                <a  href="{{route('missions.disponibles')}}"  style="color:#43ab37 " type="button" class="btn btn-sm "><i class="bi bi-backspace-reverse-fill"></i> retour à la liste
+                </a>
+            </div>
+            <!-- End Page Title -->
+
             <div class="card-body">
                 <div class="form-group mb-3 mt-3">
                     <h5>Titre:</h5>
@@ -59,8 +110,22 @@
 
             <div class="card-footer">
 
-                <a href="{{ route('missions.disponibles') }}" class="btn btn-secondary">Retour à la liste</a>
+                <a class="btn btn-success"
+                                        href="{{ route('missions.postuler', $mission->id) }}">Postuler</a>
             </div>
-        </div>
-    </div>
+
+
+
+
+
+              <!-- End Default Table Example -->
+            </div>
+          </div>
+
+      </div>
+    </section>
+
+  </main><!-- End #main -->
+
+
 @endsection
