@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Categorie;
 use App\Models\CategorieMission;
+use App\Models\Mission;
 use App\Models\Role;
 use App\Models\Structure;
 use App\Models\User;
@@ -56,5 +57,11 @@ class DatabaseSeeder extends Seeder
             'role_id' => Role::where('nom', 'Ministre')->first()->id,
             'email' => 'testministre@example.com',
         ]);
+        Mission::factory(100)->create()->each(function($mission){
+            $categories=Categorie::inRandomOrder()->take(rand(1,6))->pluck('id')->toArray();
+            foreach($categories as $categorie){
+                $mission->categories()->attach($categorie);
+            }
+        });
     }
 }

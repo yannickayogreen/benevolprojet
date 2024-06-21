@@ -2,15 +2,34 @@
 @section('content')
 <main id="main" class="main">
     <h1>Missions en Cours</h1>
-    <ul>
-        @foreach($user->missions()->where('statut', 'EN_COURS')->get() as $mission)
-            <li>
-                <h2>{{ $mission->titre }}</h2>
-                <p>{{ $mission->description }}</p>
-                <p>Date de début : {{ $mission->date_debut }}</p>
-                <p>Date de fin : {{ $mission->date_fin }}</p>
-            </li>
-        @endforeach
-    </ul>
+    <table class="table datatable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Intitulé</th>
+                <th>Lieu</th>
+                <th>Période</th>
+                <th>Effectif</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($missions as $mission)
+                <tr>
+                    <td>{{ $loop->index + 1 }}</td>
+                    <td>{{ $mission->titre }}</td>
+                    <td>{{ $mission->lieu }}</td>
+                    <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
+                        {{ $mission->date_fin->format('d-m-Y') }}</td>
+                    <td>{{ $mission->effectif }}</td>
+                    <td><a class="btn btn-primary me-1"
+                            href="{{ route('missions.show_mission', $mission->id) }}">Informations</a><a
+                            class="btn btn-success"
+                            href="{{ route('missions.postuler', $mission->id) }}">Postuler</a></td>
+
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
 </main>
 @endsection

@@ -18,6 +18,9 @@ Route::get('/structure/missions/index',[StructureController::class,'index_missio
 Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create_mission'])->name('structure.missions.create');
 Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
 Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose_chief'])->name('structure.missions.choose');
+Route::get('/structure/missions/launch/{mission}',[StructureController::class,'launch'])->name('structure.missions.launch');
+Route::get('/structure/missions/accept/{mission}/{user}',[StructureController::class,'accept_user'])->name('structure.missions.accept_user');
+Route::get('/structure/missions/refuse/{mission}/{user}',[StructureController::class,'refuse_user'])->name('structure.missions.refuse_user');
 
 Route::get('/', function () {
 
@@ -77,6 +80,7 @@ Route::post('charge-structur/rapports', [ChargeStructurController::class, 'conso
 Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
 
 Route::get('/missions/disponibles', [BenevoleController::class, 'missions_dispo'])->name('missions.disponibles');
+Route::get('/missions/show/{id}', [BenevoleController::class, 'show_mission'])->name('missions.show_mission');
 Route::get('/missions/postuler/{id}', [BenevoleController::class, 'postuler'])->name('missions.postuler');
 Route::get('/missions/depostuler/{id}', [BenevoleController::class, 'depostuler'])->name('missions.depostuler');
 Route::get('/missions/postulees', [BenevoleController::class, 'missions_postule'])->name('missions.postulees');

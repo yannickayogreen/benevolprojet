@@ -90,19 +90,22 @@ class BenevoleController extends Controller
         $missions=[];
         $user=Auth::user();
         $categories=$user->categories;
-        foreach(Mission::all() as $mission){
-            if($mission->statut=='ACCEPTE'){
-                if(empty(array_intersect($mission->categories,$categories))){
-                    $missions[]=$mission;
+        foreach(Mission::where('statut','ACCEPTE')->get() as $mission){
+            if(!$user->missions->contains('id',$mission->id)){
+                foreach($categories as $categorie){
+                    if($mission->categories->contains('nom',$categorie->nom)){
+                        $missions[]=$mission;
+                    }
                 }
             }
         }
-        return view('benevole.missions_dispo',compact('missions','user'));
+        return view('benevole.missions.missions_dispo',compact('missions','user'));
     }
     public function postuler($id){
         /** @var \App\Models\User $user **/
         $user=Auth::user();
         $user->missions()->attach(Mission::find($id));
+        $user->missions()->updateExistingPivot($id,['statut'=>'EN COURS']);
         return redirect()->back()->with('success', 'Mission postulée');
     }
     public function depostuler($id){
@@ -113,15 +116,23 @@ class BenevoleController extends Controller
     }
     public function missions_postule(){
         $user=Auth::user();
-        return view('benevole.missions.postulee',compact('user'));
+        $missions=$user->missions->where('statut','ACCEPTEE');
+        return view('benevole.missions.postulee',compact('missions'));
     }
     public function en_cours(){
         $user=Auth::user();
-        return view('benevole.missions.en_cours',compact('user'));
+        $missions=$user->missions->where('statut','EN COURS');
+        return view('benevole.missions.en_cours',compact('missions'));
     }
     public function missions_terminees(){
         $user=Auth::user();
-        return view('benevole.missions.missions_terminees',compact('user'));
+        $missions=$user->missions->where('statut','TERMINEE');
+        return view('benevole.missions.missions_terminees',compact('missions'));
+    }
+    public function show_mission($id){
+        $page=['benevole_mission','all'];
+        $mission=Mission::find($id);
+        return view('benevole.missions.show_mission',compact('mission','page'));
     }
 
 

@@ -16,7 +16,6 @@ class Mission extends Model
     protected $fillable = [
         'user_id',
         'structure_id',
-        'reference',
         'titre',
         'description',
         'statut',

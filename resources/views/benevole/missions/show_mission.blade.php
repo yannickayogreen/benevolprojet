@@ -1,0 +1,66 @@
+@extends('structure.inclusion.main')
+@section('title', 'Détails de la Mission')
+@section('content')
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <div class="form-group mb-3 mt-3">
+                    <h5>Titre:</h5>
+                    <p id="lieu" class="form-control-plaintext border p-2">{{ $mission->titre }}</p>
+                </div>
+                <div class="form-group mb-3">
+                    <h5>Description:</h5>
+                    <p id="description" class="form-control-plaintext border p-2">{{ $mission->description }}</p>
+                </div>
+
+                <!-- Lieu et Dates -->
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <h5>Lieu:</h5>
+                        <p id="lieu" class="form-control-plaintext border p-2">{{ $mission->lieu }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Date de début:</h5>
+                        <p id="date_debut" class="form-control-plaintext border p-2">
+                            {{ $mission->date_debut->format('d-m-Y') }}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Date de fin:</h5>
+                        <p id="date_fin" class="form-control-plaintext border p-2">
+                            {{ $mission->date_fin->format('d-m-Y') }}</p>
+                    </div>
+                </div>
+
+                <!-- Effectif -->
+                <div class="form-group mb-3">
+                    <h5>Effectif</h5>
+                    <p id="effectif" class="form-control-plaintext border p-2">{{ $mission->effectif }} bénévoles</p>
+                </div>
+
+                <!-- Conditions -->
+                <div class="form-group mb-3">
+                    <h5>Categories:</h5>
+                    <ul>
+                        @foreach ($mission->categories as $categorie)
+                            <li>{{ $categorie->nom }}</li>
+                        @endforeach
+                    </ul>
+
+                </div>
+                <div class="form-group mb-3">
+                    <h5>Conditions:</h5>
+                    <ul>
+                        @foreach ($mission->conditions as $condition)
+                            <li>{{ $condition }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card-footer">
+
+                <a href="{{ route('missions.disponibles') }}" class="btn btn-secondary">Retour à la liste</a>
+            </div>
+        </div>
+    </div>
+@endsection
