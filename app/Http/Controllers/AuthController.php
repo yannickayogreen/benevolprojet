@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Categorie;
 
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\Events\PasswordReset;
+
 use Illuminate\Support\Str;
 use PhpParser\Node\Stmt\Break_;
 
@@ -74,6 +76,15 @@ class AuthController extends Controller
     }
 
 
+    public function create_compte(){
+
+        $categorie=Categorie::all();
+
+        return view('Auth.create_compte',compact('categorie'));
+    }
+
+
+
     public function login(Request $request)
     {
         if($request->method()=="GET"){
@@ -90,7 +101,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             switch(Auth::user()->role_id){
                 case "1": return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
-                case "2": return redirect('/charge-structur/structures/index')->with('success', 'Connexion réussie.');
+                case "2": return redirect('/charge-structur/structures')->with('success', 'Connexion réussie.');
                 case "3": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
                 case "4": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
                 case "7": return redirect('/structure/missions/index')->with('success', 'Connexion réussie.');

@@ -3,16 +3,65 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Structure;
+use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\User;
+use Carbon\Carbon;
+
 
 class ChargeStructurController extends Controller
 {
     // Afficher la liste des structures d'accueil
     public function index()
     {
-        $structures = Structure::all();
-        return view('chargé_structure.Dashboard', compact('structures'));
+
+        $today = Carbon::today();
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $startOfYear = Carbon::now()->startOfYear();
+
+        $missiontoday = Mission::where('statut', 'ACCEPTEE')
+            ->whereDate('created_at', $today)
+            ->count();
+
+        $missionmonth = Mission::where('statut', 'ACCEPTEE')
+            ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
+            ->count();
+
+        $missionYear = Mission::where('statut', 'ACCEPTEE')
+            ->whereBetween('created_at', [$startOfYear, Carbon::now()])
+            ->count();
+
+
+            $benevoletoday = User::where('role_id','4')
+            ->whereDate('created_at', $today)
+            ->count();
+
+        $benevolemonth =  User::where('role_id','4')
+            ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
+            ->count();
+
+        $benevoleYear =  User::where('role_id','4')
+            ->whereBetween('created_at', [$startOfYear, Carbon::now()])
+            ->count();
+
+            $structuretoday = Structure::whereDate('created_at', $today)
+            ->count();
+
+        $structuremonth =  Structure::whereBetween('created_at', [$startOfMonth, Carbon::now()])
+            ->count();
+
+        $structureYear =  Structure::whereBetween('created_at', [$startOfYear, Carbon::now()])
+            ->count();
+
+
+
+
+
+        return view('chargé_structure.Dashboard',compact(
+            'missiontoday','missionmonth', 'missionYear',
+        'benevoletoday','benevolemonth','benevoleYear',
+        'structuretoday','benevolemonth','structureYear'
+    ));
 
     }
 
@@ -90,13 +139,187 @@ class ChargeStructurController extends Controller
 
     public function liste_mission(){
 
-  $Mission=Mission::all();
-  $benevole=User::where('role_id','4')->get();
+        $Mission=Mission::where('statut','en attente')->get();
+        return view('chargé_structure.Liste_mission_attente',compact('Mission'));
+
+    }
+
+    public function liste_mission_en_cours(){
+
+        $Mission=Mission::where('statut','ACCEPTEE')->get();
+
+        return view('chargé_structure.Liste_mission_encours',compact('Mission'));
+
+    }
 
 
-  return view('chargé_structure.Liste_mission',compact('Mission','benevole'));
+    public function liste_mission_terminer(){
 
+        $Mission=Mission::where('statut','ACCEPTEE')->get();
+
+        return view('chargé_structure.liste_mission_terminer',compact('Mission'));
+
+    }
+
+    public function liste_mission_refuser(){
+
+        $Mission=Mission::where('statut','ACCEPTEE')->get();
+
+        return view('chargé_structure.liste_mission_refuser',compact('Mission'));
+
+    }
+
+    public function detail_mission($id){
+
+
+        $mission = Mission::find($id);
+
+        return view('chargé_structure.detail_mission',compact('mission'));
+
+    }
+
+
+
+
+
+
+
+
+
+//categorie
+    public function add_catégorie_view(){
+
+        $categories=Categorie::all();
+        return view ('chargé_structure.add_catégorie',compact('categories'));
+    }
+
+    public function Ajoute_catégorie(Request $request){
+
+        $request->validate([
+            'nom' => 'required'
+         ]);
+
+         Categorie::create($request->all());
+
+
+         return redirect()->back()->with('success','Catégorie ajouté avec succès.');
+    }
+
+
+    public function editcategorie($id)
+    {
+        $categorie = Categorie::find($id);
+
+        return view ('chargé_structure.edit_catégorie',compact('categorie'));
+    }
+
+    public function updatecategorie(Request $request, $id)
+    {
+        $request->validate([
+            'nom' => 'required|string|max:255',
+        ]);
+
+        $category = Categorie::find($id);
+
+        if ($category) {
+            $category->nom = $request->input('nom');
+            $category->save();
+
+            return redirect('/add_catégorie_view')->with('success', 'Categorie modifié avec succès.');
+        }
+
+        return redirect('/add_catégorie_view')->with('errors', 'Erreur lors de la modification');
 
 
     }
+
+    public function deletecategorie($id)
+    {
+        $category = Categorie::find($id);
+
+        if ($category) {
+            $category->delete();
+
+            return redirect('/add_catégorie_view')->with('success', 'Categorie supprimé avec succès.');
+        }
+
+        return redirect('/add_catégorie_view')->with('errors', 'Erreur lors de la suppression');
+
+    }
+
+
+
+    //fin categorie
+
+
+
+    public function mission_accepte(){
+
+        $Mission=Mission::where("Statut","ACCEPTEE")->get();
+     return view('chargé_structure.Liste_mission_accepte',compact('Mission'));
+
+    }
+
+    public function liste_benevole_structure(){
+
+        $acteurs = User::where('role_id', '=', 4)->get();
+     return view('chargé_structure.Liste_benevole',compact('acteurs'));
+
+    }
+
+
+
+
+
+    public function analyser($id){
+
+
+        $benevole=User::where('id','4')->get();
+        $mission=Mission::where('id',$id)->first();
+
+
+        return view('chargé_structure.analyser',compact('mission','benevole'));
+
+          }
+
+
+
+
+          public function updateStatus($id,$status)
+          {
+              // Find the mission by its ID
+              $mission = Mission::find($id);
+
+              // Check if the mission exists
+              if ($mission) {
+
+
+                if($status=="1"){
+                    $mission->statut = 'ACCEPTEE';
+                    $mission->save();
+
+                    // Redirect with a success message
+                    return redirect('/liste_mission_en_attente')->with('success', 'Mission accepté avec succès.');
+
+
+                }else{
+
+                    $mission->statut = 'REFUSEE';
+                    $mission->save();
+
+                    // Redirect with a success message
+                    return redirect('/liste_mission_en_attente')->with('errors', 'Mission refusé avec succès.');
+
+
+                }
+                  // Update the mission status to 'accepted'
+                   }
+
+              // Redirect with an error message if the mission doesn't exist
+              return redirect()->back()->with('error', 'Mission not found.');
+          }
+
+
+
 }
+

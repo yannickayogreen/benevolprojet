@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Validator;
 
 class StructureController extends Controller
 {
-    public function index_mission(){
+    public function index(){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
@@ -41,6 +41,10 @@ class StructureController extends Controller
         if($validate->fails()){
             return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
         }
+        $nom="ok";
+        $prenom="ok";
+        $contact="ok";
+        $email="ok";
         $titre=$request->input('titre');
         $description=$request->input('description');
         $lieu=$request->input('lieu');
@@ -70,7 +74,10 @@ class StructureController extends Controller
         return redirect()->route('structure.missions.index')->with('success','Mission ajoutée avec succès');
     }
     public function show_mission(Mission $mission){
+
         $page=['mission','show'];
+
+
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);
     }
     public function launch_mission(Mission $mission){

@@ -14,7 +14,7 @@ use App\Models\User;
 // Route::match(['get','post'],'/structure/forgot_password',[StructureController::class,'forgot_password'])->name('structure.forgot_password');
 // Route::match(['get','post'],'/structure/reset_password/{token?}',[StructureController::class,'reset_password'])->name('structure.reset_password');
 
-Route::get('/structure/missions/index',[StructureController::class,'index_mission'])->name('structure.missions.index');
+Route::get('/structure/missions/index',[StructureController::class,'index'])->name('structure.missions.index');
 Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create_mission'])->name('structure.missions.create');
 Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
 Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose_chief'])->name('structure.missions.choose');
@@ -30,16 +30,15 @@ Route::get('/', function () {
 });
 
 
-Route::get('/create_compte', function () {
-
-    return view('Auth.create_compte');
+Route::get('/create_compte',[AuthController::class,'create_compte']);
 
 
-});
+
 
 
 Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
 Route::post('/login',[AuthController::class,'login'])->name("login");
+Route::get('/logout',[AuthController::class,'logout'])->name("logout");
 
 
 
@@ -77,7 +76,28 @@ Route::post('charge-structur/categorise-benevoles', [ChargeStructurController::c
 Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
 Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
 
-Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
+Route::get('liste_mission_en_attente', [ChargeStructurController::class, 'liste_mission']);
+Route::get('liste_mission_en_cours', [ChargeStructurController::class, 'liste_mission_en_cours']);
+Route::get('liste_mission_terminer', [ChargeStructurController::class, 'liste_mission_terminer']);
+Route::get('liste_mission_refuser', [ChargeStructurController::class, 'liste_mission_refuser']);
+
+Route::get('detail_mission/{id}', [ChargeStructurController::class, 'detail_mission']);
+
+
+Route::get('mission_accepte', [ChargeStructurController::class, 'mission_accepte']);
+Route::get('liste_benevole_structure', [ChargeStructurController::class, 'liste_benevole_structure']);
+Route::get('add_catégorie_view', [ChargeStructurController::class, 'add_catégorie_view']);
+
+Route::post('Ajoute_catégorie', [ChargeStructurController::class, 'Ajoute_catégorie']);
+Route::get('Editer_catégorieview/{id}', [ChargeStructurController::class, 'editcategorie']);
+
+Route::post('Editer_catégorie/{id}', [ChargeStructurController::class, 'updatecategorie']);
+Route::any('Supprimer_catégorie/{id}', [ChargeStructurController::class, 'deletecategorie']);
+
+
+
+
+Route::get('/update_statut_mission/{id}/{valeur}', [ChargeStructurController::class, 'updateStatus'])->name('missions.accepter');
 
 Route::get('/missions/disponibles', [BenevoleController::class, 'missions_dispo'])->name('missions.disponibles');
 Route::get('/missions/show/{id}', [BenevoleController::class, 'show_mission'])->name('missions.show_mission');

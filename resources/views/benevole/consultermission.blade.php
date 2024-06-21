@@ -16,93 +16,44 @@
 
 
                             <!-- Default Table -->
-                            <div class="card">
-                                <div class="card-header">
-                                    <h2 class="card-title">Titre</h2>
 
-                                </div>
-                                <div class="card-body">
-                                    <h5 class="card-title">Description</h5>
-                                    Ut in ea error laudantium quas omnis officia. Sit sed praesentium voluptas. Corrupti
-                                    inventore consequatur nisi necessitatibus modi consequuntur soluta id. Enim autem est
-                                    esse natus assumenda. Non sunt dignissimos officiis expedita. Consequatur sint
-                                    repellendus voluptas.
-                                    Quidem sit est nulla ullam. Suscipit debitis ullam iusto dolorem animi dolorem numquam.
-                                    Enim fuga ipsum dolor nulla quia ut.
-                                    Rerum dolor voluptatem et deleniti libero totam numquam nobis distinctio. Sit sint aut.
-                                    Consequatur rerum in.
-                                </div>
-                                <div class="card-footer">
-                                    <a href="#" class="btn btn-primary">Postuler</a>
 
-                                </div>
-                            </div>
+                            @if ($mission->isEmpty())
+                            <p>Aucune mission</p>
+                        @else
+
+                            @foreach ($mission as  $mission)
+
 
                             <div class="card">
-                                <div class="card-header">
-                                    <h2 class="card-title">Titre</h2>
+                              <div class="card-header">
+                                  <h2 class="card-title">Structure: {{ $mission->structure->nom ?? 'Inconnu' }}</h2>
 
-                                </div>
-                                <div class="card-body">
-                                    <h5 class="card-title">Description</h5>
-                                    Ut in ea error laudantium quas omnis officia. Sit sed praesentium voluptas. Corrupti
-                                    inventore consequatur nisi necessitatibus modi consequuntur soluta id. Enim autem est
-                                    esse natus assumenda. Non sunt dignissimos officiis expedita. Consequatur sint
-                                    repellendus voluptas.
-                                    Quidem sit est nulla ullam. Suscipit debitis ullam iusto dolorem animi dolorem numquam.
-                                    Enim fuga ipsum dolor nulla quia ut.
-                                    Rerum dolor voluptatem et deleniti libero totam numquam nobis distinctio. Sit sint aut.
-                                    Consequatur rerum in.
-                                </div>
-                                <div class="card-footer">
-                                    <a href="#" class="btn btn-primary">Postuler</a>
+                              </div>
+                              <div class="card-body">
 
-                                </div>
+                                <h5 class="card-title">Detail de la mission</h5>
+                                <h6>Titre: {{$mission->titre}} </h6>
+                                <h6>Catégorie: </h6>
+                                <h6>Catégorie: </h6>
+
+                              Description: {{$mission->description}} <br>
+                              lieu : {{$mission->lieu}} <br>
+                              periode : du {{$mission->date_debut->format('d/m/Y') }}  au  {{ $mission->date_fin->format('d/m/Y') }}<br>
+                              Nombre de place : {{ $mission->effectif }} <br>
+
+                              statut : {{ $mission->statut }}
+
+                              </div>
+                              <div class="card-footer">
+                                  <a href="/update_statut_mission/{{$mission->id}}/1" class="btn btn-success">Postuler</a>
+
+                              </div>
+
                             </div>
 
-                            <div class="card">
-                                <div class="card-header">
-                                    <h2 class="card-title">Titre</h2>
-
-                                </div>
-                                <div class="card-body">
-                                    <h5 class="card-title">Description</h5>
-                                    Ut in ea error laudantium quas omnis officia. Sit sed praesentium voluptas. Corrupti
-                                    inventore consequatur nisi necessitatibus modi consequuntur soluta id. Enim autem est
-                                    esse natus assumenda. Non sunt dignissimos officiis expedita. Consequatur sint
-                                    repellendus voluptas.
-                                    Quidem sit est nulla ullam. Suscipit debitis ullam iusto dolorem animi dolorem numquam.
-                                    Enim fuga ipsum dolor nulla quia ut.
-                                    Rerum dolor voluptatem et deleniti libero totam numquam nobis distinctio. Sit sint aut.
-                                    Consequatur rerum in.
-                                </div>
-                                <div class="card-footer">
-                                    <a href="#" class="btn btn-primary">Postuler</a>
-
-                                </div>
-                            </div>
-
-                            <div class="card">
-                                <div class="card-header">
-                                    <h2 class="card-title">Titre</h2>
-
-                                </div>
-                                <div class="card-body">
-                                    <h5 class="card-title">Description</h5>
-                                    Ut in ea error laudantium quas omnis officia. Sit sed praesentium voluptas. Corrupti
-                                    inventore consequatur nisi necessitatibus modi consequuntur soluta id. Enim autem est
-                                    esse natus assumenda. Non sunt dignissimos officiis expedita. Consequatur sint
-                                    repellendus voluptas.
-                                    Quidem sit est nulla ullam. Suscipit debitis ullam iusto dolorem animi dolorem numquam.
-                                    Enim fuga ipsum dolor nulla quia ut.
-                                    Rerum dolor voluptatem et deleniti libero totam numquam nobis distinctio. Sit sint aut.
-                                    Consequatur rerum in.
-                                </div>
-                                <div class="card-footer">
-                                    <a href="#" class="btn btn-primary">Postuler</a>
-
-                                </div>
-                            </div>
+                            @endforeach
+                        @endif
                             <!-- End Default Table Example -->
                         </div>
                     </div>

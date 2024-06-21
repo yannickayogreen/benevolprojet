@@ -23,7 +23,7 @@ return new class extends Migration
             $table->timestamp('date_naissance')->nullable();
             $table->string('lieu_naissance')->nullable();
             $table->string('sexe')->nullable();
-            $table->boolean('nationnalite')->nullable();
+            $table->string('nationnalite')->nullable();
             $table->string('contact')->nullable();
             $table->string('contact2')->nullable();
             $table->string('piece')->nullable();
