@@ -27,12 +27,10 @@ Route::get('/', function () {
 });
 
 
-Route::get('/create_compte', function () {
-
-    return view('Auth.create_compte');
+Route::get('/create_compte',[AuthController::class,'create_compte']);
 
 
-});
+
 
 
 Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
@@ -75,7 +73,14 @@ Route::post('charge-structur/categorise-benevoles', [ChargeStructurController::c
 Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
 Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
 
-Route::get('liste_mission', [ChargeStructurController::class, 'liste_mission']);
+Route::get('liste_mission_en_attente', [ChargeStructurController::class, 'liste_mission']);
+Route::get('liste_mission_en_cours', [ChargeStructurController::class, 'liste_mission_en_cours']);
+Route::get('liste_mission_terminer', [ChargeStructurController::class, 'liste_mission_terminer']);
+Route::get('liste_mission_refuser', [ChargeStructurController::class, 'liste_mission_refuser']);
+
+Route::get('detail_mission/{id}', [ChargeStructurController::class, 'detail_mission']);
+
+
 Route::get('mission_accepte', [ChargeStructurController::class, 'mission_accepte']);
 Route::get('liste_benevole_structure', [ChargeStructurController::class, 'liste_benevole_structure']);
 Route::get('add_catégorie_view', [ChargeStructurController::class, 'add_catégorie_view']);

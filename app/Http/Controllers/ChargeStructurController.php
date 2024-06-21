@@ -19,15 +19,15 @@ class ChargeStructurController extends Controller
         $startOfMonth = Carbon::now()->startOfMonth();
         $startOfYear = Carbon::now()->startOfYear();
 
-        $missiontoday = Mission::where('statut', 'accepté')
+        $missiontoday = Mission::where('statut', 'ACCEPTEE')
             ->whereDate('created_at', $today)
             ->count();
 
-        $missionmonth = Mission::where('statut', 'accepté')
+        $missionmonth = Mission::where('statut', 'ACCEPTEE')
             ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
             ->count();
 
-        $missionYear = Mission::where('statut', 'accepté')
+        $missionYear = Mission::where('statut', 'ACCEPTEE')
             ->whereBetween('created_at', [$startOfYear, Carbon::now()])
             ->count();
 
@@ -140,9 +140,51 @@ class ChargeStructurController extends Controller
     public function liste_mission(){
 
         $Mission=Mission::where('statut','en attente')->get();
-     return view('chargé_structure.Liste_mission',compact('Mission'));
+        return view('chargé_structure.Liste_mission_attente',compact('Mission'));
 
     }
+
+    public function liste_mission_en_cours(){
+
+        $Mission=Mission::where('statut','ACCEPTEE')->get();
+
+        return view('chargé_structure.Liste_mission_encours',compact('Mission'));
+
+    }
+
+
+    public function liste_mission_terminer(){
+
+        $Mission=Mission::where('statut','ACCEPTEE')->get();
+
+        return view('chargé_structure.liste_mission_terminer',compact('Mission'));
+
+    }
+
+    public function liste_mission_refuser(){
+
+        $Mission=Mission::where('statut','ACCEPTEE')->get();
+
+        return view('chargé_structure.liste_mission_refuser',compact('Mission'));
+
+    }
+
+    public function detail_mission($id){
+
+
+        $mission = Mission::find($id);
+
+        return view('chargé_structure.detail_mission',compact('mission'));
+
+    }
+
+
+
+
+
+
+
+
 
 //categorie
     public function add_catégorie_view(){
@@ -213,7 +255,7 @@ class ChargeStructurController extends Controller
 
     public function mission_accepte(){
 
-        $Mission=Mission::where("Statut","accepté")->get();
+        $Mission=Mission::where("Statut","ACCEPTEE")->get();
      return view('chargé_structure.Liste_mission_accepte',compact('Mission'));
 
     }
@@ -251,20 +293,22 @@ class ChargeStructurController extends Controller
               // Check if the mission exists
               if ($mission) {
 
-                if($status==1){
-                    $mission->statut = 'accepté';
+
+                if($status=="1"){
+                    $mission->statut = 'ACCEPTEE';
                     $mission->save();
 
                     // Redirect with a success message
-                    return redirect()->back()->with('success', 'Mission accepté avec succès.');
+                    return redirect('/liste_mission_en_attente')->with('success', 'Mission accepté avec succès.');
 
 
                 }else{
-                    $mission->statut = 'refusé';
+
+                    $mission->statut = 'REFUSEE';
                     $mission->save();
 
                     // Redirect with a success message
-                    return redirect()->back()->with('errors', 'Mission refusé avec succès.');
+                    return redirect('/liste_mission_en_attente')->with('errors', 'Mission refusé avec succès.');
 
 
                 }

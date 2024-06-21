@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Categorie;
 
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\Events\PasswordReset;
+
 use Illuminate\Support\Str;
 use PhpParser\Node\Stmt\Break_;
 
@@ -61,7 +63,7 @@ class AuthController extends Controller
             'lieu_residence' => $request->post('lieu_residence'),
             'lieu_naissance' => $request->post('lieu_naissance'),
             'sexe' => $request->post('sexe'),
-           'nationnalite' => $request->post('nationalite'),
+            'nationnalite' => $request->post('nationalite'),
             'handicap' => $request->post('handicap'),
             'piece' => $request->post('piece'),
             'num_piece' => $request->post('num_piece'),
@@ -72,6 +74,15 @@ class AuthController extends Controller
         // Redirection ou autre action après l'inscription
         return redirect('/')->with('success', 'Inscription réussie !');
     }
+
+
+    public function create_compte(){
+
+        $categorie=Categorie::all();
+
+        return view('Auth.create_compte',compact('categorie'));
+    }
+
 
 
     public function login(Request $request)

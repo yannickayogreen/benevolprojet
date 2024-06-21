@@ -1,11 +1,17 @@
 @extends("chargé_structure.layout.master")
 @section('content')
 <main id="main" class="main">
+    <style>
+        .pagetitle {
+            display: flex;
+            align-items: center;
+        }
 
-    <div class="pagetitle">
-      <h1>Ajouter une  categérorie </h1>
-
-    </div><!-- End Page Title -->
+        .pagetitle i {
+            margin-right: 10px; /* Adjust as needed */
+        }
+    </style>
+    <!-- End Page Title -->
 
     <section class="section">
       <div class="row">
@@ -36,9 +42,9 @@
                   <!-- Table with stripped rows -->
                   <div class="container">
                     <div class="pagetitle">
-                        <h1>Ajouter une nouvelle catégorie</h1>
+                        <h1><i class="bi bi-plus-square-fill"></i>Ajouter une  categérorie </h1>
 
-                      </div>
+                    </div>
 
                     <form action="/Ajoute_catégorie" method="POST">
                         @csrf
@@ -50,7 +56,7 @@
 
                          <br>
 
-                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        <button type="submit" class="btn btn-success">Enregistrer</button>
                         <a href="/dashboard_administrateur" class="btn btn-secondary">Annuler</a>
                     </form>
 

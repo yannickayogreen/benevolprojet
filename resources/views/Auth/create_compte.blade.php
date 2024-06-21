@@ -82,107 +82,22 @@
                       </div>
                       <div class="col-12">
                         <label for="inputNanme4" class="form-label">Compétences </label>
-                        <div class="row ">
+                        @foreach ($categorie as $categorie)
+
+
+                        <div class="row mb-3 ">
+
                             <div class="col-sm-10 offset-sm-1">
                               <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Informatique" name="competences[]" id="gridCheck1">
+                                <input class="form-check-input" type="checkbox" value="{{$categorie->nom}}" name="competences[]" id="gridCheck1">
                                 <label class="form-check-label" for="gridCheck1">
-                                    Informatique
+                                    {{$categorie->nom}}
                                 </label>
                               </div>
                             </div>
                           </div>
+                        @endforeach
 
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Education" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Education
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Environnement" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Environnement
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Agriculture" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Agriculture
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Développement communautaire" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Développement communautaire
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Développement économique et social" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Développement économique et social
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Santé" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Santé
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Finance" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Finance
-                                </label>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="row mb-3">
-                            <div class="col-sm-10 offset-sm-1">
-                              <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Technique" name="competences[]" id="gridCheck1">
-                                <label class="form-check-label" for="gridCheck1">
-                                    Technique
-                                </label>
-                              </div>
-                            </div>
-                          </div>
 
                       </div>
                       <div class="col-12">

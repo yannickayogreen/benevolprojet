@@ -4,29 +4,42 @@
 
       <li class="nav-item">
         <a class="nav-link collapsed" href="/charge-structur/structures">
-          <i class="bi bi-grid"></i>
-          <span>Accueil</span>
+          <i class="bi bi-house"></i>
+          <span>Tableau de bord</span>
         </a>
       </li><!-- End Dashboard Nav -->
 
       <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
-          <i class="bi bi-menu-button-wide"></i><span>Gestion des missions</span><i class="bi bi-chevron-down ms-auto"></i>
+          <i class="bi bi-calendar2-check-fill"></i><span>Gestion des missions</span><i class="bi bi-chevron-down ms-auto"></i>
         </a>
         <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
 
           <li>
-            <a href="/liste_mission">
-              <i class="bi bi-circle"></i><span>Liste des missions</span>
-            </a>
 
+               <ul id="components-nav1" class="nav-content collapse1 " data-bs-parent="#sidebar-nav1">
+
+                <li>
+                    <a href="/liste_mission_en_attente">
+                      <i class="bi bi-circle"></i><span>missions en attentes</span>
+                    </a>
+                    <a href="/liste_mission_en_cours">
+                        <i class="bi bi-circle"></i><span>missions en exécution</span>
+                      </a>
+                      <a href="/liste_mission_terminer">
+                        <i class="bi bi-circle"></i><span>missions terminées</span>
+                      </a>
+                      <a href="/liste_mission_refuser">
+                        <i class="bi bi-circle"></i><span>missions  refusées</span>
+                      </a>
+
+
+                  </li>
+
+                </ul>
           </li>
 
-          <li>
-            <a href="/mission_accepte">
-              <i class="bi bi-circle"></i><span>Liste de missions acceptées</span>
-            </a>
-          </li>
+
 
         </ul>
       </li>
@@ -42,9 +55,7 @@
             </a>
           </li>
           <li>
-            <a href="/boitereception_mission_benevole">
-              <i class="bi bi-circle"></i><span>Boite de réponses</span>
-            </a>
+
             <a href="components-accordion.html">
                 <i class="bi bi-circle"></i><span>Historiques des missions</span>
               </a>
@@ -57,8 +68,8 @@
 
       <li class="nav-item">
         <a class="nav-link collapsed" href="/add_catégorie_view">
-          <i class="bi bi-journal-text"></i>
-          <span>Ajouter une catégorie </span>
+          <i class="bi bi-bookmarks-fill"></i>
+          <span>Liste des catégories </span>
         </a>
       </li>
 

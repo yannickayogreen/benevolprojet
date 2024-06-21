@@ -61,7 +61,7 @@
 
                   <div class="d-flex align-items-center">
                     <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
-                      <i class="bi bi-cart"></i>
+                      <i class="bi bi-calendar2-check-fill"></i>
                     </div>
                     <div class="ps-3">
                         <h6 id="bilan-today-value">
@@ -164,7 +164,7 @@
                 </div>
 
                 <div class="card-body">
-                  <h5 class="card-title">Reports <span>/Today</span></h5>
+                  <h5 class="card-title">Graphe des inscriptions <span></span></h5>
 
                   <!-- Line Chart -->
                   <div id="reportsChart"></div>
