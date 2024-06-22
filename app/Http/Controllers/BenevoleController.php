@@ -92,7 +92,7 @@ class BenevoleController extends Controller
         $missions=[];
         $user=Auth::user();
         $categories=$user->categories;
-        foreach(Mission::where('statut','ACCEPTE')->get() as $mission){
+        foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
             if(!$user->missions->contains('id',$mission->id)){
                 foreach($categories as $categorie){
                     if($mission->categories->contains('nom',$categorie->nom)){
@@ -118,23 +118,31 @@ class BenevoleController extends Controller
     }
     public function missions_postule(){
         $user=Auth::user();
-        $missions=$user->missions->where('statut','ACCEPTEE');
+        $missions=$user->missions->where('statut','ACCEPTEE')->sortBy('id');
         return view('benevole.missions.postulee',compact('missions'));
     }
     public function en_cours(){
         $user=Auth::user();
-        $missions=$user->missions->where('statut','EN COURS');
+        $missions=$user->missions->where('statut','EN COURS')->sortBy('id');
         return view('benevole.missions.en_cours',compact('missions'));
     }
     public function missions_terminees(){
         $user=Auth::user();
-        $missions=$user->missions->where('statut','TERMINEE');
+        $missions=$user->missions->where('statut','TERMINEE')->sortBy('id');
         return view('benevole.missions.missions_terminees',compact('missions'));
     }
+    public function missions_refusees(){
+        /** @var \App\Models\User $user **/
+        $user=Auth::user();
+        $missions=$user->missions()->wherePivot('statut','REFUSE')->orderBy('id','desc')->get();
+        return view('benevole.missions.missions_refusees',compact('missions'));
+    }
     public function show_mission($id){
+        /** @var \App\Models\User $user **/
+        $user=Auth::user();
         $page=['benevole_mission','all'];
         $mission=Mission::find($id);
-        return view('benevole.missions.show_mission',compact('mission','page'));
+        return view('benevole.missions.show_mission',compact('mission','page','user'));
     }
 
 

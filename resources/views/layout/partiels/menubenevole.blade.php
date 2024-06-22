@@ -35,6 +35,11 @@
                         <i class="bi bi-circle"></i><span>Consulter les missions terminées</span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{route('missions.refusees')}}">
+                        <i class="bi bi-circle"></i><span>Consulter les missions qui vous ont été refusées</span>
+                    </a>
+                </li>
                 </li>
             </ul>
         </li>

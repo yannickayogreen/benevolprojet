@@ -31,7 +31,6 @@ class AuthController extends Controller
             'date_naissance' => 'required|date',
             'lieu_naissance' => 'required|string|max:255',
             'lieu_residence' => 'required|string|max:255',
-            'competences' => 'required|array',
             'sexe' => 'required|string|in:Masculin,Feminin',
             'handicap' => 'required|string|in:Oui,Non',
             'nationalite' => 'required|string|in:Oui,Non',
@@ -51,7 +50,7 @@ class AuthController extends Controller
 
 
 
-
+        $nationalite= $request->post('nationalite')=="Oui" ? true : false;
         // Création du nouvel utilisateur
         $user = User::create([
             'role_id' => 3,
@@ -63,14 +62,15 @@ class AuthController extends Controller
             'lieu_residence' => $request->post('lieu_residence'),
             'lieu_naissance' => $request->post('lieu_naissance'),
             'sexe' => $request->post('sexe'),
-            'nationnalite' => $request->post('nationalite'),
+            'nationnalite' => $nationalite,
             'handicap' => $request->post('handicap'),
             'piece' => $request->post('piece'),
             'num_piece' => $request->post('num_piece'),
             'contact' => $request->post('contact'),
-            'competences' => json_encode($request->post('competences')),
         ]);
-
+        foreach($request->post('categories',[]) as $categorie){
+            $user->categories()->attach($categorie);
+        }
         // Redirection ou autre action après l'inscription
         return redirect('/')->with('success', 'Inscription réussie !');
     }

@@ -89,7 +89,7 @@
 
                             <div class="col-sm-10 offset-sm-1">
                               <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="{{$categorie->nom}}" name="competences[]" id="gridCheck1">
+                                <input class="form-check-input" type="checkbox" value="{{$categorie->id}}" name="categories[]" id="gridCheck1">
                                 <label class="form-check-label" for="gridCheck1">
                                     {{$categorie->nom}}
                                 </label>

@@ -108,3 +108,4 @@ Route::get('/missions/depostuler/{id}', [BenevoleController::class, 'depostuler'
 Route::get('/missions/postulees', [BenevoleController::class, 'missions_postule'])->name('missions.postulees');
 Route::get('/missions/en-cours', [BenevoleController::class, 'en_cours'])->name('missions.en_cours');
 Route::get('/missions/terminees', [BenevoleController::class, 'missions_terminees'])->name('missions.terminees');
+Route::get('/missions/refusees', [BenevoleController::class, 'missions_refusees'])->name('missions.refusees');

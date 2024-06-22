@@ -1,21 +1,5 @@
 @extends('layout.masterBenevole')
 @section('content')
-<style>
-    .pagetitle {
-        display: flex;
-        align-items: center;
-        margin-left: 8px;
-        font-weight: bold;
-         color: #ee771a;
-    }
-
-    .pagetitle i {
-        font-weight: bold;
-        margin-right: 10px; /* Adjust as needed */
-    }
-
-
-</style>
 
 
 
@@ -61,6 +45,7 @@
                             <th>Intitulé</th>
                             <th>Lieu</th>
                             <th>Période</th>
+                            <th>Action</th>
 
                         </tr>
                     </thead>
@@ -73,6 +58,8 @@
                                 <td>{{ $mission->lieu }}</td>
                                 <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
                                     {{ $mission->date_fin->format('d-m-Y') }}</td>
+                                    <td><a class="btn btn-warning"
+                                        href="{{ route('missions.show_mission', $mission->id) }}"><i class="bi bi-info"></i></a></td>
 
                         @endforeach
                     </tbody>

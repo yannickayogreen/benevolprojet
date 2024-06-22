@@ -31,14 +31,29 @@
 
 @include('layout.partiels.header')
 @include('layout.partiels.menubenevole')
+<style>
+    .pagetitle {
+        display: flex;
+        align-items: center;
+        margin-left: 8px;
+        font-weight: bold;
+         color: #ee771a;
+    }
 
+    .pagetitle i {
+        font-weight: bold;
+        margin-right: 10px; /* Adjust as needed */
+    }
+
+
+</style>
 
 
 @yield('content')
 
 
 <footer id="footer" class="footer">
-    
+
   </footer><!-- End Footer -->
 
 
@@ -55,7 +70,7 @@
 <script src="{{asset('assets/vendor/simple-datatables/simple-datatables.js')}}"></script>
 <script src="{{asset('assets/vendor/tinymce/tinymce.min.js')}}"></script>
 <script src="{{asset('assets/vendor/php-email-form/validate.js')}}"></script>
-
+<script src="{{asset('assets/js/pooper.js')}}"></script>
 <!-- Template Main JS File -->
 <script src="{{asset('assets/js/main.js')}}"></script>
 
