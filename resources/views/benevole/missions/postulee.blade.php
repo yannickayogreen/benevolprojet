@@ -1,73 +1,48 @@
 @extends('layout.masterBenevole')
+@section('title1',"Portail des bénévoles de Côte d'Ivoire - Gestion des missions")
+@section('bigTitle','Gestion des missions')
+@section('title2',"Consultez les missions pour lesquelles vous avez candidaté qui sont en attente de traitement")
 @section('content')
-<style>
-</style>
-<main id="main" class="main">
+<section class="section">
+    <div class="row">
+      <div class="col-lg-12">
 
-    <section class="section">
-      <div class="row">
-        <div class="col-lg-12">
-            <div id="success-alert">
-                @if (Session('success'))
-                    <div class="alert alert-success text-center alert-dismissible fade show"
-                        role="alert">
-                        <i class="bi bi-check-circle me-1"></i>
-                        {{ session('success') }}
-                    </div>
-                @endif
-                @if (Session('errors'))
-                    <div class="alert alert-danger text-center alert-dismissible fade show"
-                        role="alert">
-                        <i class="bi bi-exclamation-octagon me-1"></i>
-                        {{ session('errors') }}
-                    </div>
-                @endif
-              </div>
-          <div class="card">
+        <div class="card">
+          <div class="card-body p-3">
 
-            <br>
-    <div class="pagetitle">
+              <table class="table datatable">
+                  <thead>
+                      <tr>
+                          <th>#</th>
+                          <th>Nom de la structure</th>
+                          <th>Intitulé</th>
+                          <th>Lieu</th>
+                          <th>Période</th>
+                          <th>Action</th>
 
-        <h1><i class="bi bi-clock-fill"></i>Missions en attentes</h1>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      @foreach ($missions as $mission)
+                          <tr>
+                              <td>{{ $loop->index + 1 }}</td>
+                              <td>{{ $mission->structure->nom}}</td>
+                              <td>{{ $mission->titre }}</td>
+                              <td>{{ $mission->lieu }}</td>
+                              <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
+                                  {{ $mission->date_fin->format('d-m-Y') }}</td>
+                                  <td><a class="btn btn-warning m-1"
+                                      href="{{ route('missions.show_mission', $mission->id) }}" ><strong><i class="bi bi-info"></i></strong></a><a
+                                      class="btn btn-danger m-1"
+                                      href="{{ route('missions.depostuler', $mission->id) }}"><i class="bi bi-x-circle"></i></a></td>
 
-    </div><!-- End Page Title -->
-
-            <div class="card-body">
-
-                <table class="table datatable">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Nom de la structure</th>
-                            <th>Intitulé</th>
-                            <th>Lieu</th>
-                            <th>Période</th>
-                            <th>Action</th>
-
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($missions as $mission)
-                            <tr>
-                                <td>{{ $loop->index + 1 }}</td>
-                                <td>{{ $mission->structure->nom}}</td>
-                                <td>{{ $mission->titre }}</td>
-                                <td>{{ $mission->lieu }}</td>
-                                <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
-                                    {{ $mission->date_fin->format('d-m-Y') }}</td>
-                                    <td><a class="btn btn-warning m-1"
-                                        href="{{ route('missions.show_mission', $mission->id) }}" ><strong><i class="bi bi-info"></i></strong></a><a
-                                        class="btn btn-danger m-1"
-                                        href="{{ route('missions.depostuler', $mission->id) }}"><i class="bi bi-x-circle"></i></a></td>
-
-                        @endforeach
-                    </tbody>
-                </table>
-              <!-- End Default Table Example -->
-            </div>
+                      @endforeach
+                  </tbody>
+              </table>
+            <!-- End Default Table Example -->
           </div>
+        </div>
 
-      </div>
-    </section>
-</main><!-- End #main -->
+    </div>
+  </section>
 @endsection

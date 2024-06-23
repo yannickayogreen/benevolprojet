@@ -78,9 +78,9 @@ class AuthController extends Controller
 
     public function create_compte(){
 
-        $categorie=Categorie::all();
+        $categories=Categorie::all();
 
-        return view('Auth.create_compte',compact('categorie'));
+        return view('Auth.create_compte',compact('categories'));
     }
 
 
@@ -104,10 +104,10 @@ class AuthController extends Controller
                 case "2": return redirect('/charge-structur/structures')->with('success', 'Connexion réussie.');
                 case "3": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
                 case "4": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
-                case "7": return redirect('/structure/missions/index')->with('success', 'Connexion réussie.');
+                case "7": return redirect('/structure/dashboard')->with('success', 'Connexion réussie.');
             }
         }
-        return redirect('/')->with('errors', 'Email ou mot de passe incorrect.');
+        return redirect('/')->withErrors('Email ou mot de passe incorrect.');
         // Redirection après échec de la connexion
 
     }

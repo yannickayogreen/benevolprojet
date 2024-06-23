@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Validator;
 
 class StructureController extends Controller
 {
-    public function index2(){
+    public function index_missions(){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
@@ -25,7 +25,6 @@ class StructureController extends Controller
 
 
     public function index(){
-
         return view('structure.Dashboard');
     }
     public function create_mission(Request $request){

@@ -1,85 +1,52 @@
 @extends('layout.masterBenevole')
+@section('title1', "Portail des bénévoles de Côte d'Ivoire - Gestion des missions")
+@section('bigTitle', 'Gestion des missions')
+@section('title2', 'Consultez les missions pour lesquelles votre candidature a été refusée')
 @section('content')
-
-
-
-<main id="main" class="main">
-
-    <section class="section">
-      <div class="row">
+<section class="section">
+    <div class="row">
         <div class="col-lg-12">
+            <div class="card p-3">
+                <div class="card-body">
 
-            <div id="success-alert">
-                @if (Session('success'))
-                    <div class="alert alert-success text-center alert-dismissible fade show"
-                        role="alert">
-                        <i class="bi bi-check-circle me-1"></i>
-                        {{ session('success') }}
-                    </div>
-                @endif
-
-                @if (Session('errors'))
-                    <div class="alert alert-danger text-center alert-dismissible fade show"
-                        role="alert">
-                        <i class="bi bi-exclamation-octagon me-1"></i>
-                        {{ session('errors') }}
-                    </div>
-                @endif
-              </div>
-          <div class="card">
-
-            <br>
-    <div class="pagetitle">
-
-        <h1><i class="bi bi-x-circle-fill"></i>Missions qui vous ont été refusées</h1>
-
-    </div><!-- End Page Title -->
-
-            <div class="card-body">
-
-                <table class="table datatable">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Nom de la structure</th>
-                            <th>Intitulé</th>
-                            <th>Lieu</th>
-                            <th>Période</th>
-                            <th>Action</th>
-
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($missions as $mission)
+                    <table class="table datatable">
+                        <thead>
                             <tr>
-                                <td>{{ $loop->index + 1 }}</td>
-                                <td>{{ $mission->structure->nom}}</td>
-                                <td>{{ $mission->titre }}</td>
-                                <td>{{ $mission->lieu }}</td>
-                                <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
-                                    {{ $mission->date_fin->format('d-m-Y') }}</td>
+                                <th>#</th>
+                                <th>Nom de la structure</th>
+                                <th>Intitulé</th>
+                                <th>Lieu</th>
+                                <th>Période</th>
+                                <th>Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($missions as $mission)
+                                <tr>
+                                    <td>{{ $loop->index + 1 }}</td>
+                                    <td>{{ $mission->structure->nom }}</td>
+                                    <td>{{ $mission->titre }}</td>
+                                    <td>{{ $mission->lieu }}</td>
+                                    <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
+                                        {{ $mission->date_fin->format('d-m-Y') }}</td>
                                     <td><a class="btn btn-warning"
-                                        href="{{ route('missions.show_mission', $mission->id) }}"><i class="bi bi-info"></i></a></td>
-
-                        @endforeach
-                    </tbody>
-                </table>
-
-
+                                            href="{{ route('missions.show_mission', $mission->id) }}"><i
+                                                class="bi bi-info"></i></a></td>
+                            @endforeach
+                        </tbody>
+                    </table>
 
 
 
 
 
-              <!-- End Default Table Example -->
+
+
+                    <!-- End Default Table Example -->
+                </div>
             </div>
-          </div>
 
-      </div>
-    </section>
-
-  </main><!-- End #main -->
-
-
-
-    @endsection
+        </div>
+</section>
+@endsection
