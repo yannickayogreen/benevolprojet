@@ -1,22 +1,30 @@
 @php
     $profile = [
         'Benevole'=>'profile',
-        'Responsable'=>'structures.index',
-        'OSCN_structure'=>'structures.index'
+        'Responsable'=>'structure.dashboard',
+        'OSCN_structure'=>'structures.index',
+        'OSCN_administrateur'=>'dashboard_administrateur',
     ];
     $dashboard = [
         'Benevole'=>'dashboard',
         'Responsable' => 'structure.dashboard',
-        'OSCN_structure'=>'structures.index'
+        'OSCN_structure'=>'structures.index',
+        'OSCN_administrateur'=>'dashboard_administrateur'
     ];
     $slidebar=[
         'Benevole'=>'layout.partiels.slidebarbenevole',
         'Responsable'=>'layout.partiels.slidebarstructure',
-        'OSCN_structure'=>'layout.partiels.slidebarcharge'
+        'OSCN_structure'=>'layout.partiels.slidebarcharge',
+        'OSCN_administrateur'=>'layout.partiels.slidebaradmin'
     ];
     $user = Auth::user();
     $role = Auth::user()->role->nom;
     $route=Route::currentRouteName();
+    $acteurAdmin=[
+        'Ajoute_acteurView',
+        'liste_acteur',
+        'edit_acteurView'
+    ];
     $chargeMission=[
         'mission_en_attente',
         'mission_en_cours',
@@ -53,7 +61,7 @@
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
         rel="stylesheet">
-    <link href="{{ asset('assets/img/favicon.png') }}" rel="icon">
+    <link href="{{ asset('assets/img/logo1.png') }}" rel="icon">
     <link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet">

@@ -58,12 +58,12 @@ Route::get('/boitereception_mission_benevole', [BenevoleController::class, 'boit
 
 //Route::get('/dashboard_administrateur', [AdministrateurController::class, 'index']);
 
-Route::get('/dashboard_administrateur', [AdminController::class,'index']);
-Route::get('/Liste_acteur', [AdminController::class,'ListeUser']);
-Route::get('/edit_acteurView/{id}', [AdminController::class,'edit']);
+Route::get('/dashboard_administrateur', [AdminController::class,'index'])->name('dashboard_administrateur');
+Route::get('/Liste_acteur', [AdminController::class,'ListeUser'])->name('liste_acteur');
+Route::get('/edit_acteurView/{id}', [AdminController::class,'edit'])->name('edit_acteurView');
 Route::any('/edit_acteur/{id}', [AdminController::class,'update']);
 Route::any('/delete_acteur/{id}', [AdminController::class,'destroy']);
-Route::get('/Ajoute_acteurView', [AdminController::class,'create']);
+Route::get('/Ajoute_acteurView', [AdminController::class,'create'])->name('Ajoute_acteurView');
 Route::post('/Ajoute_acteur', [AdminController::class,'store']);
 
 
