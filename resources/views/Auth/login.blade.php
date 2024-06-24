@@ -1,78 +1,101 @@
 @extends('layout.masterlogin')
 @section('content')
-    <main>
-        <div class="container">
-            <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+
+<main style="background-color: white">
+    <div class="w-100 text-center ">
+        <div class="row ">
+
+            <div class="col-8 d-none d-md-flex" style="
+                background-image: url('{{ asset('assets/img/login.png') }}');
+                 background-size: cover; background-repeat: no-repeat;
+                  background-position: center; height: 100vh;
+                  background-position-x: 90%;
+                 background-position-y: 100%;
+
+                 display: -ms-flexbox;
+                    display: flex;
+                  ">
+            </div>
+
+
+            <div class="col-md-4 d-flex align-items-center justify-content-center">
+
                 <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
+                    <div class="row">
+                <div class="text-center">
+                    <img src="{{ asset('assets/img/logo1.png') }}" class="img-fluid" style="
+                        height: auto;
+                        margin-top: 20px;
+                        max-width: 30%;
+                    "/>
+                </div>
+            </div>
+            <br/>
+            <div class="row">
+                <h2> Se Connecter</h2>
 
-                            <div class="d-flex justify-content-center py-4">
-                                <a href="index.html" class="logo d-flex align-items-center w-auto">
-                                    <img src="/assets/img/logo1.png" alt="">
-                                    <span class="d-none d-lg-block">Bénévoles C.I</span>
-                                </a>
-                            </div><!-- End Logo -->
+            </div>
+            <div class="row">
+                <div id="success-alert">
+                    @if (Session('success'))
+                        <div class="alert alert-success text-center alert-dismissible fade show"
+                            role="alert">
+                            <i class="bi bi-check-circle me-1"></i>
+                            {{ session('success') }}
+                        </div>
+                    @endif
 
-                            <div class="card mb-3">
+                    @if (Session('errors'))
+                        <div class="alert alert-danger text-center alert-dismissible fade show"
+                            role="alert">
+                            <i class="bi bi-exclamation-octagon me-1"></i>
+                            {{ session('errors') }}
+                        </div>
+                    @endif
+                  </div>
+                </div>
+                <div class="container d-flex justify-content-center " >
+                  <div class=" row justify-content-center">
+                  <form method="POST" action="/login" class="row g-3 needs-validation">
+                    @csrf
+                    <div class="col-12">
+                      <label for="yourUsername" class="form-label">Email</label>
+                      <div class="input-group has-validation">
+                        <input type="text" name="email"  class="form-control" id="yourUsername" required>
+                        <div class="invalid-feedback">Veuillez entrer votre email.</div>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="yourPassword" class="form-label">Mot de passe</label>
+                      <input type="password" name="password" class="form-control" id="yourPassword" required>
+                      <div class="invalid-feedback">Veuillez entrer votre mot de passe </div>
+                    </div>
 
-                                <div class="card-body">
+                    <div class="col justify-content-end">
+                        <div class="justify-content-end" style="font:sans-serif;">
 
-                                    <div class="pt-4 pb-2">
-                                        <h5 class="card-title text-center pb-0 fs-4">Se connecter à votre compte</h5>
-                                        <p class="text-center small">Entrez votre email et votre mot de passe pour vous
-                                            connecter</p>
-                                    </div>
-
-                                    @include('layout.partiels.messages')
-
-                                    <form method="POST" action="/login" class="row g-3 needs-validation" novalidate>
-                                        @csrf
-
-                                        <div class="col-12">
-                                            <label for="yourUsername" class="form-label">Email</label>
-                                            <div class="input-group has-validation">
-                                                <span class="input-group-text" id="inputGroupPrepend">@</span>
-                                                <input type="email" name="email" class="form-control" id="yourUsername"
-                                                    required>
-                                                <div class="invalid-feedback">Veuillez entrer votre email.</div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-12">
-                                            <label for="yourPassword" class="form-label">Mot de passe</label>
-                                            <input type="password" name="password" class="form-control" id="yourPassword"
-                                                required>
-                                            <div class="invalid-feedback">Veuillez entrer votre mot de passe </div>
-                                        </div>
-
-                                        <div class="col-12">
-                                            <button class="btn btn-success w-100" type="submit">Connexion</button>
-                                        </div>
-                                        <div class="col-12">
-                                            <p class="small mb-0">Vous n'avez pas de compte ? <a href="/create_compte">Créer
-                                                    un compte</a></p>
-                                            <p class=" text-center small mt-1"><a href="">Mot de passe oublié?</a></p>
-                                        </div>
-                                    </form>
-
-                                </div>
-                            </div>
-
-                            <div class="credits">
-                                <!-- All the links in the footer should remain intact. -->
-                                <!-- You can delete the links only if you purchased the pro version. -->
-                                <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                                <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
-
-                            </div>
-
+                        <a style="padding-left:50%" class="small mb-0" href="/create_compte">Mot de passe oublié</a>
                         </div>
                     </div>
+
+                    <div class="col-12">
+                      <button class="btn btn-success w-100" type="submit">Se connecter</button>
+                    </div>
+                    <div class="col-12">
+                      <p class="small mb-0">Vous n'avez pas de compte ? <a href="/create_compte">Créer un compte</a></p>
+                    </div>
+                  </form>
                 </div>
-
-            </section>
-
+            </div>
+            </div>
         </div>
-    </main>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</main>
+
 @endsection

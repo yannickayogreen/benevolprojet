@@ -41,7 +41,7 @@ Route::get('/create_compte',[AuthController::class,'create_compte']);
 
 
 Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
-Route::post('/login',[AuthController::class,'login'])->name("login");
+Route::any('/login',[AuthController::class,'login'])->name("login");
 Route::get('/logout',[AuthController::class,'logout'])->name("logout");
 
 

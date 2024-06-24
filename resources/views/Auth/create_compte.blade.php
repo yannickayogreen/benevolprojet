@@ -1,5 +1,32 @@
 @extends('layout.masterlogin')
 @section('content')
+
+<main>
+    <div class="w-100">
+
+      <section class="section register d-flex f align-items-center justify-content-center ">
+        <div class="w-100">
+            <div class="row">
+            <div class="navbar navbar-expand-lg " style="background-color: white">
+                <div class="container">
+                    <a class="navbar-brand" href="#">
+                        <img src="{{ asset('assets/img/logo1.png') }}" alt="Logo" style="height: 60px;">
+                    </a>
+
+                    <div class="justify-content-end" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="btn btn-success" href="/login">Se connecter</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <br>
+          <div class="row justify-content-center">
+
+            <div class="col-lg-12 col-md-6 d-flex flex-column align-items-center justify-content-center">
     <main>
         <div class="container">
             <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
@@ -254,6 +281,9 @@
                 </div>
 
             </section>
+
+    </div>
+  </main>
 
         </div>
     </main>
