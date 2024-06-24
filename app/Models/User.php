@@ -42,6 +42,12 @@ class User extends Authenticatable
         'email',
         'email_verified_at',
         'password',
+        'Piece_joint',
+        'CV',
+        'region',
+        'ville',
+
+
     ];
     /**
      * The attributes that should be hidden for serialization.

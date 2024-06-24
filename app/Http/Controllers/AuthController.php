@@ -31,7 +31,6 @@ class AuthController extends Controller
             'date_naissance' => 'required|date',
             'lieu_naissance' => 'required|string|max:255',
             'lieu_residence' => 'required|string|max:255',
-            'competences' => 'required|array',
             'sexe' => 'required|string|in:Masculin,Feminin',
             'handicap' => 'required|string|in:Oui,Non',
             'nationalite' => 'required|string|in:Oui,Non',
@@ -68,8 +67,13 @@ class AuthController extends Controller
             'piece' => $request->post('piece'),
             'num_piece' => $request->post('num_piece'),
             'contact' => $request->post('contact'),
-            'competences' => json_encode($request->post('competences')),
+
         ]);
+
+        foreach($request->post('categories',[]) as $categorie){
+            $user->categories()->attach($categorie);
+        }
+
 
         // Redirection ou autre action après l'inscription
         return redirect('/')->with('success', 'Inscription réussie !');

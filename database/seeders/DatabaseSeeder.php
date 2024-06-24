@@ -26,6 +26,8 @@ class DatabaseSeeder extends Seeder
                 ]);
         });
         $this->call(MissionsTableSeeder::class);
+        $this->call(RegionSeeder::class);
+        $this->call(VilleSeeder::class);
         User::factory(30)->create();
         User::factory()->create([
             'nom'=>'admin_OSCN',
