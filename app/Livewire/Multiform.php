@@ -7,9 +7,11 @@ use App\Models\Region;
 use App\Models\Ville;
 use App\Models\Categorie;
 use App\Models\User;
+use Livewire\WithFileUploads;
 
 class Multiform extends Component
 {
+       use WithFileUploads;
     public $currentStep = 1;
     public $nom, $prenoms,$region,$ville,$CV,$Piece_joint, $date_naissance, $sexe, $nationnalite, $contact, $piece, $num_piece, $lieu_naissance, $lieu_residence, $handicap, $scolarise, $diplome, $situation_pro, $situation_acad, $langue, $disponibilite, $old_benevole, $email, $password, $password_confirmation;
 
@@ -27,6 +29,7 @@ class Multiform extends Component
     public $competences = [];
     public $categories = [];
     public $selectedRegion = null;
+    public $selectedCategories = null;
 
 
     public function mount(User $user)
@@ -37,10 +40,21 @@ class Multiform extends Component
 
     }
 
-    public function updatedSelectedRegion($regionId)
+    public function updatedSelectedRegion()
     {
-        $this->cities = Ville::where('region_id', $regionId)->get();
+        $this->cities = Ville::where('region_id', $this->selectedRegion)->get();
+       $region=Region::where("id",$this->selectedRegion)->first();
+        $this->selectedRegion=$region->labelle;
     }
+
+    public function updatelisteVille($regionId){
+        $this->selectedRegion = $regionId;
+        $this->updatedSelectedRegion();
+
+
+    }
+
+
 
 
 
@@ -64,31 +78,31 @@ class Multiform extends Component
     public function validateStep()
     {
         if ($this->currentStep == 1) {
-            $this->validate([
+/*$this->validate([
                'nom' => 'required|string|max:255',
                 'prenoms' => 'required|string|max:255',
                 'date_naissance' => 'required|date',
                 'lieu_naissance' => 'required|max:255',
                 'sexe' => 'required|string|in:Masculin,Feminin',
                 'contact' => 'required|numeric',
-            ]);
+            ]);*/
         } elseif ($this->currentStep == 2) {
-            $this->validate([
+           /* $this->validate([
             'region' => 'required|string',
             'ville' => 'required|string',
             'handicap' => 'required|string|in:Oui,Non',
             'nationnalite' => 'required|string|in:Oui,Non',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
-            ]);
+            ]);*/
         }
         elseif ($this->currentStep == 3) {
-            $this->validate([
-                'piece' => 'required|string|in:CNI,Attestation d’identité,Extrait de Naissance,Passport',
-                'num_piece' => 'required|string|max:255',
-                'CV' => 'required|file|mimes:pdf',
-                'Piece_joint' => 'required|file|mimes:pdf',
-            ]);
+            // $this->validate([
+            //     'piece' => 'required|string|in:CNI,Attestation d’identité,Extrait de Naissance,Passport',
+            //     'num_piece' => 'required|string|max:255',
+            //     'CV' => 'required|file|mimes:pdf',
+            //     'Piece_joint' => 'required|file|mimes:pdf',
+            // ]);
         }
     }
 
@@ -111,14 +125,14 @@ class Multiform extends Component
             'email' => $this->email,
             'password' => bcrypt($this->password),
             'ville' => $this->ville,
-            'region' => $this->region,
+            'region' =>$this->selectedRegion,
             'CV' => $this->CV,
             'Piece_joint' => $this->Piece_joint,
         ]);
 
-        foreach($request->post('categories',[]) as $categorie){
-            $user->categories()->attach($categorie);
-        }
+        // foreach($request->post('categories',[]) as $categorie){
+        //     $user->categories()->attach($categorie);
+        // }
 
         session()->flash('success', 'Inscription réussie!');
         return redirect('/')->with('success', 'Inscription réussie !');
