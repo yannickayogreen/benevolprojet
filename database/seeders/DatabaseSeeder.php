@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
                     'structure_id' => $structure->id,
                 ]);
         });
-        $this->call(MissionsTableSeeder::class);
+        //$this->call(MissionsTableSeeder::class);
         User::factory(30)->create();
         User::factory()->create([
             'nom'=>'admin_OSCN',
@@ -58,11 +58,11 @@ class DatabaseSeeder extends Seeder
             'role_id' => Role::where('nom', 'Ministre')->first()->id,
             'email' => 'testministre@example.com',
         ]);
-        Mission::factory(100)->create()->each(function($mission){
-            $categories=Categorie::inRandomOrder()->take(rand(1,6))->pluck('id')->toArray();
-            foreach($categories as $categorie){
-                $mission->categories()->attach($categorie);
-            }
-        });
+        // Mission::factory(100)->create()->each(function($mission){
+        //     $categories=Categorie::inRandomOrder()->take(rand(1,6))->pluck('id')->toArray();
+        //     foreach($categories as $categorie){
+        //         $mission->categories()->attach($categorie);
+        //     }
+        // });
     }
 }

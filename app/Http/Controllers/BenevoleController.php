@@ -90,13 +90,15 @@ class BenevoleController extends Controller
     }
     public function missions_dispo(){
         $missions=[];
+        /** @var \App\Models\User $user **/
         $user=Auth::user();
         $categories=$user->categories;
         foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
-            if(!$user->missions->contains('id',$mission->id)){
+            if(!$user->missions()->wherePivot('statut','REFUSEE')->exists() && !$user->missions()->wherePivot('statut','ACCEPTEE')->exists()){
                 foreach($categories as $categorie){
                     if($mission->categories->contains('nom',$categorie->nom)){
                         $missions[]=$mission;
+                        break;
                     }
                 }
             }

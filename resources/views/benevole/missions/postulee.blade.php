@@ -1,7 +1,7 @@
 @extends('layout.masterBenevole')
 @section('title1',"Portail des bénévoles de Côte d'Ivoire - Gestion des missions")
 @section('bigTitle','Gestion des missions')
-@section('title2',"Consultez les missions pour lesquelles vous avez candidaté qui sont en attente de traitement")
+@section('title2',"Consultez les missions pour lesquelles votre candidature a été acceptée et qui vont bientôt commencer")
 @section('content')
 <section class="section">
     <div class="row">

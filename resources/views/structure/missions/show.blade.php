@@ -14,7 +14,7 @@
                     <div class="pagetitle d-flex justify-content-between align-items-center">
 
                         <a href="{{ route('structure.missions.index') }}" type="button" class="btn btn-outline-secondary"><i
-                            class="bi bi-arrow-left m-1"></i> retour à la liste
+                                class="bi bi-arrow-left m-1"></i> retour à la liste
                         </a>
                     </div>
                     <div class="card-body">
@@ -74,41 +74,63 @@
                                 @endforeach
                             </ul>
                         </div>
-                        <div>
-                            <h5>Liste des bénévoles</h5>
-                        </div>
-                        @if (count($mission->users)==0)
-                            <p class="text-center">Aucun bénévole n'a postulé pour le moment</p>
-                        @else
-                        <table class="table datatable">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Nom</th>
-                                    <th>Prénoms</th>
-                                    <th>Sexe</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($mission->users as $user)
-                                    <tr>
-                                        <td>{{ $loop->index + 1 }}</td>
-                                        <th>{{ $user->nom }}</th>
-                                        <th>{{ $user->prenoms }}</th>
-                                        <th>{{ $user->sexe }}</th>
-                                        <th><a href="" class="btn btn-primary m-1">Voir plus</a><a href=""
-                                                class="btn btn-success m-1">Accepter</a><a href=""
-                                                class="btn btn-danger m-1">Refuser</a></th>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                        @if ($mission->statut != 'REFUSEE')
+                            <div>
+                                <h5>Liste des bénévoles</h5>
+                            </div>
+                            @if (count($mission->users) == 0)
+                                <p class="text-center">Aucun bénévole n'a postulé pour le moment</p>
+                            @else
+                                <table class="table datatable">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Nom</th>
+                                            <th>Prénoms</th>
+                                            <th>Sexe</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($mission->users as $user)
+                                            <tr>
+                                                <td>{{ $loop->index + 1 }}</td>
+                                                <th>{{ $user->nom }}</th>
+                                                <th>{{ $user->prenoms }}</th>
+                                                <th>{{ $user->sexe }}</th>
+                                                <th><a href="{{ route('structure.missions.show_user', ['mission' => $mission, 'user' => $user]) }}"
+                                                        class="btn btn-primary m-1">Voir plus</a>
+                                                    @if ($user->missions()->wherePivot('statut', 'EN COURS')->exists())
+                                                        <a href="{{ route('structure.missions.accept_user', ['mission' => $mission, 'user' => $user]) }}"
+                                                            class="btn btn-success m-1">Accepter</a><a
+                                                            href="{{ route('structure.missions.refuse_user', ['mission' => $mission, 'user' => $user]) }}"
+                                                            class="btn btn-danger m-1">Refuser</a>
+                                                    @endif
+                                                    @if ($mission->statut == 'EN COURS')
+                                                        <div class="card-footer">
+                                                            <a href="{{ route('structure.missions.choose', ['mission' => $mission, 'user' => $user]) }}"
+                                                                class="btn btn-primary">Choisir comme chef d'équipe</a>
+                                                        </div>
+                                                    @endif
+                                                </th>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            @endif
                         @endif
 
-                        <div class="card-footer">
+                        @if ($mission->statut == 'ACCEPTEE')
+                            <div class="card-footer">
+                                <a href="{{route('structure.missions.launch')}}" class="btn btn-success">Lancer la mission</a>
+                            </div>
+                        @endif
+                        @if ($mission->statut == 'EN COURS')
+                            <div class="card-footer">
+                                <a href="{{route('structure.missions.launch')}}" class="btn btn-danger">Terminer la mission</a>
+                            </div>
+                        @endif
 
-                        </div>
 
                     </div>
 

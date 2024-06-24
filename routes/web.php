@@ -19,10 +19,11 @@ Route::get('/structure/missions/index',[StructureController::class,'index_missio
 Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create_mission'])->name('structure.missions.create');
 Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
 Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose_chief'])->name('structure.missions.choose');
-Route::get('/structure/missions/launch/{mission}',[StructureController::class,'launch'])->name('structure.missions.launch');
+Route::get('/structure/missions/launch/{mission}',[StructureController::class,'launch_mission'])->name('structure.missions.launch');
+Route::get('/structure/missions/stop/{mission}',[StructureController::class,'stop_mission'])->name('structure.missions.stop');
 Route::get('/structure/missions/accept/{mission}/{user}',[StructureController::class,'accept_user'])->name('structure.missions.accept_user');
 Route::get('/structure/missions/refuse/{mission}/{user}',[StructureController::class,'refuse_user'])->name('structure.missions.refuse_user');
-
+Route::get('/structure/missions/show/{mission}/{user}',[StructureController::class,'show_user'])->name('structure.missions.show_user');
 Route::get('/structure/missions/index',[StructureController::class,'index_missions'])->name('structure.missions.index');
 
 Route::get('/', function () {

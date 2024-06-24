@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('mission_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('statut')->nullable();
+            $table->boolean('chef')->default(false);
             $table->timestamps();
         });
     }

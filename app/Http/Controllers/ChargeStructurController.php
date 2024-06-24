@@ -139,14 +139,14 @@ class ChargeStructurController extends Controller
 
     public function liste_mission(){
 
-        $Mission=Mission::where('statut','en attente')->get();
+        $Mission=Mission::where('statut','EN ATTENTE')->orderBy('id','desc')->get();
         return view('chargé_structure.Liste_mission_attente',compact('Mission'));
 
     }
 
     public function liste_mission_en_cours(){
 
-        $Mission=Mission::where('statut','ACCEPTEE')->get();
+        $Mission=Mission::where('statut','EN COURS')->orderBy('id','desc')->get();
 
         return view('chargé_structure.Liste_mission_encours',compact('Mission'));
 
@@ -155,7 +155,7 @@ class ChargeStructurController extends Controller
 
     public function liste_mission_terminer(){
 
-        $Mission=Mission::where('statut','ACCEPTEE')->get();
+        $Mission=Mission::where('statut','TERMINEE')->orderBy('id','desc')->get();
 
         return view('chargé_structure.liste_mission_terminer',compact('Mission'));
 
@@ -163,7 +163,7 @@ class ChargeStructurController extends Controller
 
     public function liste_mission_refuser(){
 
-        $Mission=Mission::where('statut','ACCEPTEE')->get();
+        $Mission=Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get();
 
         return view('chargé_structure.liste_mission_refuser',compact('Mission'));
 
@@ -256,7 +256,7 @@ class ChargeStructurController extends Controller
     public function mission_accepte(){
 
         $Mission=Mission::where("Statut","ACCEPTEE")->get();
-     return view('chargé_structure.Liste_mission_accepte',compact('Mission'));
+        return view('chargé_structure.Liste_mission_accepte',compact('Mission'));
 
     }
 
@@ -308,7 +308,7 @@ class ChargeStructurController extends Controller
                     $mission->save();
 
                     // Redirect with a success message
-                    return redirect('/liste_mission_en_attente')->with('errors', 'Mission refusé avec succès.');
+                    return redirect('/liste_mission_en_attente')->with('success','Mission refusé avec succès.');
 
 
                 }
@@ -316,7 +316,7 @@ class ChargeStructurController extends Controller
                    }
 
               // Redirect with an error message if the mission doesn't exist
-              return redirect()->back()->with('error', 'Mission not found.');
+              return redirect()->back()->withErrors('Mission not found.');
           }
 
 

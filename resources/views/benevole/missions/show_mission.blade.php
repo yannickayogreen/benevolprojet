@@ -13,7 +13,7 @@
 
                     <div class="pagetitle d-flex justify-content-between align-items-center">
 
-                        <a href="{{ route('missions.disponibles') }}" type="button" class="btn btn-outline-secondary"><i
+                        <a href="{{ url()->previous() }}" type="button" class="btn btn-outline-secondary"><i
                             class="bi bi-arrow-left m-1"></i> retour à la liste
                         </a>
                     </div>

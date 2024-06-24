@@ -25,17 +25,18 @@
                             <a href="{{route('mission_en_attente')}}" class={{$route=='mission_en_attente'?'active':''}}>
                                 <i class="bi bi-circle"></i><span>missions en attentes</span>
                             </a>
+                            <a href="{{route('mission_accepte')}}" class={{$route=='mission_accepte'?'active':''}}>
+                                <i class="bi bi-circle"></i><span>missions acceptées</span>
+                            </a>
+                            <a href="{{route('liste_mission_refuser')}}" class={{$route=='liste_mission_refuser'?'active':''}}>
+                                <i class="bi bi-circle"></i><span>missions refusées</span>
+                            </a>
                             <a href="{{route('mission_en_cours')}}" class={{$route=='mission_en_cours'?'active':''}}>
                                 <i class="bi bi-circle"></i><span>missions en exécution</span>
                             </a>
                             <a href="{{route('liste_mission_terminer')}}" class={{$route=='liste_mission_terminer'?'active':''}}>
                                 <i class="bi bi-circle"></i><span>missions terminées</span>
                             </a>
-                            <a href="{{route('liste_mission_refuser')}}" class={{$route=='liste_mission_refuser'?'active':''}}>
-                                <i class="bi bi-circle"></i><span>missions refusées</span>
-                            </a>
-
-
                         </li>
 
                     </ul>

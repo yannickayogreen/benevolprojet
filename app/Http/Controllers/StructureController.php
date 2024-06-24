@@ -18,7 +18,7 @@ class StructureController extends Controller
         $user=Auth::user();
         $missions=null;
         if($user->structure->missions!==null){
-            $missions=$user->structure->missions->all();
+            $missions=$user->structure->missions->sortByDesc('id');
         }
         return view('structure.missions.index',['missions'=>$missions,'page'=>$page]);
     }
@@ -46,10 +46,6 @@ class StructureController extends Controller
         if($validate->fails()){
             return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
         }
-        $nom="ok";
-        $prenom="ok";
-        $contact="ok";
-        $email="ok";
         $titre=$request->input('titre');
         $description=$request->input('description');
         $lieu=$request->input('lieu');
@@ -86,18 +82,17 @@ class StructureController extends Controller
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);
     }
     public function launch_mission(Mission $mission){
-        if($mission->statut=='ACCEPTEE' && now()>$mission->date_debut){
-            $page=['mission','show'];
-            $mission->statut='EN COURS';
-            $mission->save();
-            return view('structure.missions.show',['mission'=>$mission,'page'=>$page])->with('success','Mission lancée');
-        }
-        return redirect()->back();
+        $mission->statut='EN COURS';
+        $mission->save();
+        return view('structure.missions.show',['mission'=>$mission])->with('success','Mission lancée');
+    }
+    public function stop_mission(Mission $mission){
+        $mission->statut='TERMINEE';
+        $mission->save();
+        return view('structure.missions.show',['mission'=>$mission])->with('success','Mission terminée');
     }
     public function choose_chief(Mission $mission, User $user){
-        $mission->user_id = $user->id;
-        $mission->statut="EN EXECUTION";
-        $mission->save();
+        $mission->users()->updateExistingPivot($user->id,['chef'=>true]);
         return redirect()->back()->with('success','Bénévole-chef choisi');
     }
     public function accept_user(Mission $mission, User $user){
@@ -107,5 +102,8 @@ class StructureController extends Controller
     public function refuse_user(Mission $mission, User $user){
         $mission->users()->updateExistingPivot($user->id,['statut'=>'REFUSE']);
         return redirect()->back()->with('success','Utilisateur refusé');
+    }
+    public function show_user(Mission $mission, User $user){
+        return view('structure.missions.show_benevole',compact('mission','user'));
     }
 }
