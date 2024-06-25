@@ -25,9 +25,7 @@
                             <div class="col-lg-12 col-md-6 d-flex flex-column align-items-center justify-content-center">
 
                                 <div class="d-flex justify-content-center py-4">
-                                    <a href="" class="logo d-flex align-items-center w-auto">
-                                        <span class="d-none d-lg-block">Mot de passe oublié </span>
-                                    </a>
+                                    <h1>Mot de passe oublié</h1>
                                 </div><!-- End Logo -->
 
                                 <div class="card mb-3">
