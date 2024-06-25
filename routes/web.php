@@ -43,6 +43,10 @@ Route::get('/create_compte',[AuthController::class,'create_compte']);
 Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
 Route::any('/login',[AuthController::class,'login'])->name("login");
 Route::get('/logout',[AuthController::class,'logout'])->name("logout");
+Route::get('/forgot-password',[AuthController::class,'forgot_password'])->name('password.request');
+Route::post('/forgot-password',[AuthController::class,'forgot_password'])->name("password.email");
+Route::get('/reset-password/{token}',[AuthController::class,'reset_password'])->name('password.reset');
+Route::post('/reset-password',[AuthController::class,'reset_password'])->name('password.update');
 
 
 

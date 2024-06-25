@@ -1,101 +1,123 @@
 <div class="w-100">
 
     <style>
+        span {
 
-        span{
-
-        color: red;
+            color: red;
         }
+    </style>
 
-        </style>
-
-    @if(!empty($successMessage))
-    <div class="alert alert-success">
-       {{ $successMessage }}
-    </div>
+    @if (!empty($successMessage))
+        <div class="alert alert-success">
+            {{ $successMessage }}
+        </div>
     @endif
 
     <div class="stepwizard">
         <div class="stepwizard-row setup-panel">
             <div class="stepwizard-step">
-                <a href="#step-1" type="button" class="btn btn-circle btn-lg {{ $currentStep != 1 ? 'btn-default' : 'btn-success' }} ">1</a>
+                <a href="#step-1" type="button"
+                    class="btn btn-circle btn-lg {{ $currentStep != 1 ? 'btn-default' : 'btn-success' }} ">1</a>
                 <p>Info Personnel</p>
             </div>
             <div class="stepwizard-step">
-                <a href="#step-2" type="button" class="btn btn-circle {{ $currentStep != 2 ? 'btn-default' : 'btn-success' }}">2</a>
+                <a href="#step-2" type="button"
+                    class="btn btn-circle {{ $currentStep != 2 ? 'btn-default' : 'btn-success' }}">2</a>
                 <p>Info supplémentaire</p>
             </div>
             <div class="stepwizard-step">
-                <a href="#step-3" type="button" class="btn btn-circle {{ $currentStep != 3 ? 'btn-default' : 'btn-success' }}">3</a>
+                <a href="#step-3" type="button"
+                    class="btn btn-circle {{ $currentStep != 3 ? 'btn-default' : 'btn-success' }}">3</a>
                 <p>Info pièces administratives</p>
             </div>
             <div class="stepwizard-step">
-                <a href="#step-4" type="button" class="btn btn-circle {{ $currentStep != 4 ? 'btn-default' : 'btn-success' }}" disabled="disabled">4</a>
+                <a href="#step-4" type="button"
+                    class="btn btn-circle {{ $currentStep != 4 ? 'btn-default' : 'btn-success' }}"
+                    disabled="disabled">4</a>
                 <p>Révision</p>
             </div>
         </div>
     </div>
-<br>
+    <br>
 
-    <form wire:submit.prevent="submitForm">
+    <form wire:submit.prevent="submitForm" enctype="multipart/form-data">
         @csrf
 
         <!-- Step 1 -->
-        @if($currentStep == 1)
+        @if ($currentStep == 1)
             <div class="step" id="step1">
                 <div class="row">
-                <div class="col-md-6">
-                    <label for="nom" class="form-label"><strong> Nom</strong>   </label>
-                    <input type="text" wire:model="nom" class="form-control" id="nom" placeholder="Entrer votre nom" >
-                    @error('nom') <span class="error">{{ $message }}</span> @enderror
+                    <div class="col-md-6">
+                        <label for="nom" class="form-label"><strong> Nom</strong> </label>
+                        <input type="text" wire:model="nom" class="form-control" id="nom"
+                            placeholder="Entrer votre nom">
+                        @error('nom')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label for="prenoms" class="form-label"><strong>Prénom </strong> </label>
+                        <input type="text" wire:model="prenoms" class="form-control" id="prenoms"
+                            placeholder="Entrer votre prénom">
+                        @error('prenoms')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <label for="prenoms" class="form-label"><strong>Prénom </strong> </label>
-                    <input type="text" wire:model="prenoms" class="form-control" id="prenoms" placeholder="Entrer votre prénom" >
-                    @error('prenoms') <span class="error">{{ $message }}</span> @enderror
-                </div>
-            </div>
-            <br>
+                <br>
                 <div class="row">
-                <div class="col-md-6">
-                    <label for="date_naissance" class="form-label"><strong>Date de naissance</strong> </label>
-                    <input type="date" wire:model="date_naissance" class="form-control" id="contact" placeholder="Entrer votre date de naissance" >
-                    @error('date_naissance') <span class="error">{{ $message }}</span> @enderror
+                    <div class="col-md-6">
+                        <label for="date_naissance" class="form-label"><strong>Date de naissance</strong> </label>
+                        <input type="date" wire:model="date_naissance" class="form-control" id="contact"
+                            placeholder="Entrer votre date de naissance">
+                        @error('date_naissance')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
+                        <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance"
+                            placeholder="Entrer votre lieu de naissance">
+                        @error('lieu_naissance')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
-                    <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance" placeholder="Entrer votre lieu de naissance" >
-                    @error('lieu_naissance') <span class="error">{{ $message }}</span> @enderror
-                </div>
-            </div>
-            <br>
-            <div class="row">
-            <div class="col-md-6">
-                <label for="contact" class="form-label"><strong>Contact </strong></label>
-                <input type="text" wire:model="contact" class="form-control" id="contact" placeholder="Entrer votre contact" >
-                @error('contact') <span  class="error">{{ $message }}</span> @enderror
-            </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="contact" class="form-label"><strong>Contact </strong></label>
+                        <input type="text" wire:model="contact" class="form-control" id="contact"
+                            placeholder="Entrer votre contact">
+                        @error('contact')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
 
-            <br>
-                <div class="col-md-4">
-                    <label for="sexe" class="form-label"> <strong>Sexe </strong></label>
-                    <div class="row">
-                        <div class="col">
-                          <input class="form-check-input" wire:model="sexe" type="radio"  id="gridRadios1" value="Masculin" checked>
-                          <label class="form-check-label" for="gridRadios1">
-                            Masculin
-                          </label>
+                    <br>
+                    <div class="col-md-4">
+                        <label for="sexe" class="form-label"> <strong>Sexe </strong></label>
+                        <div class="row">
+                            <div class="col">
+                                <input class="form-check-input" wire:model="sexe" type="radio" id="gridRadios1"
+                                    value="Masculin" checked>
+                                <label class="form-check-label" for="gridRadios1">
+                                    Masculin
+                                </label>
+                            </div>
+                            <div class="col">
+                                <input class="form-check-input" wire:model="sexe" type="radio" id="gridRadios2"
+                                    value="Feminin">
+                                <label class="form-check-label" for="gridRadios2">
+                                    Feminin
+                                </label>
+                            </div>
                         </div>
-                        <div class="col">
-                          <input class="form-check-input" wire:model="sexe" type="radio"  id="gridRadios2" value="Feminin"  >
-                          <label class="form-check-label" for="gridRadios2">
-                            Feminin
-                          </label>
-                        </div>
-                      </div>
-                      @error('sexe') <span class="error">{{ $message }}</span> @enderror
+                        @error('sexe')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
-            </div>
 
                 <br>
                 <div class="col-12 text-center">
@@ -105,112 +127,130 @@
         @endif
 
         <!-- Step 2 -->
-        @if($currentStep == 2)
+        @if ($currentStep == 2)
             <div class="step" id="step2">
 
                 <div class="col-12">
                     <label for="password" class="form-label"> <strong>Email </strong> </label>
-                    <input type="email" wire:model="email" class="form-control" id="password" placeholder="Entrer votre mot de passe">
-                    @error('email') <span class="error">{{ $message }}</span> @enderror
+                    <input type="email" wire:model="email" class="form-control" id="password"
+                        placeholder="Entrer votre mot de passe">
+                    @error('email')
+                        <span class="error">{{ $message }}</span>
+                    @enderror
                 </div>
                 <br>
                 <div class="col-12">
-                        <h5 for="password" class="text-center"><strong>Lieu de residence</strong> </h5>
-                        <div class="row  mt-3">
-                            <div class="col-md-6">
-                                <label for="inputAddress" class="form-label"><strong>Région </strong></label>
-                                <select type="text" wire:model="selectedRegion" wire:change="updatelisteVille($event.target.value)" class="form-control" id="inputAddress" >
-                                  <selected value="" >Choisir une région </selected>
-                                     @foreach($regions as $region)
-                                         <option value="{{$region->id}}">{{$region->labelle }}</option>
-                                        @endforeach
-                                </select>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="inputAddress" class="form-label"> <strong> Ville</strong></label>
-                                <select type="text" wire:model="ville" class="form-control" id="inputAddress" >
-                                  <selected >Choisir une ville </selected>
-                                  @foreach($cities as $city)
-                                  <option value="{{$city->labelle}}">{{$city->labelle}}</option>
-                              @endforeach
-                                </select>
-                            </div>
-                          </div>
+                    <h5 for="password" class="text-center"><strong>Lieu de residence</strong> </h5>
+                    <div class="row  mt-3">
+                        <div class="col-md-6">
+                            <label for="inputAddress" class="form-label"><strong>Région </strong></label>
+                            <select type="text" wire:model="selectedRegion"
+                                wire:change="updatelisteVille($event.target.value)" class="form-control"
+                                id="inputAddress">
+                                <selected value="">Choisir une région </selected>
+                                @foreach ($regions as $region)
+                                    <option value="{{ $region->id }}">{{ $region->labelle }}</option>
+                                @endforeach
+                            </select>
                         </div>
+
+                        <div class="col-md-6">
+                            <label for="inputAddress" class="form-label"> <strong> Ville</strong></label>
+                            <select type="text" wire:model="ville" class="form-control" id="inputAddress">
+                                <selected>Choisir une ville </selected>
+                                @foreach ($cities as $city)
+                                    <option value="{{ $city->labelle }}">{{ $city->labelle }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
                 <div class="row  mt-3">
                     <div class="col-md-6">
                         <label for="password" class="form-label"><strong>Mot de passe </strong></label>
-                        <input type="password" wire:model="password" class="form-control" id="password" placeholder="Entrer votre mot de passe">
-                        @error('password') <span class="error">{{ $message }}</span> @enderror
+                        <input type="password" wire:model="password" class="form-control" id="password"
+                            placeholder="Entrer votre mot de passe">
+                        @error('password')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="password_confirmation" class="form-label"><strong>Confirmer mot de passe</strong> </label>
-                        <input type="password" wire:model="password_confirmation" class="form-control" id="password_confirmation" placeholder="Confirmer votre mot de passe">
-                        @error('password_confirmation') <span class="error">{{ $message }}</span> @enderror
+                        <label for="password_confirmation" class="form-label"><strong>Confirmer mot de passe</strong>
+                        </label>
+                        <input type="password" wire:model="password_confirmation" class="form-control"
+                            id="password_confirmation" placeholder="Confirmer votre mot de passe">
+                        @error('password_confirmation')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
                 <div class="row  mt-3">
-                <div class="col-md-6">
-                    <label for="email" class="form-label"><strong>Etes-vous ivoirien ? </strong></label>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label"><strong>Etes-vous ivoirien ? </strong></label>
 
-                    <div class="row">
-                        <div class="col">
-                            <input class="form-check-input" type="radio" wire:model="nationnalite" id="gridRadios3" value="Oui" checked>
-                            <label class="form-check-label" for="gridRadios3">Oui</label>
+                        <div class="row">
+                            <div class="col">
+                                <input class="form-check-input" type="radio" wire:model="nationnalite"
+                                    id="gridRadios3" value="Oui" checked>
+                                <label class="form-check-label" for="gridRadios3">Oui</label>
+                            </div>
+                            <div class="col">
+                                <input class="form-check-input" type="radio" wire:model="nationnalite"
+                                    id="gridRadios4" value="Non">
+                                <label class="form-check-label" for="gridRadios4">Non</label>
+
+                            </div>
+
                         </div>
-                        <div class="col">
-                            <input class="form-check-input" type="radio" wire:model="nationnalite" id="gridRadios4" value="Non">
-                            <label class="form-check-label" for="gridRadios4">Non</label>
+                        @error('nationalite')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label"><strong>Etes-vous handicapé ? </strong> </label>
+                        <div class="row">
+                            <div class="col">
+                                <input class="form-check-input" type="radio" wire:model="handicap"
+                                    id="gridRadios3" value="Oui" checked>
+                                <label class="form-check-label" for="gridRadios3">Oui</label>
+                            </div>
+                            <div class="col">
+                                <input class="form-check-input" type="radio" wire:model="handicap"
+                                    id="gridRadios4" value="Non">
+                                <label class="form-check-label" for="gridRadios4">Non</label>
+
+                            </div>
 
                         </div>
-
-                      </div>
-                    @error('nationalite') <span class="error">{{ $message }}</span> @enderror
+                        @error('handicap')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <label for="email" class="form-label"><strong>Etes-vous handicapé ? </strong> </label>
-                    <div class="row">
-                        <div class="col">
-                            <input class="form-check-input" type="radio" wire:model="handicap" id="gridRadios3" value="Oui"  checked>
-                            <label class="form-check-label" for="gridRadios3">Oui</label>
-                        </div>
-                        <div class="col">
-                            <input class="form-check-input" type="radio" wire:model="handicap" id="gridRadios4" value="Non">
-                            <label class="form-check-label" for="gridRadios4">Non</label>
+                <br>
 
+                <div class="row">
+                    <div class="col-12">
+                        <label for="inputNanme4" class="form-label"><strong>Compétences </strong> </label>
+                        @foreach ($categories as $categorie)
+                        <div class="row mb-3">
+                            <div class="col-sm-10 offset-sm-1">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="{{ $categorie->id }}" name="categories[]"
+                                        wire:model="selectedCategories" id="categorie_{{ $categorie->id }}">
+                                    <label class="form-check-label" for="categorie_{{ $categorie->id }}">
+                                        {{ $categorie->nom }}
+                                    </label>
+                                </div>
+                            </div>
                         </div>
+                        @endforeach
 
-                      </div>
-                    @error('nationalite') <span class="error">{{ $message }}</span> @enderror
+
+                    </div>
                 </div>
-            </div>
-            <br>
 
-            <div class="row">
-                <div class="col-12">
-                    <label for="inputNanme4" class="form-label"><strong>Compétences </strong> </label>
-                    @foreach ($categories as $categorie)
-
-
-                    <div class="row mb-3 ">
-
-                        <div class="col-sm-10 offset-sm-1">
-                          <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="{{$categorie->id}}" wire:model="competences"  id="gridCheck1">
-                            <label class="form-check-label" for="gridCheck1">
-                                {{$categorie->nom}}
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-                    @endforeach
-
-
-                  </div>
-            </div>
-
-            <br>
+                <br>
                 <div class="col-12 text-center">
                     <button type="button" class="btn btn-secondary" wire:click="decreaseStep">Précédent</button>
                     <button type="button" class="btn btn-success" wire:click="increaseStep">Suivant</button>
@@ -218,51 +258,54 @@
             </div>
         @endif
 
-        @if($currentStep == 3)
-        <div class="step" id="step2">
-        <div class="row">
-            <div class="col-md-6">
-                <label for="inputAddress" class="form-label"><strong>Pièce  </strong></label>
-                <select type="text" wire:model="piece"class="form-control" id="inputAddress" >
-                  <selected value="" >Choisir une pièce </selected>
-                  <option value="CNI"> CNI </option>
-                  <option value="Attestation d’identité" >Attestation d’identité </option>
-                  <option value="Extrait de Naissance" >Extrait de Naissance </option>
-                  <option value="Passport"> Passport </option>
-                </select>
+        @if ($currentStep == 3)
+            <div class="step" id="step2">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="inputAddress" class="form-label"><strong>Pièce </strong></label>
+                        <select type="text" wire:model="piece"class="form-control" id="inputAddress">
+                            <selected value="">Choisir une pièce </selected>
+                            <option value="CNI"> CNI </option>
+                            <option value="Attestation d’identité">Attestation d’identité </option>
+                            <option value="Extrait de Naissance">Extrait de Naissance </option>
+                            <option value="Passport"> Passport </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="inputAddress" class="form-label"><strong>Numero de pièce </strong> </label>
+                        <input type="text" wire:model="num_piece" class="form-control" id="inputAddress"
+                            placeholder="Entrez le numéro votre piece">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <label for="inputPiece" class="form-label"><strong>Télecharger votre pièce </strong>
+                        </label>
+                        <input type="file" wire:model="piece_joint" class="form-control" id="inputPiece"
+                            placeholder="">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="inputCV" class="form-label"><strong>Télecharger votre CV</strong> </label>
+                        <input type="file" wire:model="CV" class="form-control" id="inputCV"
+                            placeholder="">
+
+                    </div>
+                </div>
+
+
+                <br>
+                <div class="col-12 text-center">
+                    <button type="button" class="btn btn-secondary" wire:click="decreaseStep">Précédent</button>
+                    <button type="button" class="btn btn-success" wire:click="increaseStep">Suivant</button>
+                </div>
             </div>
-
-            <div class="col-md-6">
-                <label for="inputAddress"  class="form-label"><strong>Numero de pièce </strong> </label>
-                <input type="text" wire:model="num_piece"  class="form-control" id="inputAddress" placeholder="Entrez le numéro votre piece" >
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-
-                <label for="inputAddress"  class="form-label"><strong>Télecharger votre pièce </strong> </label>
-                <input type="file" wire:model="Piece_joint"  class="form-control" id="inputAddress" placeholder="Entrez le numéro votre piece" >
-
-            </div>
-
-            <div class="col-md-6">
-                <label for="inputAddress"  class="form-label"><strong>Télecharger votre CV</strong> </label>
-                <input type="file" wire:model="CV"  class="form-control" id="inputAddress" placeholder="Entrez le numéro votre piece" >
-
-            </div>
-        </div>
-
-
-        <br>
-            <div class="col-12 text-center">
-                <button type="button" class="btn btn-secondary" wire:click="decreaseStep">Précédent</button>
-                <button type="button" class="btn btn-success" wire:click="increaseStep">Suivant</button>
-            </div>
-        </div>
-    @endif
+        @endif
 
         <!-- Step 3 -->
-        @if($currentStep == 4)
+        @if ($currentStep == 4)
             <div class="step" id="step3">
                 <div class="col-12">
                     <h5 for="password" class="text-center"><strong>Verifier les informations</strong> </h5>
@@ -270,69 +313,80 @@
                         <table class="table">
                             <tbody>
 
-                                    <tr>
-                                        <td><strong>Nom :</strong></td>
-                                        <td>
-                                            {{ $nom }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Prénom :</strong></td>
-                                        <td>
-                                            {{ $prenoms }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Date de naissance :</strong></td>
-                                        <td>
-                                            {{ $date_naissance }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Lieu de naissance :</strong></td>
-                                        <td>
-                                            {{ $lieu_naissance }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Sexe :</strong></td>
-                                        <td>
-                                            {{ $sexe }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Email :</strong></td>
-                                        <td>
-                                            {{ $email }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Contact :</strong></td>
-                                        <td>
-                                            {{ $contact }}
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Lieu de résidence :</strong></td>
-                                        <td>
-                                            {{ $selectedRegion }}/ {{ $ville }}
-                                        </td>
-                                    </tr>
+                                <tr>
+                                    <td><strong>Nom :</strong></td>
+                                    <td>
+                                        {{ $nom }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Prénom :</strong></td>
+                                    <td>
+                                        {{ $prenoms }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Date de naissance :</strong></td>
+                                    <td>
+                                        {{ $date_naissance }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lieu de naissance :</strong></td>
+                                    <td>
+                                        {{ $lieu_naissance }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sexe :</strong></td>
+                                    <td>
+                                        {{ $sexe }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email :</strong></td>
+                                    <td>
+                                        {{ $email }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Contact :</strong></td>
+                                    <td>
+                                        {{ $contact }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lieu de résidence :</strong></td>
+                                    <td>
+                                        @foreach ($regions as $region)
+                                            @if ($selectedRegion==$region->id)
+                                                {{ $region->labelle }}/ {{ $ville }}
+                                            @endif
+                                        @endforeach
+                                    </td>
+                                </tr>
 
-                                    <tr>
-                                        <td><strong>Handicapé ? :</strong></td>
-                                        <td>
-                                            {{ $handicap }}
-                                        </td>
-                                    </tr>
+                                <tr>
+                                    <td><strong>Handicapé ? :</strong></td>
+                                    <td>
+                                        {{ $handicap }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Catégories de compétences :</strong></td>
+                                    <td>
+                                        <ul>
+                                        @foreach ($categories as $cat)
+                                            @foreach ($selectedCategories as $categorie)
+                                                @if ($cat->id==$categorie)
+                                                    <li>{{$cat->nom}}</li>
+                                                @endif
+                                            @endforeach
+                                        @endforeach
 
-                                    <tr>
-                                        <td><strong>Compétence :</strong></td>
-                                        <td>
-
-                                        </td>
-                                    </tr>
-
+                                        </ul>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -348,4 +402,4 @@
     </form>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+<script src="{{asset('assets/js/flowbite.js')}}"></script>

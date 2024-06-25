@@ -74,7 +74,7 @@
                     <div class="col justify-content-end">
                         <div class="justify-content-end" style="font:sans-serif;">
 
-                        <a style="padding-left:50%" class="small mb-0" href="/create_compte">Mot de passe oublié</a>
+                        <a style="padding-left:50%" class="small mb-0" href="{{route('password.request')}}">Mot de passe oublié</a>
                         </div>
                     </div>
 

@@ -69,8 +69,6 @@
                   </div>
 
                   <livewire:multiform/>
-
-
               </div>
             </div>
 

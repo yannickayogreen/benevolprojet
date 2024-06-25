@@ -50,7 +50,7 @@ class AuthController extends Controller
 
 
 
-        $nationalite= $request->post('nationalite')=="Oui" ? true : false;
+        $nationalite = $request->post('nationalite') == "Oui" ? true : false;
         // Création du nouvel utilisateur
         $user = User::create([
             'role_id' => 3,
@@ -68,7 +68,7 @@ class AuthController extends Controller
             'num_piece' => $request->post('num_piece'),
             'contact' => $request->post('contact'),
         ]);
-        foreach($request->post('categories',[]) as $categorie){
+        foreach ($request->post('categories', []) as $categorie) {
             $user->categories()->attach($categorie);
         }
         // Redirection ou autre action après l'inscription
@@ -76,18 +76,19 @@ class AuthController extends Controller
     }
 
 
-    public function create_compte(){
+    public function create_compte()
+    {
 
-        $categories=Categorie::all();
+        $categories = Categorie::all();
 
-        return view('Auth.create_compte',compact('categories'));
+        return view('Auth.create_compte', compact('categories'));
     }
 
 
 
     public function login(Request $request)
     {
-        if($request->method()=="GET"){
+        if ($request->method() == "GET") {
             return redirect('/');
         }
         // Validation des champs
@@ -99,12 +100,17 @@ class AuthController extends Controller
 
         // Tentative de connexion
         if (Auth::attempt($credentials)) {
-            switch(Auth::user()->role_id){
-                case "1": return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
-                case "2": return redirect('/charge-structur/structures')->with('success', 'Connexion réussie.');
-                case "3": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
-                case "4": return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
-                case "7": return redirect('/structure/dashboard')->with('success', 'Connexion réussie.');
+            switch (Auth::user()->role_id) {
+                case "1":
+                    return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
+                case "2":
+                    return redirect('/charge-structur/structures')->with('success', 'Connexion réussie.');
+                case "3":
+                    return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+                case "4":
+                    return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+                case "7":
+                    return redirect('/structure/dashboard')->with('success', 'Connexion réussie.');
             }
         }
         return redirect('/')->withErrors('Email ou mot de passe incorrect.');
@@ -117,34 +123,36 @@ class AuthController extends Controller
         Auth::logout();
         return redirect('/')->with('success', 'Déconnexion réussie.');
     }
-        public function forgot_password(Request $request){
-        if($request->method()=="GET"){
-            return view('structure.forgot_password');
+    public function forgot_password(Request $request)
+    {
+        if ($request->method() == "GET") {
+            return view('Auth.forgetPassword');
         }
         $request->validate(['email' => 'required|email']);
+
         $status = Password::sendResetLink(
             $request->only('email')
         );
-
         return $status === Password::RESET_LINK_SENT
-                    ? back()->with(['status' => __($status)])
-                    : back()->withErrors(['email' => __($status)]);
-
+            ? back()->with(['success' => __($status)])
+            : back()->with(['error' => __($status)]);
     }
-    public function reset_password(Request $request, $token){
-        if($request->method()=="GET"){
-            return view('structure.reset_password', ['token' => $token]);
+
+    public function reset_password(Request $request, $token=null)
+    {
+        if ($request->method() == "GET") {
+            return view('Auth.newPassword', ['token' => $token]);
         }
         $request->validate([
-            'token' =>'required',
-            'email' =>'required|email',
+            'token' => 'required',
+            'email' => 'required|email',
             'password' => 'confirmed|min:8|max:255',
         ]);
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
                 $user->forceFill([
-                    'password' =>  $password,
+                    'password' =>  Hash::make($password)
                 ])->setRememberToken(Str::random(60));
 
                 $user->save();
@@ -153,9 +161,7 @@ class AuthController extends Controller
             }
         );
         return $status == Password::PASSWORD_RESET
-                   ? redirect()->route('structure.login')->with(['status' => __($status)])
-                    : back()->withErrors(['email' => [__($status)]]);
+            ? redirect()->route('login')->with(['status' => __($status)])
+            : back()->withErrors(['email' => [__($status)]]);
     }
-
-
 }

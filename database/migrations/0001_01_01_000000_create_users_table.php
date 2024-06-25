@@ -43,7 +43,7 @@ return new class extends Migration
             $table->string('region')->nullable();
             $table->string('ville')->nullable();
             $table->string('CV')->nullable();
-            $table->string('Piece_joint')->nullable();
+            $table->string('piece_joint')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
