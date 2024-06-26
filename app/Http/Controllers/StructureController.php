@@ -84,6 +84,7 @@ class StructureController extends Controller
     public function editer_mission(Mission $mission){
         $page=['mission','index'];
         $categories=Categorie::all();
+        /** @var \App\Models\User $user **/
         $user=Auth::user();
         return view('structure.missions.editermission',['user'=>$user,'categories'=>$categories,'mission'=>$mission,'page'=>$page]);
 
@@ -115,10 +116,8 @@ class StructureController extends Controller
 
         $categories=$request->post('categories', []);
 
-        $missi=$mission->update([
+        $mission->update([
             'structure_id'=>$user->structure->id,
-            'reference'=>[
-            ],
             'titre'=>$titre,
             'description'=>$description,
             'lieu'=>$lieu,
@@ -131,15 +130,13 @@ class StructureController extends Controller
 
 
     // Détacher toutes les anciennes catégories
-    $mission->categories()->detach();
+        $mission->categories()->detach();
 
-    // Attacher les nouvelles catégories
-    if ($request->has('categories')) {
-        foreach($request->post('categories') as $categorieId){
+        // Attacher les nouvelles catégories
+        foreach($categories as $categorieId){
             $categorie = Categorie::find($categorieId);
             $categorie->missions()->attach($mission->id);
         }
-    }
 
         return redirect('/structure/missions/parametree')->with('success', 'Profile updated successfully.');
     }

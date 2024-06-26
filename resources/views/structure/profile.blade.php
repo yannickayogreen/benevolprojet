@@ -357,14 +357,14 @@
                               <div class="row mb-3">
                                 <label for="currentPassword" class="col-md-4 col-lg-3 col-form-label">Ancien mot de passe</label>
                                 <div class="col-md-8 col-lg-9">
-                                  <input name="ancien_password" type="password" class="form-control" id="currentPassword">
+                                  <input name="current_password" type="password" class="form-control" id="currentPassword">
                                 </div>
                               </div>
 
                               <div class="row mb-3">
                                 <label for="nouveau_password" class="col-md-4 col-lg-3 col-form-label">Nouveau mot de passe</label>
                                 <div class="col-md-8 col-lg-9">
-                                  <input name="nouveau_password" type="password" class="form-control" id="nouveau_password">
+                                  <input name="password" type="password" class="form-control" id="nouveau_password">
                                 </div>
                               </div>
 
