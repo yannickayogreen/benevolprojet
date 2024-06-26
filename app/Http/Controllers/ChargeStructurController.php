@@ -14,56 +14,55 @@ class ChargeStructurController extends Controller
     // Afficher la liste des structures d'accueil
     public function index()
     {
+        $benevoles = User::where('role_id',4)->count();
+        $missionsaccepte = Mission::where('statut','ACCEPTEE')->count();
+        $missionsrefusee = Mission::where('statut','REFUSEE')->count();
+        $missionsattente = Mission::where('statut','EN ATTENTE')->count();
+        $missions = Mission::all()->count();
 
-        $today = Carbon::today();
-        $startOfMonth = Carbon::now()->startOfMonth();
-        $startOfYear = Carbon::now()->startOfYear();
-
-        $missiontoday = Mission::where('statut', 'ACCEPTEE')
-            ->whereDate('created_at', $today)
-            ->count();
-
-        $missionmonth = Mission::where('statut', 'ACCEPTEE')
-            ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
-            ->count();
-
-        $missionYear = Mission::where('statut', 'ACCEPTEE')
-            ->whereBetween('created_at', [$startOfYear, Carbon::now()])
-            ->count();
-
-
-            $benevoletoday = User::where('role_id','4')
-            ->whereDate('created_at', $today)
-            ->count();
-
-        $benevolemonth =  User::where('role_id','4')
-            ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
-            ->count();
-
-        $benevoleYear =  User::where('role_id','4')
-            ->whereBetween('created_at', [$startOfYear, Carbon::now()])
-            ->count();
-
-            $structuretoday = Structure::whereDate('created_at', $today)
-            ->count();
-
-        $structuremonth =  Structure::whereBetween('created_at', [$startOfMonth, Carbon::now()])
-            ->count();
-
-        $structureYear =  Structure::whereBetween('created_at', [$startOfYear, Carbon::now()])
-            ->count();
+        $structures = Structure::all()->count();
+        $missionsrecent = Mission::latest()
+        ->take(5)
+        ->get();
 
 
 
 
 
         return view('chargé_structure.Dashboard',compact(
-            'missiontoday','missionmonth', 'missionYear',
-        'benevoletoday','benevolemonth','benevoleYear',
-        'structuretoday','benevolemonth','structureYear'
+            'benevoles','structures','missions','missionsrefusee','missionsaccepte','missionsattente','missionsrecent',
     ));
 
     }
+
+    public function editer_benevole($id)
+    {
+
+        $acteur=User::where('id',$id)->first();
+
+        return view('chargé_structure.editer_benevole', compact('acteur'));
+    }
+
+
+
+    public function edit_benevole(Request $request,$id)
+    {
+
+        $acteur=User::where('id',$id)->first();
+        $request->validate([
+            'nom' => 'required',
+            'prenoms' => 'required',
+            'email' => 'required|email|unique:users,email,' . $acteur->id,
+            'contact' => 'required',
+        ]);
+
+        $acteur->update($request->all());
+        return redirect('/liste_benevole_structure')->with('success', 'Acteur mis à jour avec succès');
+
+    }
+
+
+
 
     // Formulaire de création d'une structure
     public function create()

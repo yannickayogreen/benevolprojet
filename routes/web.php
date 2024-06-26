@@ -96,6 +96,11 @@ Route::post('charge-structur/categorise-benevoles', [ChargeStructurController::c
 Route::get('charge-structur/inscriptions', [ChargeStructurController::class, 'inscriptions']);
 Route::post('charge-structur/rapports', [ChargeStructurController::class, 'consolideRapports']);
 
+Route::get('charge-structur/editer_benevole/{id}', [ChargeStructurController::class, 'editer_benevole']);
+Route::any('edit_benevole/{id}', [ChargeStructurController::class, 'edit_benevole']);
+
+
+
 Route::get('liste_mission_en_attente', [ChargeStructurController::class, 'liste_mission'])->name('mission_en_attente');
 Route::get('liste_mission_en_cours', [ChargeStructurController::class, 'liste_mission_en_cours'])->name('mission_en_cours');
 Route::get('liste_mission_terminer', [ChargeStructurController::class, 'liste_mission_terminer'])->name('liste_mission_terminer');

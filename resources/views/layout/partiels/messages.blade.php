@@ -1,25 +1,20 @@
-@if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle me-1"></i>
-            {{session('success')}}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
-@if ($errors->any())
-    @foreach ($errors->all() as $error)
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <i class="bi flex-shrink-0 me-1"></i>
-            {{$error}}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    @endforeach
-@endif
-@if (session('info'))
-    <div class="alert alert-info alert-dismissible fade show" role="alert">
-        <i class="bi bi-info-circle me-1"></i>
-            {{session('info')}}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-@endif
+<div id="success-alert">
+    @if (Session('success'))
+        <div class="alert alert-success text-center alert-dismissible fade show"
+            role="alert">
+            <i class="bi bi-check-circle me-1"></i>
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (Session('errors'))
+        <div class="alert alert-danger text-center alert-dismissible fade show"
+            role="alert">
+            <i class="bi bi-exclamation-octagon me-1"></i>
+            {{ session('errors') }}
+        </div>
+    @endif
+  </div>
+
 
 

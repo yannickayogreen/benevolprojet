@@ -20,6 +20,7 @@
                                 <th>Lieu</th>
                                 <th>periode</th>
                                 <th>effectif</th>
+                                <th></th>
 
                             </tr>
                         </thead>
@@ -35,7 +36,12 @@
                                         {{ $mission->date_fin->format('d/m/Y') }}</td>
                                     <td>{{ $mission->effectif }}</td>
                                     <!-- Assurez-vous que la relation est définie -->
+                                    <td>
+                                        <a class="btn btn-primary"
+                                        href="/detail_mission/{{ $mission->id }}"><i
+                                            class="bi bi-eye-fill "></i></a></td>
 
+                                    </td>
                                 </tr>
                             @endforeach
 
