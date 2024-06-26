@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\User;
+use App\Models\Structure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -18,14 +19,163 @@ class StructureController extends Controller
         $user=Auth::user();
         $missions=null;
         if($user->structure->missions!==null){
-            $missions=$user->structure->missions->sortByDesc('id');
+            $missions=$user->structure->missions->where('statut', 'EN ATTENTE')
+            ->sortByDesc('id');
         }
         return view('structure.missions.index',['missions'=>$missions,'page'=>$page]);
     }
 
+    public function index_missions_acceptée(){
 
+        $page=['mission','index'];
+        //$user=Auth::user();
+        $user=Auth::user();
+        $missions=null;
+        if ($user->structure && $user->structure->missions->isNotEmpty()) {
+            $missions = $user->structure->missions()
+                ->where(function ($query) {
+                    $query->where('statut', 'ACCEPTEE')
+                          ->orWhere('statut', 'EN COURS');
+                })
+                ->orderBy('id', 'desc')
+                ->get();
+        }
+        return view('structure.missions.missionAcceptée',['missions'=>$missions,'page'=>$page]);
+    }
+
+    public function index_missions_refusée(){
+        $page=['mission','index'];
+        //$user=Auth::user();
+        $user=Auth::user();
+        $missions=null;
+        if($user->structure->missions!==null){
+            $missions=$user->structure->missions->where('statut', 'REFUSEE')
+            ->sortByDesc('id');
+        }
+        return view('structure.missions.missionRefusee',['missions'=>$missions,'page'=>$page]);
+    }
+    public function index_missions_terminee(){
+        $page=['mission','index'];
+        //$user=Auth::user();
+        $user=Auth::user();
+        $missions=null;
+        if($user->structure->missions!==null){
+            $missions=$user->structure->missions->where('statut', 'TERMINEE')
+            ->sortByDesc('id');
+        }
+        return view('structure.missions.missionTermine',['missions'=>$missions,'page'=>$page]);
+    }
+
+
+
+
+    public function index_missions_parametree(){
+        $page=['mission','index'];
+        //$user=Auth::user();
+        $user=Auth::user();
+        $missions=null;
+        if($user->structure->missions!==null){
+            $missions=$user->structure->missions->where('statut', 'EN ATTENTE')
+            ->sortByDesc('id');
+        }
+        return view('structure.missions.parametremission',['missions'=>$missions,'page'=>$page]);
+    }
+
+    public function editer_mission(Mission $mission){
+        $page=['mission','index'];
+        $categories=Categorie::all();
+        $user=Auth::user();
+        return view('structure.missions.editermission',['user'=>$user,'categories'=>$categories,'mission'=>$mission,'page'=>$page]);
+
+    }
+
+
+    public function update_mission(Request $request, Mission $mission){
+        $user=Auth::user();
+        $validate=Validator::make($request->all(),[
+            'titre'=>'required|max:255',
+            'description'=>'required',
+            'lieu'=>'required|max:255',
+            'date_debut'=>'required',
+            'date_fin'=>'required',
+            'effectif'=>'required',
+            'categories'=>'required|array',
+        ]);
+        if($validate->fails()){
+            return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
+        }
+        $titre=$request->input('titre');
+        $description=$request->input('description');
+        $lieu=$request->input('lieu');
+        $date_debut=$request->input('date_debut');
+        $date_fin=$request->input('date_fin');
+        $effectif=$request->input('effectif');
+        $conditions=$request->post('conditions', []);
+
+
+        $categories=$request->post('categories', []);
+
+        $missi=$mission->update([
+            'structure_id'=>$user->structure->id,
+            'reference'=>[
+            ],
+            'titre'=>$titre,
+            'description'=>$description,
+            'lieu'=>$lieu,
+            'date_debut'=>$date_debut,
+            'date_fin'=>$date_fin,
+            'effectif'=>$effectif,
+            'conditions'=>$conditions
+        ]);
+
+
+
+    // Détacher toutes les anciennes catégories
+    $mission->categories()->detach();
+
+    // Attacher les nouvelles catégories
+    if ($request->has('categories')) {
+        foreach($request->post('categories') as $categorieId){
+            $categorie = Categorie::find($categorieId);
+            $categorie->missions()->attach($mission->id);
+        }
+    }
+
+        return redirect('/structure/missions/parametree')->with('success', 'Profile updated successfully.');
+    }
+
+    public function contact(){
+
+        return view('structure.contact');
+    }
+    public function profile(){
+        $categories=Categorie::all();
+        $user = Auth::user();
+        return view('structure.profile', compact('user','categories'));
+
+    }
     public function index(){
-        return view('structure.Dashboard');
+
+        $benevoles = User::where('role_id',4)->count();
+        $missionsaccepte = Mission::where('statut','ACCEPTEE')->where('structure_id',Auth::user()->structure_id)->count();
+        $missionsrefusee = Mission::where('statut','REFUSEE')->where('structure_id',Auth::user()->structure_id)->count();
+        $missions = Mission::where('structure_id',Auth::user()->structure_id)->count();
+
+        $structure = Structure::with(['missions.users'])->find(Auth::user()->structure_id);
+
+        $totalUsers = $structure->missions->flatMap(function ($mission) {
+            return $mission->users;
+        })->unique('id')->count();
+
+        $users  = $structure->missions->flatMap(function ($mission) {
+            return $mission->users()->orderBy('mission_user.created_at', 'desc')->take(5)->get();
+        })->unique('id')->sortByDesc('created_at')->take(5);
+
+        $missionsrecent = Mission::where('structure_id', Auth::user()->structure_id)
+        ->latest()
+        ->take(5)
+        ->get();
+        return view('structure.Dashboard',compact('benevoles','missions','missionsaccepte','missionsrefusee','totalUsers','users','missionsrecent'));
     }
     public function create_mission(Request $request){
         if($request->method() == 'GET'){
@@ -81,6 +231,8 @@ class StructureController extends Controller
 
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);
     }
+
+
     public function launch_mission(Mission $mission){
         $mission->statut='EN COURS';
         $mission->save();

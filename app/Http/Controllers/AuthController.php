@@ -102,15 +102,15 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             switch (Auth::user()->role_id) {
                 case "1":
-                    return redirect('/dashboard_administrateur')->with('success', 'Connexion réussie.');
+                    return redirect('/dashboard_administrateur')->with('success', 'Connecter avec succès.');
                 case "2":
-                    return redirect('/charge-structur/structures')->with('success', 'Connexion réussie.');
+                    return redirect('/charge-structur/structures')->with('success', 'Connecter avec succès.');
                 case "3":
-                    return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+                    return redirect('/dashboard_benevole')->with('success', 'Connecter avec succès.');
                 case "4":
-                    return redirect('/dashboard_benevole')->with('success', 'Connexion réussie.');
+                    return redirect('/dashboard_benevole')->with('success', 'Connecter avec succès.');
                 case "7":
-                    return redirect('/structure/dashboard')->with('success', 'Connexion réussie.');
+                    return redirect('/structure/dashboard')->with('success', 'Connecter avec succès.');
             }
         }
         return redirect('/')->withErrors('Email ou mot de passe incorrect.');
@@ -121,7 +121,7 @@ class AuthController extends Controller
     public function logout()
     {
         Auth::logout();
-        return redirect('/')->with('success', 'Déconnexion réussie.');
+        return redirect('/')->with('success', 'Deconnecter avec succès.');
     }
     public function forgot_password(Request $request)
     {
@@ -164,4 +164,6 @@ class AuthController extends Controller
             ? redirect()->route('login')->with(['status' => __($status)])
             : back()->withErrors(['email' => [__($status)]]);
     }
+
+
 }

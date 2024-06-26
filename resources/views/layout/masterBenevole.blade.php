@@ -1,7 +1,7 @@
 @php
     $profile = [
         'Benevole'=>'profile',
-        'Responsable'=>'structure.dashboard',
+        'Responsable'=>'structure.profile',
         'OSCN_structure'=>'structures.index',
         'OSCN_administrateur'=>'dashboard_administrateur',
     ];
@@ -39,7 +39,15 @@
     $missionStructure=[
         'structure.missions.index',
         'structure.missions.create',
-        'structure.missions.show'
+        'structure.missions.show',
+        'structure.missions.acceptee',
+        'structure.profile',
+        'structure.missions.refusee',
+        'structure.missions.terminee',
+        'structure.missions.parametree',
+
+
+
     ];
     $missions = [
         'missions.disponibles',
