@@ -88,7 +88,7 @@ class AdminController extends Controller
     {
         $acteur=User::where('id',$id)->first();
         $acteur->delete();
-        return redirect('/Liste_acteur')->with('success', 'Acteur supprimé avec succès');
+        return redirect()->back()->with('success', 'Acteur supprimé avec succès');
 
     }
 

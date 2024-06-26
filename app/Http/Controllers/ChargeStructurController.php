@@ -14,36 +14,55 @@ class ChargeStructurController extends Controller
     // Afficher la liste des structures d'accueil
     public function index()
     {
-
         $benevoles = User::where('role_id',4)->count();
         $missionsaccepte = Mission::where('statut','ACCEPTEE')->count();
-        $missionsrefusee = Mission::where('statut','REFUSEE')->where('structure_id',Auth::user()->structure_id)->count();
-        $missions = Mission::where('structure_id',Auth::user()->structure_id)->count();
+        $missionsrefusee = Mission::where('statut','REFUSEE')->count();
+        $missionsattente = Mission::where('statut','EN ATTENTE')->count();
+        $missions = Mission::all()->count();
 
-        $structure = Structure::all()->count();
-
-        $totalUsers = $structure->missions->flatMap(function ($mission) {
-            return $mission->users;
-        })->unique('id')->count();
-
-        $users  = $structure->missions->flatMap(function ($mission) {
-            return $mission->users()->orderBy('mission_user.created_at', 'desc')->take(5)->get();
-        })->unique('id')->sortByDesc('created_at')->take(5);
-
-        $missionsrecent = Mission::where('structure_id', Auth::user()->structure_id)
-        ->latest()
+        $structures = Structure::all()->count();
+        $missionsrecent = Mission::latest()
         ->take(5)
         ->get();
 
 
 
+
+
         return view('chargé_structure.Dashboard',compact(
-            'missiontoday','missionmonth', 'missionYear',
-        'benevoletoday','benevolemonth','benevoleYear',
-        'structuretoday','benevolemonth','structureYear'
+            'benevoles','structures','missions','missionsrefusee','missionsaccepte','missionsattente','missionsrecent',
     ));
 
     }
+
+    public function editer_benevole($id)
+    {
+
+        $acteur=User::where('id',$id)->first();
+
+        return view('chargé_structure.editer_benevole', compact('acteur'));
+    }
+
+
+
+    public function edit_benevole(Request $request,$id)
+    {
+
+        $acteur=User::where('id',$id)->first();
+        $request->validate([
+            'nom' => 'required',
+            'prenoms' => 'required',
+            'email' => 'required|email|unique:users,email,' . $acteur->id,
+            'contact' => 'required',
+        ]);
+
+        $acteur->update($request->all());
+        return redirect('/liste_benevole_structure')->with('success', 'Acteur mis à jour avec succès');
+
+    }
+
+
+
 
     // Formulaire de création d'une structure
     public function create()

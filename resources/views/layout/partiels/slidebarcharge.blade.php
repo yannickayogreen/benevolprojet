@@ -12,7 +12,7 @@
 
         <li class="nav-item">
             <a class="nav-link {{in_array($route,$chargeMission) ? '' : 'collapsed'}}" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-calendar2-check-fill"></i><span>Gestion des missions</span><i
+                <i class="bi bi-journal-richtext"></i><span>Gestion des missions</span><i
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="components-nav" class="nav-content collapse  {{in_array($route,$chargeMission) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
@@ -23,20 +23,15 @@
 
                         <li>
                             <a href="{{route('mission_en_attente')}}" class={{$route=='mission_en_attente'?'active':''}}>
-                                <i class="bi bi-circle"></i><span>missions en attentes</span>
+                                <i class="bi bi-layout-text-window-reverse"></i><span>les missions proposées</span>
                             </a>
                             <a href="{{route('mission_accepte')}}" class={{$route=='mission_accepte'?'active':''}}>
-                                <i class="bi bi-circle"></i><span>missions acceptées</span>
+                                <i class="bi bi-person"></i><span>Ajouter une mission (VIP)</span>
                             </a>
                             <a href="{{route('liste_mission_refuser')}}" class={{$route=='liste_mission_refuser'?'active':''}}>
-                                <i class="bi bi-circle"></i><span>missions refusées</span>
+                                <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les missions</span>
                             </a>
-                            <a href="{{route('mission_en_cours')}}" class={{$route=='mission_en_cours'?'active':''}}>
-                                <i class="bi bi-circle"></i><span>missions en exécution</span>
-                            </a>
-                            <a href="{{route('liste_mission_terminer')}}" class={{$route=='liste_mission_terminer'?'active':''}}>
-                                <i class="bi bi-circle"></i><span>missions terminées</span>
-                            </a>
+
                         </li>
 
                     </ul>
@@ -46,19 +41,19 @@
 
         <li class="nav-item">
             <a class="nav-link {{in_array($route,$chargeBenevole) ? '' : 'collapsed'}}" data-bs-target="#components-nav1" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-menu-button-wide"></i><span>Gestion des benevoles</span><i
+                <i class="bi bi-bank"></i><span>Gestion des structures</span><i
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="components-nav1" class="nav-content collapse {{in_array($route,$chargeBenevole) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
                 <li>
                     <a href="{{route('liste_benevole_structure')}}" class={{$route=='liste_benevole_structure'?'active':''}}>
-                        <i class="bi bi-circle"></i><span>Liste des bénevoles</span>
+                        <i class="bi bi-person"></i><span>Ajouter une structure</span>
                     </a>
                 </li>
                 <li>
 
                     <a href="#">
-                        <i class="bi bi-circle"></i><span>Historiques des missions</span>
+                        <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les structures</span>
                     </a>
                 </li>
 
@@ -68,20 +63,50 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link {{$route=='add_catégorie_view' ? '' : 'collapsed'}}" href="{{route('add_catégorie_view')}}">
-                <i class="bi bi-bookmarks-fill"></i>
-                <span>Liste des catégories </span>
+            <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
+              <i class="bi bi-bar-chart"></i><span>Statistiques</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
-        </li>
+            <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+              <li>
+                <a href="statistiquesgenerales.html">
+                  <i class="bi bi-clipboard-data"></i><span>Statistiques 360°</span>
+                </a>
+              </li>
+              <li>
+                <a href="statistiquesgenerales-missions.html">
+                  <i class="bi bi-clipboard-data"></i><span>Missions</span>
+                </a>
+              </li>
+              <li>
+                <a href="statistiquesgenerales-structuresdaccueil.html">
+                  <i class="bi bi-clipboard-data"></i><span>Structures d'accueil</span>
+                </a>
+              </li>
+            </ul>
+          </li><!-- End Charts Nav -->
 
-        <!-- End Components Nav -->
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="#">
-                <i class="bi bi-journal-text"></i>
-                <span>Initier envoie des attestations</span>
+          <li class="nav-heading">Options</li>
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="monprofil.html">
+              <i class="bi bi-person"></i>
+              <span>Votre compte</span>
             </a>
-        </li>
+          </li><!-- End Profile Page Nav -->
 
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="faq.html">
+              <i class="bi bi-question-circle"></i>
+              <span>F.A.Q</span>
+            </a>
+          </li><!-- End F.A.Q Page Nav -->
+
+          <li class="nav-item">
+            <a class="nav-link collapsed" href="contactezlesupport.html">
+              <i class="bi bi-envelope"></i>
+              <span>Contactez le support</span>
+            </a>
+          </li><!-- End Contact Page Nav -->
 
     </ul>
 

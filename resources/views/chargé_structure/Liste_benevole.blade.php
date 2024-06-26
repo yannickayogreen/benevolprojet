@@ -10,21 +10,7 @@
                 <div class="card p-3">
                     <div class="card-body">
                         <h5 class="card-title"></h5>
-                        <div id="success-alert">
-                            @if (Session('success'))
-                                <div class="alert alert-success text-center alert-dismissible fade show" role="alert">
-                                    <i class="bi bi-check-circle me-1"></i>
-                                    {{ session('success') }}
-                                </div>
-                            @endif
 
-                            @if (Session('errors'))
-                                <div class="alert alert-danger text-center alert-dismissible fade show" role="alert">
-                                    <i class="bi bi-exclamation-octagon me-1"></i>
-                                    {{ session('errors') }}
-                                </div>
-                            @endif
-                        </div>
                         <!-- Table with stripped rows -->
                         <div class="table-responsive">
                             <table class="table datatable">
@@ -48,7 +34,7 @@
                                             <!-- Assurez-vous que la relation est définie -->
                                             <td>
 
-                                                <a href="/edit_acteurView/{{ $acteur->id }}" class="btn btn-warning"><i
+                                                <a href="charge-structur/editer_benevole/{{ $acteur->id }}" class="btn btn-warning"><i
                                                         class="bi bi-pencil"></i></a>
                                                 <form action="/delete_acteur/{{ $acteur->id }}" method="POST"
                                                     style="display:inline-block;">

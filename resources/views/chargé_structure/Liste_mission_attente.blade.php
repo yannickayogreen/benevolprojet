@@ -33,8 +33,10 @@
                                         <td> {{ $mission->date_debut->format('d/m/Y') }} au
                                             {{ $mission->date_fin->format('d/m/Y') }}</td>
                                         <td>
-                                            <a href="/detail_mission/{{ $mission->id }}" class="btn btn-primary"><i
-                                                class="bi bi-info"></i></a>
+                                            <a class="btn btn-primary"
+                                            href="/detail_mission/{{ $mission->id }}"><i
+                                                class="bi bi-eye-fill "></i></a></td>
+
                                         </td>
                                     </tr>
                                 @endforeach
