@@ -133,7 +133,7 @@
                 <div class="col-12">
                     <label for="password" class="form-label"> <strong>Email </strong> </label>
                     <input type="email" wire:model="email" class="form-control" id="password"
-                        placeholder="Entrer votre mot de passe" required>
+                        placeholder="Entrer votre email" required>
                     @error('email')
                         <span class="error">{{ $message }}</span>
                     @enderror
@@ -171,7 +171,7 @@
                         </div>
                     </div>
                 </div>
-                {{ $ville }}
+
                 <div class="row  mt-3">
                     <div class="col-md-6">
                         <label for="password" class="form-label"><strong>Mot de passe </strong></label>

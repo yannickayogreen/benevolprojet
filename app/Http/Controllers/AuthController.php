@@ -166,4 +166,10 @@ class AuthController extends Controller
     }
 
 
+    public function create_structure (){
+
+         return view('Auth.createStructure');
+
+    }
+
 }
