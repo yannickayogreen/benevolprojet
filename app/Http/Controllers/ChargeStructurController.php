@@ -7,7 +7,7 @@ use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\User;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Auth;
 
 class ChargeStructurController extends Controller
 {
