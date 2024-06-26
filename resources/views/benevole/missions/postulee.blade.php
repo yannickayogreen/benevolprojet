@@ -31,10 +31,8 @@
                               <td>{{ $mission->lieu }}</td>
                               <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
                                   {{ $mission->date_fin->format('d-m-Y') }}</td>
-                                  <td><a class="btn btn-warning m-1"
-                                      href="{{ route('missions.show_mission', $mission->id) }}" ><strong><i class="bi bi-info"></i></strong></a><a
-                                      class="btn btn-danger m-1"
-                                      href="{{ route('missions.depostuler', $mission->id) }}"><i class="bi bi-x-circle"></i></a></td>
+                                  <td><a class="btn btn-primary m-1"
+                                      href="{{ route('missions.show_mission', $mission->id) }}" ><strong><i class="bi bi-info"></i></strong></a></td>
 
                       @endforeach
                   </tbody>

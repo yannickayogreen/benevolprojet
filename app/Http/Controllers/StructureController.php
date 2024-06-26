@@ -96,11 +96,11 @@ class StructureController extends Controller
         return redirect()->back()->with('success','Bénévole-chef choisi');
     }
     public function accept_user(Mission $mission, User $user){
-        $mission->users()->updateExistingPivot($user->id,['statut'=>'ACCEPTE']);
+        $mission->users()->updateExistingPivot($user->id,['statut'=>'ACCEPTEE']);
         return redirect()->back()->with('success','Utilisateur accepté');
     }
     public function refuse_user(Mission $mission, User $user){
-        $mission->users()->updateExistingPivot($user->id,['statut'=>'REFUSE']);
+        $mission->users()->updateExistingPivot($user->id,['statut'=>'REFUSEE']);
         return redirect()->back()->with('success','Utilisateur refusé');
     }
     public function show_user(Mission $mission, User $user){

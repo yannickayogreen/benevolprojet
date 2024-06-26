@@ -33,26 +33,31 @@
                                 <h5>Sexe:</h5>
                                 <p id="sexe" class="form-control-plaintext border p-2">{{ $user->sexe }}</p>
                             </div>
-                            {{-- <div class="col-md-4">
+                            <div class="col-md-4">
                                 <h5>Ivoirien?:</h5>
                                 <p id="nationalite" class="form-control-plaintext border p-2">
                                     {{ $user->nationnalite == true ? 'Oui' : 'Non' }}</p>
-                            </div> --}}
+                            </div>
                         </div>
                         <div class="row mb-5">
-                            {{-- <div class="col-md-4">
-                                <h5>Lieu de résidence:</h5>
-                                <p id="lieu_residence" class="form-control-plaintext border p-2">{{ $user->lieu_residence }}
-                                </p>
-                            </div> --}}
                             <div class="col-md-4">
                                 <h5>Contact:</h5>
                                 <p id="contact" class="form-control-plaintext border p-2">{{ $user->contact }}</p>
                             </div>
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <h5>Deuxième contact:</h5>
                                 <p id="contact2" class="form-control-plaintext border p-2">
                                     {{ $user->contact2 == null ? 'Aucun' : $user->contact2 }}</p>
+                            </div> --}}
+                            <div class="col-md-4">
+                                <h5>Région:</h5>
+                                <p id="region" class="form-control-plaintext border p-2">{{ $user->region }}
+                                </p>
+                            </div>
+                            <div class="col-md-4">
+                                <h5>Ville:</h5>
+                                <p id="region" class="form-control-plaintext border p-2">{{ $user->ville }}
+                                </p>
                             </div>
                         </div>
                         <div class="row mb-5">
