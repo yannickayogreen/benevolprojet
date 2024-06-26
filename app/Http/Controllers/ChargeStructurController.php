@@ -15,45 +15,25 @@ class ChargeStructurController extends Controller
     public function index()
     {
 
-        $today = Carbon::today();
-        $startOfMonth = Carbon::now()->startOfMonth();
-        $startOfYear = Carbon::now()->startOfYear();
+        $benevoles = User::where('role_id',4)->count();
+        $missionsaccepte = Mission::where('statut','ACCEPTEE')->count();
+        $missionsrefusee = Mission::where('statut','REFUSEE')->where('structure_id',Auth::user()->structure_id)->count();
+        $missions = Mission::where('structure_id',Auth::user()->structure_id)->count();
 
-        $missiontoday = Mission::where('statut', 'ACCEPTEE')
-            ->whereDate('created_at', $today)
-            ->count();
+        $structure = Structure::all()->count();
 
-        $missionmonth = Mission::where('statut', 'ACCEPTEE')
-            ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
-            ->count();
+        $totalUsers = $structure->missions->flatMap(function ($mission) {
+            return $mission->users;
+        })->unique('id')->count();
 
-        $missionYear = Mission::where('statut', 'ACCEPTEE')
-            ->whereBetween('created_at', [$startOfYear, Carbon::now()])
-            ->count();
+        $users  = $structure->missions->flatMap(function ($mission) {
+            return $mission->users()->orderBy('mission_user.created_at', 'desc')->take(5)->get();
+        })->unique('id')->sortByDesc('created_at')->take(5);
 
-
-            $benevoletoday = User::where('role_id','4')
-            ->whereDate('created_at', $today)
-            ->count();
-
-        $benevolemonth =  User::where('role_id','4')
-            ->whereBetween('created_at', [$startOfMonth, Carbon::now()])
-            ->count();
-
-        $benevoleYear =  User::where('role_id','4')
-            ->whereBetween('created_at', [$startOfYear, Carbon::now()])
-            ->count();
-
-            $structuretoday = Structure::whereDate('created_at', $today)
-            ->count();
-
-        $structuremonth =  Structure::whereBetween('created_at', [$startOfMonth, Carbon::now()])
-            ->count();
-
-        $structureYear =  Structure::whereBetween('created_at', [$startOfYear, Carbon::now()])
-            ->count();
-
-
+        $missionsrecent = Mission::where('structure_id', Auth::user()->structure_id)
+        ->latest()
+        ->take(5)
+        ->get();
 
 
 
