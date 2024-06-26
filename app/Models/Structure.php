@@ -13,6 +13,7 @@ class Structure extends Model
     protected $fillable = [
         'nom',
         'domaine',
+        'lien',
         'num_enregistrement',
         'contacts',
     ];
