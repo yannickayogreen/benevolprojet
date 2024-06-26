@@ -77,7 +77,7 @@ class BenevoleController extends Controller
             $user->categories()->attach($categorie);
         }
         $user->save();
-        return redirect()->back()->with('success', 'Profile updated successfully.');
+        return redirect()->back()->with('success', 'Modifier profile avec succès.');
     }
 
 
@@ -154,5 +154,25 @@ class BenevoleController extends Controller
 
 
         return view('benevole.boitereception');
+    }
+    public function updatePassword(Request $request)
+    {
+        // Validation des champs
+        $request->validate([
+            'ancien_password' => 'required',
+            'nouveau_password' => 'required|min:6|confirmed',
+        ]);
+
+        // Vérification du mot de passe actuel
+        if (!Hash::check($request->currentPassword, Auth::user()->password)) {
+            return redirect()->back()->with('errors', " l'ancien mot de passe est incorrect");
+
+        }
+
+        // Mise à jour du mot de passe
+        Auth::user()->update(['password' => Hash::make($request->newPassword)]);
+
+        return redirect()->back()->with('success', 'Votre mot de passe a été mis à jour avec succès.');
+
     }
 }

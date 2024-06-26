@@ -13,68 +13,148 @@
                 <div class="card p-3">
                     <div class="pagetitle d-flex justify-content-between align-items-center">
 
+                        @if ($mission->statut == "EN ATTENTE")
                         <a href="{{ route('structure.missions.index') }}" type="button" class="btn btn-outline-secondary"><i
-                                class="bi bi-arrow-left m-1"></i> retour à la liste
-                        </a>
+                            class="bi bi-arrow-left m-1"></i> retour à la liste
+                    </a>
+                        @endif
+
+                        @if ($mission->statut == "REFUSEE")
+                        <a href="{{ route('structure.missions.refusee') }}" type="button" class="btn btn-outline-secondary"><i
+                            class="bi bi-arrow-left m-1"></i> retour à la liste
+                    </a>
+                        @endif
+
+                        @if ($mission->statut == "ACCEPTEE")
+                        <a href="{{ route('structure.missions.acceptee') }}" type="button" class="btn btn-outline-secondary"><i
+                            class="bi bi-arrow-left m-1"></i> retour à la liste
+                    </a>
+                        @endif
+
+                        @if ($mission->statut == "EN COURS")
+                        <a href="{{ route('structure.missions.acceptee') }}" type="button" class="btn btn-outline-secondary"><i
+                            class="bi bi-arrow-left m-1"></i> retour à la liste
+                    </a>
+                        @endif
+
+                        @if ($mission->statut == "TERMINEE")
+                        <a href="{{ route('structure.missions.terminee') }}" type="button" class="btn btn-outline-secondary"><i
+                            class="bi bi-arrow-left m-1"></i> retour à la liste
+                    </a>
+                        @endif
+
+
                     </div>
                     <div class="card-body">
-                        <div class="form-group mb-3 mt-3">
-                            <h5>Statut:</h5>
-                            <p id="lieu" class="form-control-plaintext border p-2">{{ $mission->statut }}</p>
+                        <div class="col-12">
+                            <br>
+                            <h4 for="password" class="text-center"><strong>Détail des informations</strong> </h4>
+                            <br>
+                            <div class="table">
+                                <table class="table">
+
+                                <tbody>
+                                    <tr>
+
+                                        <td><strong> Statut </strong></td>
+                                        <td>
+                                            @if ($mission->statut == "EN ATTENTE")
+                                            <p type="button" class="btn btn-warning btn-sm"><i class="bi bi-clock"></i> en attente de validation</p>
+                                            @endif
+
+                                            @if ($mission->statut == "REFUSEE")
+                                            <p type="button" class="btn btn-danger btn-sm"><i class="bi bi-x-circle"> refuser</i></p>
+                                            @endif
+
+                                            @if ($mission->statut == "ACCEPTEE")
+                                            <p type="button" class="btn btn-success btn-sm"><i class=" bi bi-check-circle"> valider</i></p>
+
+
+                                            @endif
+                                            @if ($mission->statut == "EN COURS")
+                                            <p type="button" class="btn btn-warning btn-sm"><i class=" bi bi-clock"> en cours d'exécution</i></p>
+
+
+                                            @endif
+
+                                            @if ($mission->statut == "TERMINEE")
+                                            <p type="button" class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> Mission cloturée</i></p>
+
+
+                                            @endif
+
+
+
+
+                                            </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong> Titre </strong></td>
+                                        <td>{{ $mission->titre }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong> Description </strong></td>
+                                        <td>{{ $mission->description }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong> Lieu </strong></td>
+                                        <td>{{ $mission->lieu }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong> Date de début</strong></td>
+                                        <td>{{ $mission->date_debut->format('d-m-Y') }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong> Date de fin</strong></td>
+                                        <td>{{ $mission->date_fin->format('d-m-Y') }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Effectif</strong></td>
+                                        <td>{{ $mission->effectif }}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td><strong>Categories</strong></td>
+                                        <td>
+                                            <ul>
+                                                @foreach ($mission->categories as $categorie)
+                                                    <li>{{ $categorie->nom }}</li>
+                                                @endforeach
+                                            </ul>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td><strong>Conditions</strong></td>
+                                        <td>
+                                            <ul>
+                                                @foreach ($mission->conditions as $condition)
+                                                    <li>{{ $condition }}</li>
+                                                @endforeach
+                                            </ul>
+                                        </td>
+                                    </tr>
+
+
+
+                                    </tr>
+                                </tbody>
+                            </table>
+
                         </div>
-                        <div class="form-group mb-3">
-                            <h5>Titre:</h5>
-                            <p id="lieu" class="form-control-plaintext border p-2">{{ $mission->titre }}</p>
-                        </div>
-                        <div class="form-group mb-3">
-                            <h5>Description:</h5>
-                            <p id="description" class="form-control-plaintext border p-2">{{ $mission->description }}</p>
-                        </div>
+                    </div>
 
                         <!-- Lieu et Dates -->
-                        <div class="row mb-3">
-                            <div class="col-md-4">
-                                <h5>Lieu:</h5>
-                                <p id="lieu" class="form-control-plaintext border p-2">{{ $mission->lieu }}</p>
-                            </div>
-                            <div class="col-md-4">
-                                <h5>Date de début:</h5>
-                                <p id="date_debut" class="form-control-plaintext border p-2">
-                                    {{ $mission->date_debut->format('d-m-Y') }}</p>
-                            </div>
-                            <div class="col-md-4">
-                                <h5>Date de fin:</h5>
-                                <p id="date_fin" class="form-control-plaintext border p-2">
-                                    {{ $mission->date_fin->format('d-m-Y') }}</p>
-                            </div>
-                        </div>
+
 
                         <!-- Effectif -->
-                        <div class="form-group mb-3">
-                            <h5>Effectif</h5>
-                            <p id="effectif" class="form-control-plaintext border p-2">{{ $mission->effectif }} bénévoles
-                            </p>
-                        </div>
 
                         <!-- Conditions -->
-                        <div class="form-group mb-3">
-                            <h5>Categories:</h5>
-                            <ul>
-                                @foreach ($mission->categories as $categorie)
-                                    <li>{{ $categorie->nom }}</li>
-                                @endforeach
-                            </ul>
 
-                        </div>
-                        <div class="form-group mb-3">
-                            <h5>Conditions:</h5>
-                            <ul>
-                                @foreach ($mission->conditions as $condition)
-                                    <li>{{ $condition }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                        @if ($mission->statut != 'REFUSEE')
+                         <br>
+
+                        @if ($mission->statut != 'REFUSEE' && $mission->statut !=' EN ATTENTE')
                             <div>
                                 <h5>Liste des bénévoles</h5>
                             </div>
@@ -112,6 +192,8 @@
                                                                 class="btn btn-primary">Choisir comme chef d'équipe</a>
                                                         </div>
                                                     @endif
+
+
                                                 </th>
                                             </tr>
                                         @endforeach
@@ -120,16 +202,7 @@
                             @endif
                         @endif
 
-                        @if ($mission->statut == 'ACCEPTEE')
-                            <div class="card-footer">
-                                <a href="{{route('structure.missions.launch')}}" class="btn btn-success">Lancer la mission</a>
-                            </div>
-                        @endif
-                        @if ($mission->statut == 'EN COURS')
-                            <div class="card-footer">
-                                <a href="{{route('structure.missions.launch')}}" class="btn btn-danger">Terminer la mission</a>
-                            </div>
-                        @endif
+
 
 
                     </div>

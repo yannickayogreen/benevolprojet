@@ -133,7 +133,7 @@
                 <div class="col-12">
                     <label for="password" class="form-label"> <strong>Email </strong> </label>
                     <input type="email" wire:model="email" class="form-control" id="password"
-                        placeholder="Entrer votre mot de passe">
+                        placeholder="Entrer votre mot de passe" required>
                     @error('email')
                         <span class="error">{{ $message }}</span>
                     @enderror
@@ -144,27 +144,34 @@
                     <div class="row  mt-3">
                         <div class="col-md-6">
                             <label for="inputAddress" class="form-label"><strong>Région </strong></label>
-                            <select type="text" wire:model="selectedRegion"
+                            <select type="text" wire:model="region"
                                 wire:change="updatelisteVille($event.target.value)" class="form-control"
-                                id="inputAddress">
+                                id="inputAddress" required>
                                 <selected value="">Choisir une région </selected>
                                 @foreach ($regions as $region)
                                     <option value="{{ $region->id }}">{{ $region->labelle }}</option>
                                 @endforeach
                             </select>
+                            @error('region')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
                         </div>
 
                         <div class="col-md-6">
                             <label for="inputAddress" class="form-label"> <strong> Ville</strong></label>
-                            <select type="text" wire:model="ville" class="form-control" id="inputAddress">
-                                <selected>Choisir une ville </selected>
+                            <select type="text" wire:model="ville" class="form-control" >
+                                <selected value="">Choisir une ville </selected>
                                 @foreach ($cities as $city)
-                                    <option value="{{ $city->labelle }}">{{ $city->labelle }}</option>
+                                    <option value="{{$city->labelle}}">{{ $city->labelle}}</option>
                                 @endforeach
                             </select>
+                            @error('ville')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
                         </div>
                     </div>
                 </div>
+                {{ $ville }}
                 <div class="row  mt-3">
                     <div class="col-md-6">
                         <label for="password" class="form-label"><strong>Mot de passe </strong></label>
@@ -202,7 +209,7 @@
                             </div>
 
                         </div>
-                        @error('nationalite')
+                        @error('nationnalite')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
@@ -263,20 +270,28 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label for="inputAddress" class="form-label"><strong>Pièce </strong></label>
-                        <select type="text" wire:model="piece"class="form-control" id="inputAddress">
+                        <select type="text" wire:model="piece" class="form-control" id="inputAddress">
                             <selected value="">Choisir une pièce </selected>
                             <option value="CNI"> CNI </option>
                             <option value="Attestation d’identité">Attestation d’identité </option>
                             <option value="Extrait de Naissance">Extrait de Naissance </option>
                             <option value="Passport"> Passport </option>
                         </select>
+                        @error('piece')
+                        <span class="error">{{ $message }}</span>
+                    @enderror
                     </div>
+
 
                     <div class="col-md-6">
                         <label for="inputAddress" class="form-label"><strong>Numero de pièce </strong> </label>
                         <input type="text" wire:model="num_piece" class="form-control" id="inputAddress"
                             placeholder="Entrez le numéro votre piece">
-                    </div>
+                            @error('num_piece')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
+                        </div>
+
                 </div>
                 <div class="row">
                     <div class="col-md-6">
@@ -285,13 +300,19 @@
                         </label>
                         <input type="file" wire:model="piece_joint" class="form-control" id="inputPiece"
                             placeholder="">
+                            @error('piece_joint')
+                    <span class="error">{{ $message }}</span>
+                @enderror
+
                     </div>
 
                     <div class="col-md-6">
                         <label for="inputCV" class="form-label"><strong>Télecharger votre CV</strong> </label>
                         <input type="file" wire:model="CV" class="form-control" id="inputCV"
                             placeholder="">
-
+                            @error('CV')
+                            <span class="error">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
 
@@ -358,9 +379,9 @@
                                 <tr>
                                     <td><strong>Lieu de résidence :</strong></td>
                                     <td>
-                                        @foreach ($regions as $region)
-                                            @if ($selectedRegion==$region->id)
-                                                {{ $region->labelle }}/ {{ $ville }}
+                                        @foreach ($regions as $regions)
+                                            @if ($region==$regions->id)
+                                                {{ $regions->labelle }}/ {{ $ville }}
                                             @endif
                                         @endforeach
                                     </td>

@@ -4,6 +4,7 @@
 @section('title2',"Gestion de votre compte")
 @section('content')
 <section class="section profile">
+
     <div class="row">
         <div class="col-xl-4">
 
@@ -18,6 +19,7 @@
         </div>
 
         <div class="col-xl-8">
+
 
             <div class="card">
                 <div class="card-body pt-3">
@@ -143,7 +145,7 @@
                                         naissance</label>
                                     <div class="col-md-8 col-lg-9">
                                         <input name="lieu_naissance" type="text" class="form-control"
-                                            id="lieu_naissance" value="{{ $user->lieu_naissance }}">
+                                            id="lieu_naissance" value="{{$user->lieu_naissance}}">
                                     </div>
                                 </div>
 
@@ -317,16 +319,6 @@
                                                 id="company" value="{{ $user->num_piece }}">
                                         </div>
                                     </div>
-
-                                    <div class="row mb-3">
-                                        <label for="Job" class="col-md-4 col-lg-3 col-form-label">Lieu de
-                                            naissance</label>
-                                        <div class="col-md-8 col-lg-9">
-                                            <input name="lieu_residence" type="text" class="form-control"
-                                                id="Job" value="{{ $user->lieu_residence }}">
-                                        </div>
-                                    </div>
-
                                     <div class="row mb-3">
                                         <label for="fullName" class="col-lg-3 col-md-4 label">Situation
                                             Proféssionnelle</label>
@@ -355,6 +347,40 @@
                             <!-- End Profile Edit Form -->
 
                         </div>
+                    </div>
+
+                        <div class="tab-pane fade pt-3" id="profile-change-password">
+                            <!-- Change Password Form -->
+                            <form method="POST" action="/update_password">
+                                @csrf
+
+                              <div class="row mb-3">
+                                <label for="currentPassword" class="col-md-4 col-lg-3 col-form-label">Ancien mot de passe</label>
+                                <div class="col-md-8 col-lg-9">
+                                  <input name="ancien_password" type="password" class="form-control" id="currentPassword">
+                                </div>
+                              </div>
+
+                              <div class="row mb-3">
+                                <label for="nouveau_password" class="col-md-4 col-lg-3 col-form-label">Nouveau mot de passe</label>
+                                <div class="col-md-8 col-lg-9">
+                                  <input name="nouveau_password" type="password" class="form-control" id="nouveau_password">
+                                </div>
+                              </div>
+
+                              <div class="row mb-3">
+                                <label for="password_confirmation" class="col-md-4 col-lg-3 col-form-label">Confirmer mot de passe</label>
+                                <div class="col-md-8 col-lg-9">
+                                  <input name="password_confirmation" type="password" class="form-control" id="password_confirmation">
+                                </div>
+                              </div>
+
+                              <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Change Password</button>
+                              </div>
+                            </form><!-- End Change Password Form -->
+
+                          </div>
 
                     </div><!-- End Bordered Tabs -->
 

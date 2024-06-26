@@ -15,6 +15,16 @@ use App\Models\User;
 // Route::match(['get','post'],'/structure/reset_password/{token?}',[StructureController::class,'reset_password'])->name('structure.reset_password');
 
 Route::get('/structure/dashboard',[StructureController::class,'index'])->name('structure.dashboard');
+Route::get('/structure/profile',[StructureController::class,'profile'])->name('structure.profile');
+Route::get('/structure/missions/acceptee',[StructureController::class,'index_missions_acceptée'])->name('structure.missions.acceptee');
+Route::get('/structure/missions/refusee',[StructureController::class,'index_missions_refusée'])->name('structure.missions.refusee');
+Route::get('/structure/missions/terminee',[StructureController::class,'index_missions_terminee'])->name('structure.missions.terminee');
+Route::get('/structure/missions/parametree',[StructureController::class,'index_missions_parametree'])->name('structure.missions.parametree');
+Route::get('/structure/missions/editer/{mission}',[StructureController::class,'editer_mission'])->name('structure.missions.editer');
+Route::post('/structure/missions/update/{mission}',[StructureController::class,'update_mission'])->name('structure.missions.update');
+Route::get('/structure/contact',[StructureController::class,'contact'])->name('structure.contact');
+
+
 Route::get('/structure/missions/index',[StructureController::class,'index_missions'])->name('structure.missions.index');
 Route::match(['get', 'post'], '/structure/missions/create', [StructureController::class,'create_mission'])->name('structure.missions.create');
 Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
@@ -58,6 +68,7 @@ Route::get('/profile_benevole', [BenevoleController::class, 'profile'])->name('p
 Route::post('/update_profile_benevole', [BenevoleController::class, 'updateProfile'])->name('updte_profile_benevole');
 Route::get('/consulter_mission_benevole', [BenevoleController::class, 'consultermission']);
 Route::get('/boitereception_mission_benevole', [BenevoleController::class, 'boitereception']);
+Route::post('/update_password', [BenevoleController::class, 'updatePassword'])->name('updatePassword');
 
 //Administrateur
 

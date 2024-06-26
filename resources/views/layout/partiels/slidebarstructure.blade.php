@@ -15,33 +15,107 @@
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="components-nav" class="nav-content collapse {{in_array($route,$missionStructure) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
+
                 <li>
-                    <a href="{{ route('structure.missions.index') }}" class={{$route=='structure.missions.index'?'active':''}}>
-                        <i class="bi bi-circle"></i><span>Toutes mes missions</span>
+                    <a href="{{ route('structure.missions.index') }}">
+                      <i class="bi bi-layout-text-window-reverse"></i><span>Mes missions proposées</span>
                     </a>
-                </li>
-                <li>
-                    <a href="{{ route('structure.missions.create') }}" class={{$route=='structure.missions.create'?'active':''}}>
-                        <i class="bi bi-circle"></i><span>Proposer une mission</span>
+                  </li>
+                  <li>
+                    <a href="/structure/missions/refusee">
+                      <i class="bi bi-layout-text-window-reverse"></i><span>Mes missions refusées</span>
                     </a>
-                </li>
+                  </li>
+                  <li>
+                    <a href="/structure/missions/acceptee">
+                      <i class="bi bi-layout-text-window-reverse"></i><span>Mes missions validées</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="{{ route('structure.missions.terminee') }}">
+                      <i class="bi bi-layout-text-window-reverse"></i><span>Mes missions clôturées</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="{{ route('structure.missions.create') }}">
+                      <i class="bi bi-person"></i><span>Ajouter une mission</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="{{ route('structure.missions.parametree') }}">
+                      <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les missions</span>
+                    </a>
+                  </li>
+
+
+
+
             </ul>
         </li>
 
-        <!-- End Components Nav -->
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="#">
-                <i class="bi bi-journal-text"></i>
-                <span>Consulter mes attestations</span>
-            </a>
-        </li>
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#">
-                <i class="bi bi-journal-text"></i>
-                <span>Bibliothéques des documentaires</span>
+            <a class="nav-link {{in_array($route,$missionStructure) ? '' : 'collapsed'}}" data-bs-target="#components-nav1" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-menu-button-wide"></i><span>Gestion des bénévoles</span><i
+                    class="bi bi-chevron-down ms-auto"></i>
             </a>
+            <ul id="components-nav1" class="nav-content collapse {{in_array($route,$missionStructure) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
+                <li>
+                    <a href="{{ route('structure.missions.index') }}" class={{$route=='structure.missions.index'?'active':''}}>
+                        <i class="bi bi-circle"></i><span>Inscrits / Missions</span>
+                    </a>
+                </li>
+
+            </ul>
         </li>
+
+
+        <li class="nav-item">
+            <a class="nav-link {{in_array($route,$missionStructure) ? '' : 'collapsed'}}" data-bs-target="#components-nav2" data-bs-toggle="collapse" href="#">
+                <i class="bi bi-menu-button-wide"></i><span>Les statistiques</span><i
+                    class="bi bi-chevron-down ms-auto"></i>
+            </a>
+            <ul id="components-nav2" class="nav-content collapse {{in_array($route,$missionStructure) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
+                <li>
+                    <a href="{{ route('structure.missions.index') }}" class={{$route=='structure.missions.index'?'active':''}}>
+                        <i class="bi bi-circle"></i><span>Benevoles</span>
+                    </a>
+                    <a href="{{ route('structure.missions.index') }}" class={{$route=='structure.missions.index'?'active':''}}>
+                        <i class="bi bi-circle"></i><span>Missions</span>
+                    </a>
+                </li>
+
+
+            </ul>
+
+        </li>
+        <li class="nav-heading">Options</li>
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('structure.profile') }} ">
+            <i class="bi bi-person"></i>
+            <span>Votre compte</span>
+          </a>
+        </li><!-- End Profile Page Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="faq.html">
+            <i class="bi bi-question-circle"></i>
+            <span>F.A.Q</span>
+          </a>
+        </li><!-- End F.A.Q Page Nav -->
+
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="{{ route('structure.contact') }}">
+            <i class="bi bi-envelope"></i>
+            <span>Contactez le support</span>
+          </a>
+        </li><!-- End Contact Page Nav -->
+
+
+        <!-- End Components Nav -->
+
+
 
 
     </ul>

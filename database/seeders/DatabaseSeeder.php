@@ -31,12 +31,12 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'nom'=>'admin_OSCN',
             'role_id' => Role::where('nom', 'OSCN_administrateur')->first()->id,
-            'email' => 'testadminoscn@example.com',
+            'email' => 'test1adminoscn@example.com',
         ]);
         User::factory()->create([
             'nom'=>'struct_OSCN',
             'role_id' => Role::where('nom', 'OSCN_structure')->first()->id,
-            'email' => 'teststructoscn@example.com',
+            'email' => 'teststructoscn1@example.com',
         ]);
         User::factory()->create([
             'nom'=>'Ministère Sectoriel',
@@ -58,11 +58,11 @@ class DatabaseSeeder extends Seeder
             'role_id' => Role::where('nom', 'Ministre')->first()->id,
             'email' => 'testministre@example.com',
         ]);
-        // Mission::factory(100)->create()->each(function($mission){
-        //     $categories=Categorie::inRandomOrder()->take(rand(1,6))->pluck('id')->toArray();
-        //     foreach($categories as $categorie){
-        //         $mission->categories()->attach($categorie);
-        //     }
-        // });
+         Mission::factory(20)->create()->each(function($mission){
+             $categories=Categorie::inRandomOrder()->take(rand(1,6))->pluck('id')->toArray();
+            foreach($categories as $categorie){
+               $mission->categories()->attach($categorie);
+             }
+         });
     }
 }

@@ -40,16 +40,16 @@ class Multiform extends Component
 
     }
 
-    public function updatedSelectedRegion()
+    public function updatedRegion()
     {
-        $this->cities = Ville::where('region_id', $this->selectedRegion)->get();
+        $this->cities = Ville::where('region_id', $this->region)->get();
         // $region=Region::find($this->selectedRegion);
         // $this->selectedRegion=$region->labelle;
     }
 
     public function updatelisteVille($regionId){
-        $this->selectedRegion = $regionId;
-        $this->updatedSelectedRegion();
+        $this->region = $regionId;
+        $this->updatedRegion();
     }
 
 
@@ -86,30 +86,38 @@ class Multiform extends Component
             ]);
         } elseif ($this->currentStep == 2) {
             $this->validate([
-            'selectedRegion' => 'required|string',
+            'region' => 'required|string',
             'ville' => 'required|string',
             'handicap' => 'required|string',
             'nationnalite' => 'required|string',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
             ]);
-        }
-        elseif ($this->currentStep == 3) {
+
+        }elseif ($this->currentStep == 3) {
             $this->validate([
                 'piece' => 'required|string|in:CNI,Attestation d’identité,Extrait de Naissance,Passport',
                 'num_piece' => 'required|string|max:255',
-                'CV' => 'required|file|mimes:pdf',
-                'piece_joint' => 'required|file|mimes:pdf',
+                'CV' => 'nullable|file|mimes:pdf',
+                'piece_joint' => 'nullable|file|mimes:pdf',
             ]);
         }
     }
 
     public function submitForm()
     {
+        $pj_path=null;
+        $cv=null;
+
         $this->validate();
+        if ($this->piece_joint) {
+            $pj_path= $this->piece_joint->store('uploads');
+        }
+        if ($this->CV) {
+            $cv=$this->CV->store('uploads');
+        }
         $categories=$this->selectedCategories;
-        $pj_path=$this->piece_joint->store('uploads','public');
-        $cv=$this->CV->store('uploads','public');
+
         $user=User::create([
             'role_id'=>4,
             'nom' => $this->nom,
@@ -121,12 +129,12 @@ class Multiform extends Component
             'contact' => $this->contact,
             'piece' => $this->piece,
             'num_piece' => $this->num_piece,
-            'lieu_residence' => $this->lieu_residence,
+            'lieu_residence' =>Region::find($this->region)->labelle/$this->ville,
             'handicap' => $this->handicap,
             'email' => $this->email,
             'password' => bcrypt($this->password),
             'ville' => $this->ville,
-            'region' =>Region::find($this->selectedRegion)->labelle,
+            'region' =>Region::find($this->region)->labelle,
             'piece_joint' => $pj_path,
             'CV' => $cv,
         ]);
@@ -134,7 +142,7 @@ class Multiform extends Component
             $user->categories()->attach($categorie);
         }
 
-        session()->flash('success', 'Inscription reussite');
+
         return redirect('/')->with('success', 'Inscription reussite');
     }
 }
