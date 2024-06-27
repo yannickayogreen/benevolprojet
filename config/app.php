@@ -1,4 +1,5 @@
 <?php
+use Illuminate\Support\Facades\Facade;
 
 return [
 
@@ -122,6 +123,18 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+    /*'providers' => [
+
+        Maatwebsite\Excel\ExcelServiceProvider::class,
+    ],
+
+'aliases' => Facade::defaultAliases()->merge([
+
+    'Excel' => Maatwebsite\Excel\Facades\Excel::class,
+
+        // ...
+    ])->toArray(),*/
 
 
 ];

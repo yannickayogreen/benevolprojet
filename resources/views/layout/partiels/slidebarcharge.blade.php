@@ -8,7 +8,16 @@
                 <i class="bi bi-house"></i>
                 <span>Tableau de bord</span>
             </a>
-        </li><!-- End Dashboard Nav -->
+        </li>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="/import_benevole">
+              <i class="bi bi-person"></i>
+              <span>Bénévoles du COCAN</span>
+            </a>
+          </li>
+
+        <!-- End Dashboard Nav -->
+
 
         <li class="nav-item">
             <a class="nav-link {{in_array($route,$chargeMission) ? '' : 'collapsed'}}" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
@@ -31,6 +40,8 @@
                             <a href="{{route('liste_mission_refuser')}}" class={{$route=='liste_mission_refuser'?'active':''}}>
                                 <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les missions</span>
                             </a>
+
+
 
                         </li>
 

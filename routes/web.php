@@ -118,8 +118,8 @@ Route::get('Editer_catégorieview/{id}', [ChargeStructurController::class, 'edit
 
 Route::post('Editer_catégorie/{id}', [ChargeStructurController::class, 'updatecategorie']);
 Route::any('Supprimer_catégorie/{id}', [ChargeStructurController::class, 'deletecategorie']);
-
-
+Route::get('/import_benevole',[ChargeStructurController::class,'import_benevole']);
+Route::post('/importer_benevole',[ChargeStructurController::class,'importer_benevole']);
 
 
 Route::get('/update_statut_mission/{id}/{valeur}', [ChargeStructurController::class, 'updateStatus'])->name('missions.accepter');
