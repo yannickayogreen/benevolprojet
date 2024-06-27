@@ -129,7 +129,7 @@ class Multiform extends Component
             'contact' => $this->contact,
             'piece' => $this->piece,
             'num_piece' => $this->num_piece,
-            'lieu_residence' =>Region::find($this->region)->labelle/$this->ville,
+            'lieu_residence' =>Region::find($this->region)->labelle."/".$this->ville,
             'handicap' => $this->handicap,
             'email' => $this->email,
             'password' => bcrypt($this->password),
