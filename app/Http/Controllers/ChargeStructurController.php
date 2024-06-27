@@ -6,8 +6,12 @@ use App\Models\Structure;
 use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\User;
+use App\Models\Benevole;
 use Carbon\Carbon;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\Benevoles;
 use Illuminate\Support\Facades\Auth;
+use App\Jobs\ImportExcelJob;
 
 class ChargeStructurController extends Controller
 {
@@ -60,6 +64,38 @@ class ChargeStructurController extends Controller
         return redirect('/liste_benevole_structure')->with('success', 'Acteur mis à jour avec succès');
 
     }
+
+
+
+    public function import_benevole(Request $request){
+
+
+        $benevoles= Benevole::all();
+
+        return view('chargé_structure.import_benevole',compact('benevoles'));
+    }
+
+    public function importer_benevole(Request $request)
+   {
+
+
+
+    $request->validate([
+        'fichier' => 'required|mimes:xls,xlsx'
+    ]);
+
+
+
+
+    $filePath = $request->file('fichier')->store('imports');
+
+        ImportExcelJob::dispatch($filePath);
+
+
+         return redirect('/import_benevole');
+     }
+
+
 
 
 
