@@ -30,7 +30,7 @@
                                         <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
                                             {{ $mission->date_fin->format('d-m-Y') }}</td>
                                         <td>{{ $mission->effectif }}</td>
-                                        <td><a class="btn btn-warning"
+                                        <td><a class="btn btn-primary"
                                                 href="{{ route('missions.show_mission', $mission->id) }}"><i
                                                     class="bi bi-info"></i></a></td>
 

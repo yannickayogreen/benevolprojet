@@ -7,6 +7,7 @@ use App\Models\Categorie;
 use App\Models\Mission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class BenevoleController extends Controller
@@ -159,18 +160,20 @@ class BenevoleController extends Controller
     {
         // Validation des champs
         $request->validate([
-            'ancien_password' => 'required',
-            'nouveau_password' => 'required|min:6|confirmed',
+            'current_password' => 'required',
+            'password' => 'required|min:6|confirmed',
         ]);
 
         // Vérification du mot de passe actuel
-        if (!Hash::check($request->currentPassword, Auth::user()->password)) {
-            return redirect()->back()->with('errors', " l'ancien mot de passe est incorrect");
+        if (!Hash::check($request->post('current_password'), Auth::user()->password)) {
+            return redirect()->back()->withError(" l'ancien mot de passe est incorrect");
 
         }
 
         // Mise à jour du mot de passe
-        Auth::user()->update(['password' => Hash::make($request->newPassword)]);
+        /** @var \App\Models\User $user **/
+        $user=Auth::user();
+        $user->update(['password' => Hash::make($request->newPassword)]);
 
         return redirect()->back()->with('success', 'Votre mot de passe a été mis à jour avec succès.');
 

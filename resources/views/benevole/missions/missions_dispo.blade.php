@@ -28,7 +28,7 @@
                                         <td>{{ $mission->lieu }}</td>
                                         <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
                                             {{ $mission->date_fin->format('d-m-Y') }}</td>
-                                        <td><a class="btn btn-warning m-1"
+                                        <td><a class="btn btn-primary m-1"
                                                 href="{{ route('missions.show_mission', $mission->id) }}"><strong><i
                                                         class="bi bi-info"></i></strong></a>
                                             @if (!$user->missions->contains('id', $mission->id))

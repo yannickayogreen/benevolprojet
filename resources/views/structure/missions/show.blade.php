@@ -175,10 +175,10 @@
                                         @foreach ($mission->users as $user)
                                             <tr>
                                                 <td>{{ $loop->index + 1 }}</td>
-                                                <th>{{ $user->nom }}</th>
-                                                <th>{{ $user->prenoms }}</th>
-                                                <th>{{ $user->sexe }}</th>
-                                                <th><a href="{{ route('structure.missions.show_user', ['mission' => $mission, 'user' => $user]) }}"
+                                                <td>{{ $user->nom }}</td>
+                                                <td>{{ $user->prenoms }}</td>
+                                                <td>{{ $user->sexe }}</td>
+                                                <td><a href="{{ route('structure.missions.show_user', ['mission' => $mission, 'user' => $user]) }}"
                                                         class="btn btn-primary m-1">Voir plus</a>
                                                     @if ($user->missions()->wherePivot('statut', 'EN COURS')->exists())
                                                         <a href="{{ route('structure.missions.accept_user', ['mission' => $mission, 'user' => $user]) }}"
@@ -187,10 +187,8 @@
                                                             class="btn btn-danger m-1">Refuser</a>
                                                     @endif
                                                     @if ($mission->statut == 'EN COURS')
-                                                        <div class="card-footer">
-                                                            <a href="{{ route('structure.missions.choose', ['mission' => $mission, 'user' => $user]) }}"
-                                                                class="btn btn-primary">Choisir comme chef d'équipe</a>
-                                                        </div>
+                                                    <a href="{{ route('structure.missions.choose', ['mission' => $mission, 'user' => $user]) }}"
+                                                        class="btn btn-success">Choisir comme chef</a>
                                                     @endif
 
 
@@ -206,8 +204,6 @@
 
 
                     </div>
-
-
                     <!-- End Default Table Example -->
                 </div>
             </div>
