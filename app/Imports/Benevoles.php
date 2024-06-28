@@ -2,9 +2,11 @@
 
 namespace App\Imports;
 use App\Models\Benevole;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Concerns\ToModel;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
-class Benevoles implements ToModel
+class Benevoles implements ToModel, WithHeadingRow
 {
     /**
     * @param array $row
@@ -13,37 +15,36 @@ class Benevoles implements ToModel
     */
     public function model(array $row)
     {
+        // Log::info('Row data:', $row);
         return new Benevole([
-
-            'numero' => $row[0],
-            'name' => $row[1],
-            'age' => $row[2],
-            'tranche' => $row[3],
-            'lieu_naissance' => $row[4],
-            'sexe' => $row[5],
-            'nationnalite' => $row[6],
-            'contact' => $row[7],
-            'contact2' => $row[8],
-            'piece' => $row[9],
-            'autre_piece' => $row[10],
-            'num_piece' => $row[11],
-            'matrimoniale' => $row[12],
-            'sous_prefecture' => $row[13],
-            'departement' => $row[14],
-            'regions' => $row[15],
-            'district' => $row[16],
-            'handicap' => $row[17],
-            'type_district' => $row[18],
-            'scolarise' => $row[19],
-            'niveau_scolarise' => $row[20],
-            'preciser_niveau_scolarise' => $row[21],
-            'diplome' => $row[22],
-            'diplome_traite' => $row[23],
-            'preciser_diplome' => $row[24],
-            'situation_pro' => $row[25],
-            'preciser_situation' => $row[26],
-            'presonne_contacter' => $row[27],
-            //
+            'numero' => $row['n'],
+            'name' => $row['nom_prenoms_affichage'],
+            'age' => $row['age_en_annee_de_lactivite_traite'],
+            'tranche' => $row['tranche_age'],
+            'lieu_naissance' => $row['lieudenaissance'],
+            'sexe' => $row['sexe'],
+            'nationnalite' => $row['nationalite'],
+            'contact' => $row['telephonepersonnel1_traite'],
+            'contact2' => $row['telephonepersonnel2traite'],
+            'piece' => $row['typedepiece_traite'],
+            'autre_piece' => $row['autrepieceapreciser'],
+            'num_piece' => $row['numerodelapiecetraite'],
+            'matrimoniale' => $row['situationmatrimoniale'],
+            'sous_prefecture' => $row['sous_prefecture_ok'],
+            'departement' => $row['departements'],
+            'regions' => $row['regions'],
+            'district' => $row['districts'],
+            'handicap' => $row['personneensituationdehandicap'],
+            'type_district' => $row['siouipreciserletypedehandicap'],
+            'scolarise' => $row['scolarise_corrige'],
+            'niveau_scolarise' => $row['niveauscolaire'],
+            'preciser_niveau_scolarise' => $row['preciserleniveauscolaire'],
+            'diplome' => $row['diplomesobtenus'],
+            'diplome_traite' => $row['diplomesobtenustraite'],
+            'preciser_diplome' => $row['preciserlediplome'],
+            'situation_pro' => $row['situationprofessionnelleactuelletraite'],
+            'preciser_situation' => $row['sitravailleurpreciser'],
+            'presonne_contacter' => $row['numero_de_telephone_personne_a_contacter'],
         ]);
     }
 }
