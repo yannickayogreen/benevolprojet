@@ -132,3 +132,17 @@ Route::get('/missions/postulees', [BenevoleController::class, 'missions_postule'
 Route::get('/missions/en-cours', [BenevoleController::class, 'en_cours'])->name('missions.en_cours');
 Route::get('/missions/terminees', [BenevoleController::class, 'missions_terminees'])->name('missions.terminees');
 Route::get('/missions/refusees', [BenevoleController::class, 'missions_refusees'])->name('missions.refusees');
+$mesroutes=['mesattestations'];
+
+Route::get('/mesattestations', function(){
+    return view('benevole.mesattestations');
+});
+Route::get('/pointage', function(){
+    return view('benevole.pointage');
+});
+Route::get('/faq', function(){
+    return view('benevole.faq');
+});
+Route::get('/support', function(){
+    return view('benevole.support');
+});
