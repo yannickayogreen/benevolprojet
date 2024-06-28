@@ -8,6 +8,7 @@ use App\Models\Mission;
 use App\Models\Role;
 use App\Models\Structure;
 use App\Models\User;
+use App\Models\Benevole;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -27,6 +28,8 @@ class DatabaseSeeder extends Seeder
                 ]);
         });
         //$this->call(MissionsTableSeeder::class);
+        Benevole::factory(100)->create();
+
         User::factory(30)->create();
         User::factory()->create([
             'nom'=>'admin_OSCN',

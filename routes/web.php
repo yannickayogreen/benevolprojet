@@ -46,6 +46,8 @@ Route::get('/', function () {
 
 Route::get('/create_compte',[AuthController::class,'create_compte']);
 Route::get('/create_structure',[AuthController::class,'create_structure']);
+Route::get('/BenevoleCocan',[AuthController::class,'Benevole_compte']);
+Route::post('/create_benevole',[AuthController::class,'create_benevole']);
 
 
 

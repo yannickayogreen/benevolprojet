@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Categorie;
 
+use App\Models\Benevole;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -171,5 +172,56 @@ class AuthController extends Controller
          return view('Auth.createStructure');
 
     }
+
+    public function Benevole_compte (){
+
+        return view('Auth.comptebenevole');
+
+   }
+
+
+   public function create_benevole(Request $request){
+
+    $rules = [
+        'contact' => 'required|string|unique:users,contact',
+        'password' => 'required|string|min:6|confirmed',
+
+    ];
+
+    $errors = Validator::make($request->all(), $rules);
+
+    // Vérifier si la validation échoue
+    if ($errors->fails()) {
+        return redirect()->back()
+            ->withErrors($errors)
+            ->withInput();
+    }
+
+    $benevole=Benevole::where('contact',$request->post('contact'))->first();
+
+    if($benevole!=null){
+
+        return redirect()->back()->withErrors('Ce contact existe déjà')->withInput($request->all());
+
+    } else {
+
+        $user= Users::create([
+        'role_id'=>'3',
+        'nom' => $request->post('nom'),
+        'email' =>  $benevole->email,
+        'password' => Hash::make($request->post('password')),
+        'date_naissance' =>$benevole->date_naissance,
+        'lieu_residence' =>$benevole->lieu_residence,
+        'sexe' =>$benevole->sexe,
+        'nationnalite' =>$benevole->nationalite,
+        'handicap' =>$benevole->handicap,
+        'piece' =>$benevole->piece,
+        'num_piece' =>$benevole->num_piece,
+        ]);
+
+        return redirect('/')->with('success', 'Inscription réussie!')->withInput($request->all());
+   }
+
+}
 
 }

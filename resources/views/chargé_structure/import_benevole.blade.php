@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-lg-12">
 
-                <div class="card p-3">
+                <!--div class="card p-3">
                     <div class="card-body">
                         <h5 class="card-title">Importer liste benevole</h5>
                         <form action="/importer_benevole"  method="POST" enctype="multipart/form-data">
@@ -27,7 +27,8 @@
 
                         </form>
                     </div>
-                </div>
+                </div !-->
+
                         <div class="card p-3">
                             <div class="card-body">
                         <h5 class="card-title">Liste des benevoles COCAN</h5>

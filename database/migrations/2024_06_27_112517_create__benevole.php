@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('age')->nullable();
             $table->string('tranche')->nullable();
             $table->string('lieu_naissance')->nullable();
+            $table->string('date_naissance')->nullable();
             $table->string('sexe')->nullable();
             $table->string('nationnalite')->nullable();
             $table->string('contact')->nullable();

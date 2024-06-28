@@ -16,6 +16,7 @@ class Benevole extends Model
         'age',
         'tranche',
         'lieu_naissance',
+        'date_naissance',
         'sexe',
         'nationnalite',
         'contact',
