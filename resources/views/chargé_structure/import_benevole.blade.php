@@ -39,7 +39,7 @@
 
                             </div>
                         @else
-                            <table  class="table">
+                            <table  class="table datatable">
                                 <thead>
                                     <tr>
                                         <th>#</th>

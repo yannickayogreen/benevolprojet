@@ -77,23 +77,15 @@ class ChargeStructurController extends Controller
 
     public function importer_benevole(Request $request)
    {
+    // $request->validate([
+    //     'fichier' => 'required|mimes:xls,xlsx'
+    // ]);
+            $path = $request->file('fichier')->store('imports', 'public');
+            $absolutePath = storage_path('app/public/'. $path);
 
-
-
-    $request->validate([
-        'fichier' => 'required|mimes:xls,xlsx'
-    ]);
-
-
-
-
-    $filePath = $request->file('fichier')->store('imports');
-
-        ImportExcelJob::dispatch($filePath);
-
-
-         return redirect('/import_benevole');
-     }
+        ImportExcelJob::dispatch($absolutePath);
+        return redirect('/import_benevole')->with('success', 'Fichier bien envoyé '.$absolutePath);
+    }
 
 
 

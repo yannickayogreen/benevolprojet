@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Benevole extends Model
 {
     use HasFactory;
-    protected $table = 'benevole';
+    protected $table = 'benevoles';
 
     protected $fillable = [
         'numero',

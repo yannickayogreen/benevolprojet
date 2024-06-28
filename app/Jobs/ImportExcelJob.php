@@ -9,6 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 
 class ImportExcelJob implements ShouldQueue
 {
@@ -20,18 +21,23 @@ class ImportExcelJob implements ShouldQueue
 
      protected $filePath;
 
-    public function __construct()
+    public function __construct($filePath)
     {
-        //
         $this->filePath = $filePath;
     }
-
-    /**
-     * Execute the job.
-     */
     public function handle(): void
     {
-        //
-        Excel::import(new Benevoles, $this->filePath);
+
+        Log::info('ImportExcelJob started.');
+
+        try {
+            // Logique d'importation Excel
+            Excel::import(new Benevoles, $this->filePath);
+            Log::info('ImportExcelJob completed successfully.');
+        } catch (\Exception $e) {
+            Log::error('ImportExcelJob failed with error: ' . $e->getMessage());
+            // Vous pouvez également réessayer le job si nécessaire
+            throw $e;
+        }
     }
 }
