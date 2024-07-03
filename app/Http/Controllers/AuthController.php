@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Categorie;
+use App\Models\Structure;
 
 use App\Models\Benevole;
 use Illuminate\Support\Facades\Hash;
@@ -111,6 +112,13 @@ class AuthController extends Controller
                 case "4":
                     return redirect('/dashboard_benevole')->with('success', 'Connecter avec succès.');
                 case "7":
+
+                    $structure=Structure::where('id', Auth::user()->structure_id)->first();
+
+
+                    if($structure->statut=='attente'){
+                        return redirect('/')->with('success', "compte en attente d'activation");
+                    }
                     return redirect('/structure/dashboard')->with('success', 'Connecter avec succès.');
             }
         }
@@ -182,6 +190,30 @@ class AuthController extends Controller
 
    public function create_benevole(Request $request){
 
+
+    $contact= $request->post('contact');
+    $contact2= '225'.$request->post('contact');
+     $benevole = Benevole::where('contact', $contact)
+             ->orWhere('contact2', $contact)
+             ->first();
+
+ $benevole2 = Benevole::where('contact', $contact2)
+             ->orWhere('contact2', $contact2)
+             ->first();
+
+             if($benevole == null && $benevole2 == null){
+                 return redirect()->back()->withErrors('Ce contact apartient à aucun compte bénévole');
+             }
+
+     $user=User::where('contact',$contact)->first();
+     $user2=User::where('contact',$contact2)->first();
+
+     if($user !=null  && $user2 !=null){
+
+         return redirect()->back()->withErrors('Ce contact est déjà associé à un compte');
+     }
+
+
     $rules = [
         'contact' => 'required|string|unique:users,contact',
         'password' => 'required|string|min:6|confirmed',
@@ -197,18 +229,12 @@ class AuthController extends Controller
             ->withInput();
     }
 
-    $benevole=Benevole::where('contact',$request->post('contact'))->first();
 
-    if($benevole!=null){
-
-        return redirect()->back()->withErrors('Ce contact existe déjà')->withInput($request->all());
-
-    } else {
 
         $user= Users::create([
         'role_id'=>'3',
         'nom' => $request->post('nom'),
-        'email' =>  $benevole->email,
+        'email' =>  $request->post('email'),
         'password' => Hash::make($request->post('password')),
         'date_naissance' =>$benevole->date_naissance,
         'lieu_residence' =>$benevole->lieu_residence,
@@ -220,7 +246,7 @@ class AuthController extends Controller
         ]);
 
         return redirect('/')->with('success', 'Inscription réussie!')->withInput($request->all());
-   }
+
 
 }
 

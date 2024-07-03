@@ -47,9 +47,14 @@
                                         @endif
                                         @if ($mission->statut == "EN COURS")
                                         <p type="button" class="btn btn-warning btn-sm"><i class=" bi bi-clock"> en cours d'exécution</i></p>
-
-
                                         @endif
+
+                                        @if ($mission->statut == "LANCEE")
+                                        <p type="button" class="btn btn-success btn-sm"><i class="bi bi-rocket-takeoff"> à exécuté</i></p>
+                                        @endif
+
+
+
 
                                         @if ($mission->statut == "TERMINEE")
                                         <p type="button" class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> Mission cloturée</i></p>
@@ -115,6 +120,43 @@
                                 </tr>
                             </tbody>
                         </table>
+
+
+                        @if ($mission->statut != 'REFUSEE' && $mission->statut !=' EN ATTENTE')
+                <div>
+                    <h5>Liste des bénévoles</h5>
+                </div>
+                @if (count($mission->users) == 0)
+                    <p class="text-center">Aucun bénévole n'a postulé pour le moment</p>
+                @else
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nom</th>
+                                <th>Prénoms</th>
+                                <th>Sexe</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($mission->users as $user)
+                                <tr>
+                                    <td>{{ $loop->index + 1 }}</td>
+                                    <td>{{ $user->nom }}</td>
+                                    <td>{{ $user->prenoms }}</td>
+                                    <td>{{ $user->sexe }}</td>
+                                    <td><a href="{{ route('structure.missions.show_user', ['mission' => $mission, 'user' => $user]) }}"
+                                            class="btn btn-primary m-1">Voir plus</a>
+
+
+                                    </th>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @endif
+            @endif
 
                     </div>
                 </div>

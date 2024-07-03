@@ -1,16 +1,16 @@
 
 @extends('layout.masterBenevole')
-@section('title1', "Bienvenue dans votre espace d'administration du portail des Structures")
-@section('bigTitle', 'Gestion des benevoles COCAN')
-@section('title2',"liste des benevoles COCAN")
-@section('content')
+@section('title1', "Bienvenue dans votre espace d'administration du portail des bénévoles de Côte d'Ivoire")
 
+@section('bigTitle', 'Gestion des benevoles')
+@section('title2', "benevole COCAN")
+@section('content')
 
     <section class="section">
         <div class="row">
             <div class="col-lg-12">
 
-                <!--div class="card p-3">
+                <div class="card p-3">
                     <div class="card-body">
                         <h5 class="card-title">Importer liste benevole</h5>
                         <form action="/importer_benevole"  method="POST" enctype="multipart/form-data">
@@ -27,7 +27,7 @@
 
                         </form>
                     </div>
-                </div !-->
+                </div>
 
                         <div class="card p-3">
                             <div class="card-body">

@@ -187,8 +187,10 @@
                                                             class="btn btn-danger m-1">Refuser</a>
                                                     @endif
                                                     @if ($mission->statut == 'EN COURS')
+                                                    @if($user->pivot->chef != 1)
                                                     <a href="{{ route('structure.missions.choose', ['mission' => $mission, 'user' => $user]) }}"
                                                         class="btn btn-success">Choisir comme chef</a>
+                                                        @endif
                                                     @endif
 
 

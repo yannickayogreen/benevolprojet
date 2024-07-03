@@ -23,6 +23,7 @@ Route::get('/structure/missions/parametree',[StructureController::class,'index_m
 Route::get('/structure/missions/editer/{mission}',[StructureController::class,'editer_mission'])->name('structure.missions.editer');
 Route::post('/structure/missions/update/{mission}',[StructureController::class,'update_mission'])->name('structure.missions.update');
 Route::get('/structure/contact',[StructureController::class,'contact'])->name('structure.contact');
+Route::get('/structure/contact',[StructureController::class,'contact'])->name('structure.contact');
 
 
 Route::get('/structure/missions/index',[StructureController::class,'index_missions'])->name('structure.missions.index');
@@ -85,6 +86,42 @@ Route::any('/delete_acteur/{id}', [AdminController::class,'destroy']);
 Route::get('/Ajoute_acteurView', [AdminController::class,'create'])->name('Ajoute_acteurView');
 Route::post('/Ajoute_acteur', [AdminController::class,'store']);
 
+Route::get('/Ajoute_benevoleVip_view', [AdminController::class,'ajoutbenevoleVipview'])->name('Ajoute_benevoleVip_view');
+Route::post('/Ajoute_benevole_vip', [AdminController::class,'Ajoute_benevoleVip'])->name('Ajoute_benevoleVip');
+Route::get('/Liste_benevoleVip_view', [AdminController::class,'listebenevoleVipview'])->name('Liste_benevoleVip_view');
+Route::get('/editer_benevole/{id}', [AdminController::class,'editerbenevoleVipview'])->name('editer_benevole');
+Route::any('/update_benevole/{id}', [AdminController::class,'update_benevole'])->name('update_benevole');
+
+Route::get('/Liste_mission_vip', [AdminController::class,'Liste_mission_vip'])->name('Liste_mission_vip');
+Route::any('/detail_mission_vip/{id}', [AdminController::class,'detail_mission_vip'])->name('detail_mission_vip');
+Route::get('/ajouter_mission_vip_view', [AdminController::class,'ajouter_mission_vip_view'])->name('ajouter_mission_vip_view');
+Route::post('/ajouter_mission_vip', [AdminController::class,'ajouter_mission_vip'])->name('ajouter_mission_vip');
+Route::get('/parametrer_mission_vip_view', [AdminController::class,'parametrer_mission_vip_view'])->name('parametrer_mission_vip_view');
+
+Route::post('/add_structrue_post', [AdminController::class,'add_structrue_post'])->name('add_structrue_post');
+Route::post('/valide_structure', [AdminController::class,'valide_structure'])->name('valide_structure');
+Route::get('/valide_attente', [AdminController::class,'valide_attente'])->name('valide_attente');
+Route::get('/detail_attente/{id}', [AdminController::class,'detail_attente'])->name('detail_attente');
+Route::get('/valide_structure/{id}/{valeur}', [AdminController::class,'valide_structure'])->name('valide_structure1');
+
+Route::get('/editer_mission_vip/{id}', [AdminController::class,'editer_mission_vip'])->name('editer_mission_vip');
+Route::post('/update_mission_vip/{id}', [AdminController::class,'update_mission_vip'])->name('update_mission_vip');
+
+Route::get('/ajout_enroler', function(){
+    return view('OSCN.Enroleurs.add_enroleurs');
+});
+
+Route::get('/parametrer_enroler', function(){
+    return view('OSCN.Enroleurs.parametrer_enroler');
+});
+
+Route::get('/parametrer_structure_admin', [AdminController::class,'liste_structure_admin']);
+
+Route::get('/structures/{id}', [AdminController::class, 'show'])->name('structures.show1');
+Route::get('/structures/{id}/edit', [AdminController::class, 'edit'])->name('structures.edit1');
+Route::put('/structures/{id}', [AdminController::class, 'update'])->name('structures.update1');
+Route::delete('/structures/{id}', [AdminController::class, 'destroy'])->name('structures.destroy1');
+Route::get('/structures_add', [AdminController::class, 'add_struct']);
 
 
 Route::get('/admin_statistiques', [AdminController::class, 'statistiques']);
@@ -102,11 +139,15 @@ Route::get('charge-structur/editer_benevole/{id}', [ChargeStructurController::cl
 Route::any('edit_benevole/{id}', [ChargeStructurController::class, 'edit_benevole']);
 
 
+Route::get('/charge-structur/add_structure_view',[ChargeStructurController::class,'add_structure_view'])->name('structure.add_structure_view');
 
 Route::get('liste_mission_en_attente', [ChargeStructurController::class, 'liste_mission'])->name('mission_en_attente');
 Route::get('liste_mission_en_cours', [ChargeStructurController::class, 'liste_mission_en_cours'])->name('mission_en_cours');
 Route::get('liste_mission_terminer', [ChargeStructurController::class, 'liste_mission_terminer'])->name('liste_mission_terminer');
 Route::get('liste_mission_refuser', [ChargeStructurController::class, 'liste_mission_refuser'])->name('liste_mission_refuser');
+
+Route::get('mission_lancer', [ChargeStructurController::class, 'mission_lancer'])->name('mission_lancer');
+
 
 Route::get('detail_mission/{id}', [ChargeStructurController::class, 'detail_mission'])->name('detail_mission_structure');
 
@@ -123,7 +164,6 @@ Route::any('Supprimer_catégorie/{id}', [ChargeStructurController::class, 'delet
 Route::get('/import_benevole',[ChargeStructurController::class,'import_benevole']);
 Route::post('/importer_benevole',[ChargeStructurController::class,'importer_benevole']);
 
-
 Route::get('/update_statut_mission/{id}/{valeur}', [ChargeStructurController::class, 'updateStatus'])->name('missions.accepter');
 
 Route::get('/missions/disponibles', [BenevoleController::class, 'missions_dispo'])->name('missions.disponibles');
@@ -134,17 +174,47 @@ Route::get('/missions/postulees', [BenevoleController::class, 'missions_postule'
 Route::get('/missions/en-cours', [BenevoleController::class, 'en_cours'])->name('missions.en_cours');
 Route::get('/missions/terminees', [BenevoleController::class, 'missions_terminees'])->name('missions.terminees');
 Route::get('/missions/refusees', [BenevoleController::class, 'missions_refusees'])->name('missions.refusees');
+Route::get('/pointage', [BenevoleController::class, 'pointage'])->name('pointage');
+Route::get('/pointage_show/{id}', [BenevoleController::class, 'pointage_show'])->name('pointage_show');
+
+
 $mesroutes=['mesattestations'];
 
 Route::get('/mesattestations', function(){
     return view('benevole.mesattestations');
 });
-Route::get('/pointage', function(){
-    return view('benevole.pointage');
-});
+
 Route::get('/faq', function(){
     return view('benevole.faq');
 });
 Route::get('/support', function(){
     return view('benevole.support');
+});
+
+Route::get('/statistique_360', function(){
+    return view('OSCN.Statistiques.statistique');
+});
+
+Route::get('/statistique_benevole', function(){
+    return view('OSCN.Statistiques.benevoles');
+});
+
+
+Route::get('/statistique_missions', function(){
+    return view('OSCN.Statistiques.mission');
+});
+
+
+Route::get('/statistique_structure', function(){
+    return view('OSCN.Statistiques.structure');
+});
+
+
+Route::get('/faq', function(){
+    return view('OSCN.Statistiques.faq');
+});
+
+
+Route::get('/support', function(){
+    return view('OSCN.Statistiques.contact');
 });

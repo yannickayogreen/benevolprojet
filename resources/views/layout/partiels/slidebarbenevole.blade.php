@@ -1,3 +1,10 @@
+<?php
+
+$user = Auth::user();
+$isChef = $user->missions()->wherePivot('chef', true)->exists();
+
+?>
+
 <aside id="sidebar" class="sidebar">
 
     <ul class="sidebar-nav" id="sidebar-nav">
@@ -64,6 +71,7 @@
             </li>
         </ul>
     </li>
+    @if($isChef)
     <li class="nav-item">
         <a class="nav-link collapsed" data-bs-target="#chefdequipe-nav" data-bs-toggle="collapse" href="#">
             <i class="bi bi-person-check"></i><span>Chef d'équipe</span><i class="bi bi-chevron-down ms-auto"></i>
@@ -76,6 +84,7 @@
             </li>
         </ul>
     </li>
+    @endif
     <!-- Mon descriptif de workflow -->
     <!-- Mon descriptif de workflow -->
 

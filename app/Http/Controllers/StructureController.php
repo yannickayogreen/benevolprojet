@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Validator;
 
 class StructureController extends Controller
 {
+
+
     public function index_missions(){
         $page=['mission','index'];
         //$user=Auth::user();
@@ -233,7 +235,7 @@ class StructureController extends Controller
     public function launch_mission(Mission $mission){
         $mission->statut='EN COURS';
         $mission->save();
-        return view('structure.missions.show',['mission'=>$mission])->with('success','Mission lancée');
+        return redirect()->back()->with('success','Mission en cours d\'execution');
     }
     public function stop_mission(Mission $mission){
         $mission->statut='TERMINEE';

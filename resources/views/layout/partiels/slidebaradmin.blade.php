@@ -6,9 +6,16 @@
             <a class="nav-link {{ $route != 'dashboard_administrateur' ? 'collapsed' : '' }}"
                 href="{{ route('dashboard_administrateur') }}">
                 <i class="bi bi-grid"></i>
-                <span>Accueil</span>
+                <span>Votre tableau de bord</span>
             </a>
         </li><!-- End Dashboard Nav -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="/import_benevole">
+              <i class="bi bi-person"></i>
+              <span>Bénévoles du COCAN</span>
+            </a>
+          </li>
+
         <li class="nav-item">
             <a class="nav-link {{ in_array($route, $acteurAdmin) ? '' : 'collapsed' }}" data-bs-target="#components-nav"
                 data-bs-toggle="collapse" href="#">
@@ -20,12 +27,12 @@
                 <li>
                     <a href="{{ route('Ajoute_acteurView') }}"
                         class="{{ $route == 'Ajoute_acteurView' ? 'active' : '' }}">
-                        <i class="bi bi-circle"></i><span>Creation des acteurs</span>
+                        <i class="bi bi-person"></i><span>Ajouter un acteur</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('liste_acteur') }}" class="{{ $route == 'liste_acteur' ? 'active' : '' }}">
-                        <i class="bi bi-circle"></i><span>Liste des acteurs</span>
+                        <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les acteurs</span>
                     </a>
 
                 </li>
@@ -39,15 +46,16 @@
             </a>
             <ul id="components-nav1" class="nav-content collapse " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="#">
-                        <i class="bi bi-circle"></i><span>Liste des bénevoles</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
+                    <a href="/Ajoute_benevoleVip_view">
                         <i class="bi bi-person"></i><span>Ajouter un bénévole ( VIP)</span>
                     </a>
                 </li>
+                <li>
+                    <a href="/Liste_benevoleVip_view">
+                        <i class="bi bi-circle"></i><span>Paramétrer les bénévoles</span>
+                    </a>
+                </li>
+
 
             </ul>
         </li>
@@ -58,12 +66,12 @@
             </a>
             <ul id="enroleurs-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="#">
+                    <a href="/ajout_enroler">
                         <i class="bi bi-person"></i><span>Ajouter un enrôleur</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/parametrer_enroler">
                         <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les enrôleurs</span>
                     </a>
                 </li>
@@ -81,17 +89,17 @@
             </a>
             <ul id="missions-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="#">
+                    <a href="/Liste_mission_vip">
                         <i class="bi bi-layout-text-window-reverse"></i><span>Les missions proposées</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/ajouter_mission_vip_view">
                         <i class="bi bi-person"></i><span>Ajouter une mission (VIP)</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/parametrer_mission_vip_view">
                         <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les missions</span>
                     </a>
                 </li>
@@ -110,13 +118,20 @@
                 <i class="bi bi-bank"></i><span>Gestion des structures</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="structuresdaccueil-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+
+
                 <li>
-                    <a href="#">
+                    <a href="/valide_attente">
+                        <i class="bi bi-person"></i><span>Structure en attente de validation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/structures_add">
                         <i class="bi bi-person"></i><span>Ajouter une structure</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/parametrer_structure_admin">
                         <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les structures</span>
                     </a>
                 </li>
@@ -136,22 +151,22 @@
             </a>
             <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="#">
+                    <a href="/statistique_360">
                         <i class="bi bi-clipboard-data"></i><span>Statistiques 360°</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/statistique_benevole">
                         <i class="bi bi-clipboard-data"></i><span>Bénévoles</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/statistique_missions">
                         <i class="bi bi-clipboard-data"></i><span>Missions</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="/statistique_structure">
                         <i class="bi bi-clipboard-data"></i><span>Structures d'accueil</span>
                     </a>
                 </li>
@@ -168,14 +183,14 @@
         </li><!-- End Profile Page Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#">
+            <a class="nav-link collapsed" href="/faq">
                 <i class="bi bi-question-circle"></i>
                 <span>F.A.Q</span>
             </a>
         </li><!-- End F.A.Q Page Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#">
+            <a class="nav-link collapsed" href="/support">
                 <i class="bi bi-envelope"></i>
                 <span>Contactez le support</span>
             </a>

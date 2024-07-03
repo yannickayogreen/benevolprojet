@@ -12,7 +12,7 @@
 
             <div class="card p-3">
                 <div class="card-body">
-
+                    <h5>Liste des missions</h5>
                     <table class="table datatable">
                         <thead>
                             <tr>
@@ -36,6 +36,7 @@
                                     <td> {{ $mission->date_debut->format('d/m/Y') }} au
                                         {{ $mission->date_fin->format('d/m/Y') }}</td>
                                     <td>
+
                                         <a href="/detail_mission/{{ $mission->id }}" class="btn btn-primary"><i
                                             class="bi bi-eye-fill"></i></a>
                                     </td>
@@ -46,6 +47,13 @@
                     </table>
                 </div>
             </div>
+
+
+
+            <br>
+
+
+
 
         </div>
 </section>

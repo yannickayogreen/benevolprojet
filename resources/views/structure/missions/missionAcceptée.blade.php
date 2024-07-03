@@ -52,10 +52,6 @@
                                                 <a class="btn btn-primary btn-sm"
                                                     href="{{ route('structure.missions.show', $mission->id) }}"><i
                                                         class="bi bi-eye-fill"> Voir plus</i></a>
-                                                        @if ($mission->statut == "ACCEPTEE")
-                                                            <a href="{{route('structure.missions.launch',['mission' => $mission])}}" class="btn btn-success btn-sm"><i
-                                                                class="bi bi-rocket-takeoff"> Lancer la mission </i></a>
-                                                                @endif
                                                                 @if ($mission->statut == "EN COURS")
                                                             <a href="{{route('structure.missions.stop',['mission' => $mission])}}" class="btn btn-danger btn-sm"> <i
                                                                 class="bi bi-hand-thumbs-up"> Terminer la mission </i></a>

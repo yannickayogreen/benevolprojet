@@ -88,6 +88,7 @@ class StructureView extends Component
 
 
         $structure=Structure::create([
+            'statut' =>"attente",
             'nom' => $this->nomstructure,
             'lien' => $this->lien,
             'domaine' => $this->domaine,

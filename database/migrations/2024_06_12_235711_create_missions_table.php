@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('structure_id')->nullable();
             $table->json('reference')->nullable();
+            $table->string('type_mission')->nullable();
             $table->string('titre')->nullable();
             $table->text('description')->nullable();
             $table->string('lieu')->nullable();

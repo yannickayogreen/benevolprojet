@@ -14,8 +14,22 @@ class BenevoleController extends Controller
 {
     //
 
+public function pointage(){
 
 
+    $user = Auth::user();
+    $missions = $user->missions()->wherePivot('chef', true)->get();
+
+    return view('benevole.pointage',compact('missions'));
+}
+
+
+public function pointage_show($mission){
+
+    $mission = Mission::where('id',$mission)->first();
+
+    return view('benevole.missions.pointage_show', compact('mission'));
+}
 
     public function index()
     {

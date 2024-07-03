@@ -9,35 +9,43 @@
                 <span>Tableau de bord</span>
             </a>
         </li>
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="/import_benevole">
-              <i class="bi bi-person"></i>
-              <span>Bénévoles du COCAN</span>
-            </a>
-          </li>
 
         <!-- End Dashboard Nav -->
 
 
         <li class="nav-item">
-            <a class="nav-link {{in_array($route,$chargeMission) ? '' : 'collapsed'}}" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+            <a class="nav-link " data-bs-target="#components-nav" data-bs-toggle="collapse">
                 <i class="bi bi-journal-richtext"></i><span>Gestion des missions</span><i
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
-            <ul id="components-nav" class="nav-content collapse  {{in_array($route,$chargeMission) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
+            <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
 
                 <li>
 
                     <ul id="components-nav1" class="nav-content collapse1 " data-bs-parent="#sidebar-nav1">
 
                         <li>
-                            <a href="{{route('mission_en_attente')}}" class={{$route=='mission_en_attente'?'active':''}}>
+                            <a href="{{route('mission_en_attente')}}" >
                                 <i class="bi bi-layout-text-window-reverse"></i><span>les missions proposées</span>
                             </a>
-                            <a href="{{route('mission_accepte')}}" class={{$route=='mission_accepte'?'active':''}}>
+                            <a href="{{route('mission_en_cours')}}" >
+                                <i class="bi bi-layout-text-window-reverse"></i><span>les missions en cours</span>
+                            </a>
+                            <a href="{{route('liste_mission_refuser')}}" >
+                                <i class="bi bi-layout-text-window-reverse"></i><span>les missions annulées</span>
+                            </a>
+                            <a href="/mission_accepte" >
+                                <i class="bi bi-layout-text-window-reverse"></i><span>les missions validées</span>
+                            </a>
+
+                            <a href="/mission_lancer" >
+                                <i class="bi bi-layout-text-window-reverse"></i><span>les missions à lancer</span>
+                            </a>
+
+                            <a href="{{route('mission_accepte')}}" >
                                 <i class="bi bi-person"></i><span>Ajouter une mission (VIP)</span>
                             </a>
-                            <a href="{{route('liste_mission_refuser')}}" class={{$route=='liste_mission_refuser'?'active':''}}>
+                            <a href="" >
                                 <i class="bi bi-layout-text-window-reverse"></i><span>Paramétrer les missions</span>
                             </a>
 
@@ -51,11 +59,11 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link {{in_array($route,$chargeBenevole) ? '' : 'collapsed'}}" data-bs-target="#components-nav1" data-bs-toggle="collapse" href="#">
+            <a class="nav-link " data-bs-target="#components-nav1" data-bs-toggle="collapse" >
                 <i class="bi bi-bank"></i><span>Gestion des structures</span><i
                     class="bi bi-chevron-down ms-auto"></i>
             </a>
-            <ul id="components-nav1" class="nav-content collapse {{in_array($route,$chargeBenevole) ? 'show' : ''}} " data-bs-parent="#sidebar-nav">
+            <ul id="components-nav1" class="nav-content collapse" data-bs-parent="#sidebar-nav">
                 <li>
                     <a href="{{route('liste_benevole_structure')}}" class={{$route=='liste_benevole_structure'?'active':''}}>
                         <i class="bi bi-person"></i><span>Ajouter une structure</span>

@@ -214,7 +214,7 @@
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="email" class="form-label"><strong>Etes-vous handicapé ? </strong> </label>
+                        <label for="email" class="form-label"><strong>avez-vous handicapé ? </strong> </label>
                         <div class="row">
                             <div class="col">
                                 <input class="form-check-input" type="radio" wire:model="handicap"

@@ -15,6 +15,11 @@ use App\Jobs\ImportExcelJob;
 
 class ChargeStructurController extends Controller
 {
+
+    public function add_structure_view(){
+
+        return View("chargé_structure.add_structure_view");
+    }
     // Afficher la liste des structures d'accueil
     public function index()
     {
@@ -72,7 +77,7 @@ class ChargeStructurController extends Controller
 
         $benevoles= Benevole::all();
 
-        return view('chargé_structure.import_benevole',compact('benevoles'));
+        return view('OSCN.Benevoles.import_benevole',compact('benevoles'));
     }
 
     public function importer_benevole(Request $request)
@@ -81,6 +86,7 @@ class ChargeStructurController extends Controller
     //     'fichier' => 'required|mimes:xls,xlsx'
     // ]);
             $path = $request->file('fichier')->store('imports', 'public');
+
             $absolutePath = storage_path('app/public/'. $path);
 
         ImportExcelJob::dispatch($absolutePath);
@@ -188,9 +194,36 @@ class ChargeStructurController extends Controller
 
     }
 
+    public function mission_lancer(){
+
+        $now = Carbon::now()->startOfDay();
+        $threeDaysFromNow =  $now->copy()->subDays(3);        ;
+        $missions = Mission::where('statut', 'ACCEPTEE')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        foreach ($missions as $mission) {
+            $dateDeDebutMoinsTroisJours = Carbon::parse($mission->date_debut)->subDays(3);
+
+
+
+            if($dateDeDebutMoinsTroisJours == $threeDaysFromNow ){
+                    $mission->statut = 'LANCEE';
+                    $mission->save();
+                }
+
+        }
+        $missions = Mission::where('statut', 'LANCEE')
+        ->orderBy('id', 'desc')
+        ->get();
+
+
+        return view('chargé_structure.Liste_mission_lancer',compact('missions'));
+    }
+
     public function liste_mission_refuser(){
 
-        $Mission=Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get();
+        $Mission=Mission::where('statut','REFUSEE')->orderBy('id','desc')->get();
 
         return view('chargé_structure.liste_mission_refuser',compact('Mission'));
 

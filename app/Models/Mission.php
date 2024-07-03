@@ -25,6 +25,7 @@ class Mission extends Model
         'date_fin',
         'effectif',
         'conditions',
+        'type_mission'
     ];
     /**
      * The attributes that should be cast to native types.
@@ -44,9 +45,12 @@ class Mission extends Model
         return $this->belongsTo(Structure::class);
     }
     public function users(){
-        return $this->belongsToMany(User::class);
+        return $this->belongsToMany(User::class) ->withPivot('statut', 'chef') // Inclure les champs de la table pivot
+        ->withTimestamps();
     }
     public function categories(){
         return $this->belongsToMany(Categorie::class);
     }
+
+
 }

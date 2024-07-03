@@ -178,7 +178,7 @@
 
                     <br>
                     <div class="row  mt-3">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <label for="password" class="form-label"><strong>Entrer votre l'email </strong></label>
                             <input type="email" wire:model="email" class="form-control" id="password"
                                 placeholder="Entrer votre mot de passe">

@@ -24,7 +24,8 @@ return new class extends Migration
             ['nom'=>'Benevole'],
             ['nom'=>'Benevole_chef'],
             ['nom'=>'Ministre'],
-            ['nom'=>'Responsable']
+            ['nom'=>'Responsable'],
+            ['nom'=>'VIP'],
         ]);
     }
 

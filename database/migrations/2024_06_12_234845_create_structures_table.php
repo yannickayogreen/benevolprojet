@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('structures', function (Blueprint $table) {
             $table->id();
-            $table->string('nom');
+            $table->string('nom')->nullable();;
             $table->string('lien')->nullable();
-            $table->string('domaine');
-            $table->string('num_enregistrement');
-            $table->string('contacts');
+            $table->string('domaine')->nullable();
+            $table->string('num_enregistrement')->nullable();
+            $table->string('contacts')->nullable();
+            $table->string('statut')->nullable();
+
             $table->timestamps();
         });
     }

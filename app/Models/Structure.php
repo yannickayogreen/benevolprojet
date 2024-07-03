@@ -16,6 +16,7 @@ class Structure extends Model
         'lien',
         'num_enregistrement',
         'contacts',
+        'statut',
     ];
     protected $hidden = [
         'password',

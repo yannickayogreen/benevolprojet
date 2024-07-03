@@ -1,7 +1,8 @@
 @extends('layout.masterBenevole')
-@section('title1', 'Zone administrateur')
-@section('bigTitle', 'Gestin des acteurs')
-@section('title2', "Modification d'un acteur")
+@section('title1', "Bienvenue dans votre espace d'administration du portail des bénévoles de Côte d'Ivoire")
+
+@section('bigTitle', 'Gestion des acteurs')
+@section('title2', "Parametrer un acteur")
 @section('content')
 <section class="section">
     <div class="row">
@@ -9,11 +10,11 @@
 
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"></h5>
+                    <h5 class="card-title">Modifier l'acteur</h5>
 
 
                     <div class="container">
-                        <h1>Modifier l'acteur</h1>
+
 
                         <form action="/edit_acteur/{{ $acteur->id }}" method="POST">
                             @csrf
