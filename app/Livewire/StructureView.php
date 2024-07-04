@@ -83,8 +83,10 @@ class StructureView extends Component
         $pj_path=null;
         $this->validate();
         if ($this->constitution_officiel) {
-            $pj_path= $this->constitution_officiel->store('uploads');
+            $pj_path= $this->constitution_officiel->store('uploads', 'public');
+
         }
+
 
 
         $structure=Structure::create([

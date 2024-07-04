@@ -75,8 +75,7 @@ class ChargeStructurController extends Controller
     public function import_benevole(Request $request){
 
 
-        $benevoles= Benevole::all();
-
+        $benevoles = Benevole::paginate(100);
         return view('OSCN.Benevoles.import_benevole',compact('benevoles'));
     }
 

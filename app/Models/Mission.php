@@ -25,7 +25,9 @@ class Mission extends Model
         'date_fin',
         'effectif',
         'conditions',
-        'type_mission'
+        'type_mission',
+        'types',
+       'sexe',
     ];
     /**
      * The attributes that should be cast to native types.
@@ -39,6 +41,8 @@ class Mission extends Model
             'date_debut' => 'datetime',
             'date_fin' => 'datetime',
             'conditions' => 'array',
+            'types' => 'array',
+            'sexe' => 'array',
         ];
     }
     public function structure(){
@@ -52,5 +56,14 @@ class Mission extends Model
         return $this->belongsToMany(Categorie::class);
     }
 
+    public function acceptedUsers()
+    {
+        return $this->belongsToMany(User::class)->wherePivot('statut', 'ACCEPTEE')->withPivot('statut');
+    }
+
+    public function pointages()
+    {
+        return $this->hasMany(Pointage::class);
+    }
 
 }

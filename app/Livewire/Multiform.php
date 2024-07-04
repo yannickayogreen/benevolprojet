@@ -111,10 +111,11 @@ class Multiform extends Component
 
         $this->validate();
         if ($this->piece_joint) {
-            $pj_path= $this->piece_joint->store('uploads');
+            $pj_path= $this->piece_joint->store('uploads', 'public');
+
         }
         if ($this->CV) {
-            $cv=$this->CV->store('uploads');
+            $cv=$this->CV->store('uploads', 'public');
         }
         $categories=$this->selectedCategories;
 

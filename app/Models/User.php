@@ -84,9 +84,20 @@ class User extends Authenticatable
     public function categories(){
         return $this->belongsToMany(Categorie::class);
     }
+
     public function missions(){
         return $this->belongsToMany(Mission::class)->withPivot('statut', 'chef')
         ->withTimestamps();;
+    }
+
+    public function missions1()
+    {
+        return $this->belongsToMany(Mission::class)->withPivot('statut');
+    }
+
+    public function pointages()
+    {
+        return $this->hasMany(Pointage::class, 'users_id');
     }
 
 

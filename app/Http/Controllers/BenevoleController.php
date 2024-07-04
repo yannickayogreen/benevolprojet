@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Categorie;
 use App\Models\Mission;
+use App\Models\Pointage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -14,6 +15,37 @@ class BenevoleController extends Controller
 {
     //
 
+
+
+    public function show($id)
+    {
+        $pointage = Pointage::with('mission', 'benevole')->findOrFail($id);
+        return view('benevole.missions.liste_pointage', compact('pointage'));
+    }
+
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'date' => 'required|date',
+            'benevole' => 'required|array',
+            'benevole.*' => 'exists:users,id',
+        ]);
+
+        $missionId = $request->mission_id; // Assurez-vous que vous passez l'ID de la mission dans votre formulaire
+        $date = $request->date;
+
+        foreach ($request->benevole as $benevoleId) {
+            Pointage::create([
+                'mission_id' => $missionId,
+                'users_id' => $benevoleId,
+                'date_pointage' => $date,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Pointage enregistré avec succès');
+
+    }
 public function pointage(){
 
 
@@ -26,16 +58,30 @@ public function pointage(){
 
 public function pointage_show($mission){
 
-    $mission = Mission::where('id',$mission)->first();
+    $pointages = Pointage::with('mission', 'benevole')->get();
 
-    return view('benevole.missions.pointage_show', compact('mission'));
+    // Regroupe les pointages par date et mission
+    $groupedPointages = $pointages->groupBy(function ($item) {
+        return $item->mission_id . '|' . $item->date_pointage;
+    });
+
+    $mission = Mission::where('id',$mission)->first();
+    $benevoles=$mission->acceptedUsers;
+
+    return view('benevole.missions.pointage_show', compact('mission','benevoles','groupedPointages'));
 }
 
     public function index()
     {
         // Vous pouvez ajouter des données supplémentaires à passer à la vue
 
-        return view('benevole.Dashboard');
+        $benevoles =20000+User::where('role_id',4)->count();
+        $user=Auth::user();
+        $missionsacceptee = $user->missions()->wherePivot('statut', 'ACCEPTEE')->count();
+        $structures = User::where('role_id',7)->count();
+        $missions = Mission::all()->count();
+
+        return view('benevole.Dashboard',compact('benevoles','missions','missionsacceptee'));
     }
 
 
@@ -100,7 +146,7 @@ public function pointage_show($mission){
     public function consultermission()
     {
 
-        $mission=Mission::where('statut','accepté')->get();
+        $mission=Mission::where('statut','ACCEPTEE')->get();
         return view('benevole.consultermission',compact('mission'));
     }
     public function missions_dispo(){
@@ -108,9 +154,20 @@ public function pointage_show($mission){
         /** @var \App\Models\User $user **/
         $user=Auth::user();
         $categories=$user->categories;
+
+
+
+//$missions=Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get();
+
+
+
         foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
-            if(!$user->missions()->wherePivot('statut','REFUSEE')->exists() && !$user->missions()->wherePivot('statut','ACCEPTEE')->exists()){
+
+
+
+            if(!$user->missions1()->wherePivot('statut','REFUSEE')->exists() && !$user->missions1()->wherePivot('statut','ACCEPTEE')->exists()){
                 foreach($categories as $categorie){
+
                     if($mission->categories->contains('nom',$categorie->nom)){
                         $missions[]=$mission;
                         break;
@@ -118,6 +175,7 @@ public function pointage_show($mission){
                 }
             }
         }
+
         return view('benevole.missions.missions_dispo',compact('missions','user'));
     }
     public function postuler($id){
@@ -125,13 +183,14 @@ public function pointage_show($mission){
         $user=Auth::user();
         $user->missions()->attach(Mission::find($id));
         $user->missions()->updateExistingPivot($id,['statut'=>'EN COURS']);
-        return redirect()->back()->with('success', 'Mission postulée');
+
+        return redirect('/missions/disponibles')->with('success', 'Mission postulée');
     }
     public function depostuler($id){
         /** @var \App\Models\User $user **/
         $user=Auth::user();
         $user->missions()->detach(Mission::find($id));
-        return redirect()->back()->with('success', 'Mission dépostulée');
+        return redirect('/missions/disponibles')->with('success', 'Mission dépostulée');
     }
     public function missions_postule(){
         $user=Auth::user();

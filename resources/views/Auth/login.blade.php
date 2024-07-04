@@ -5,16 +5,30 @@
     <div class="w-100 text-center ">
         <div class="row ">
 
-            <div class="col-8 d-none d-md-flex" style="
-                background-image: url('{{ asset('assets/img/login.png') }}');
-                 background-size: cover; background-repeat: no-repeat;
-                  background-position: center; height: 100vh;
-                  background-position-x: 90%;
-                 background-position-y: 100%;
+            <div id="carouselExample" class="carousel slide col-8 d-none d-md-flex" data-ride="carousel" data-interval="4000">
+                <div class="carousel-inner" style="height: 100vh;">
+                    <div class="carousel-item active" style="
+                        background-image: url('{{ asset('assets/img/I1.jpg') }}');
+                        background-size: cover;
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-position-x: 90%;
+                        background-position-y: 100%;
+                        height: 100vh;
+                    ">
+                    </div>
+                    <div class="carousel-item" style="
+                        background-image: url('{{ asset('assets/img/I2.jpg') }}');
+                        background-size: cover;
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-position-x: 90%;
+                        background-position-y: 100%;
+                        height: 100vh;
+                    ">
+                    </div>
 
-                 display: -ms-flexbox;
-                    display: flex;
-                  ">
+                </div>
             </div>
 
 

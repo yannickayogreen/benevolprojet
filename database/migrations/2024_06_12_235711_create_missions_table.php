@@ -25,6 +25,8 @@ return new class extends Migration
             $table->timestamp('date_fin')->nullable();
             $table->integer('effectif')->nullable();
             $table->json('conditions')->nullable();
+            $table->json('types')->nullable();
+            $table->json('sexe')->nullable();
             $table->timestamps();
         });
     }

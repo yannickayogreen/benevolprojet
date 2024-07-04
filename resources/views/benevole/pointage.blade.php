@@ -9,7 +9,7 @@
 
         <div class="card">
           <div class="card-body">
-            <h5 class="card-title">Liste des projets comme chef d'equipe  </h5>
+            <h5 class="card-title">Liste des projets du chef d'equipe  </h5>
 
             <!-- Table with stripped rows -->
             <table class="table table-borderless datatable">

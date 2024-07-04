@@ -93,11 +93,34 @@
                                 </tr>
 
                                 <tr>
-                                    <td><strong>Categories</strong></td>
+                                    <td><strong>Compétences</strong></td>
                                     <td>
                                         <ul>
                                             @foreach ($mission->categories as $categorie)
                                                 <li>{{ $categorie->nom }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </td>
+                                </tr>
+
+
+                                <tr>
+                                    <td><strong>voulez-vous des personnes de sexe ?</strong></td>
+                                    <td>
+                                        <ul>
+                                            @foreach ($mission->sexe as $categorie)
+                                                <li>{{ $categorie }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Voulez-vous des personnes en situation d'handicape ?</strong></td>
+                                    <td>
+                                        <ul>
+                                            @foreach ($mission->types as $categorie)
+                                                <li>{{ $categorie }}</li>
                                             @endforeach
                                         </ul>
                                     </td>
@@ -122,41 +145,7 @@
                         </table>
 
 
-                        @if ($mission->statut != 'REFUSEE' && $mission->statut !=' EN ATTENTE')
-                <div>
-                    <h5>Liste des bénévoles</h5>
-                </div>
-                @if (count($mission->users) == 0)
-                    <p class="text-center">Aucun bénévole n'a postulé pour le moment</p>
-                @else
-                    <table class="table datatable">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Nom</th>
-                                <th>Prénoms</th>
-                                <th>Sexe</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($mission->users as $user)
-                                <tr>
-                                    <td>{{ $loop->index + 1 }}</td>
-                                    <td>{{ $user->nom }}</td>
-                                    <td>{{ $user->prenoms }}</td>
-                                    <td>{{ $user->sexe }}</td>
-                                    <td><a href="{{ route('structure.missions.show_user', ['mission' => $mission, 'user' => $user]) }}"
-                                            class="btn btn-primary m-1">Voir plus</a>
 
-
-                                    </th>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                @endif
-            @endif
 
                     </div>
                 </div>

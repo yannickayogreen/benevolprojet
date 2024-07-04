@@ -107,6 +107,10 @@ Route::get('/valide_structure/{id}/{valeur}', [AdminController::class,'valide_st
 Route::get('/editer_mission_vip/{id}', [AdminController::class,'editer_mission_vip'])->name('editer_mission_vip');
 Route::post('/update_mission_vip/{id}', [AdminController::class,'update_mission_vip'])->name('update_mission_vip');
 
+Route::get('/voir_doc/{id}', [AdminController::class,'voir_doc'])->name('voir_doc');
+
+
+
 Route::get('/ajout_enroler', function(){
     return view('OSCN.Enroleurs.add_enroleurs');
 });
@@ -176,6 +180,9 @@ Route::get('/missions/terminees', [BenevoleController::class, 'missions_terminee
 Route::get('/missions/refusees', [BenevoleController::class, 'missions_refusees'])->name('missions.refusees');
 Route::get('/pointage', [BenevoleController::class, 'pointage'])->name('pointage');
 Route::get('/pointage_show/{id}', [BenevoleController::class, 'pointage_show'])->name('pointage_show');
+Route::get('/pointages/{id}', [BenevoleController::class, 'show'])->name('pointages.show');
+
+Route::post('/missions/pointage', [BenevoleController::class, 'store'])->name('missions.pointage.store');
 
 
 $mesroutes=['mesattestations'];

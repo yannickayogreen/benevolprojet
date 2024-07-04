@@ -195,6 +195,7 @@ class StructureController extends Controller
         if($validate->fails()){
             return redirect()->back()->withErrors($validate->errors())->withInput($request->all());
         }
+
         $titre=$request->input('titre');
         $description=$request->input('description');
         $lieu=$request->input('lieu');
@@ -203,6 +204,10 @@ class StructureController extends Controller
         $effectif=$request->input('effectif');
         $conditions=$request->input('options', []);
         $categories=$request->input('categories', []);
+        $types=$request->input('types', []);
+
+
+        $sexe=$request->input('sexe', []);
         $mission=Mission::create([
             'structure_id'=>$user->structure->id,
             'reference'=>[
@@ -215,7 +220,9 @@ class StructureController extends Controller
             'date_debut'=>$date_debut,
             'date_fin'=>$date_fin,
             'effectif'=>$effectif,
-            'conditions'=>$conditions
+            'conditions'=>$conditions,
+            'types'=>$types,
+            'sexe'=>$sexe,
         ]);
         foreach($categories as $categorie){
             $categorie=Categorie::find($categorie);

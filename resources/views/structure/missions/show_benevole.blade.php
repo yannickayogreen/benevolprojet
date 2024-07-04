@@ -29,17 +29,17 @@
                                         <td>{{ $user->date_naissance->format('d-m-Y') }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong> Ivoirien?:  </strong></td>
+                                        <td><strong> Ivoirien ?:  </strong></td>
                                         <td>{{ $user->nationnalite == true ? 'Oui' : 'Non' }}</td>
                                     </tr>
 
 
                                     <tr>
-                                        <td><strong> Ancien bénévole? :</strong></td>
+                                        <td><strong> Ancien bénévole ? :</strong></td>
                                         <td> {{ $user->old_benevole == true ? 'Oui' : 'Non' }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong> Handicap? :</strong></td>
+                                        <td><strong> Handicapé ? :</strong></td>
                                         <td>{{ $user->handicap == true ? 'Oui' : 'Non' }}</td>
                                     </tr>
                                     <tr>
@@ -55,12 +55,13 @@
                                         <td>{{ $user->contact }}</td>
                                     </tr>
 
+                                    <tr>
+                                        <td><strong> Situation professionnelle : </strong></td>
+                                        <td> {{ $user->situation_pro == null ? 'Aucune' : $user->situation_pro }}</td>
+                                    </tr>
 
-                                    <div class="col-md-4">
-                                        <h5>Situation professionnelle :</h5>
-                                        <p id="pro" class="form-control-plaintext border p-2">
-                                            {{ $user->situation_pro == null ? 'Aucune' : $user->situation_pro }}</p>
-                                    </div>
+
+
                                 </div>
 
                             </div>

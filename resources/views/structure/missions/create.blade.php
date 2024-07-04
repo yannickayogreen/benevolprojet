@@ -129,6 +129,58 @@
                                 </div>
 
 
+                                <div class="row mt-3">
+                                    <label for="conditions">Voulez-vous des personnes en situation d'handicape ? </label>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition1" name="types[]" value="Oui">
+                                            <label class="form-check-label" for="condition1">Handicapé</label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition2" name="types[]" value="Non">
+                                            <label class="form-check-label" for="condition2">Non handicapé</label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition3" name="types[]" value="Mixte">
+                                            <label class="form-check-label" for="condition3">Mixte</label>
+                                        </div>
+                                        @error('conditions')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+
+                                </div>
+
+
+                                <div class="row mt-3">
+                                    <label for="conditions">voulez-vous des personnes de sexe ?</label>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition1" name="sexe[]" value="Masculin">
+                                            <label class="form-check-label" for="condition1">Masculin</label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition2" name="sexe[]" value="Feminin">
+                                            <label class="form-check-label" for="condition2">Féminin</label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition3" name="sexe[]" value="Mix">
+                                            <label class="form-check-label" for="condition3">Mixte</label>
+                                        </div>
+                                        @error('conditions')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+
+                                </div>
+
+
                                 <!-- Submit Button -->
                                 <div class="d-flex justify-content-center align-items-center mt-3 mb-3">
                                     <button type="submit" class="btn btn-primary w-75">Soumettre</button>

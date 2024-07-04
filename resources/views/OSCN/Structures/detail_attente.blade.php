@@ -25,6 +25,7 @@
                         <h4 for="password" class="text-center"><strong>Détail des informations</strong> </h4>
                         <br>
                         <div class="table">
+
                             <table class="table">
 
                             <tbody>
@@ -34,21 +35,27 @@
                                     <td>{{ $structure->nom }}</td>
                                 </tr>
                                 <tr>
-                                    <td><strong> Domaine </strong></td>
+                                    <td><strong> Domaine de travail </strong></td>
                                     <td>{{ $structure->domaine }}</td>
                                 </tr>
                                 <tr>
                                     <td><strong> Contact </strong></td>
                                     <td>{{ $structure->contacts }}</td>
                                 </tr>
+                                <tr>
+                                    <td><strong> Lien du site </strong></td>
+                                    <td>{{ $structure->lien }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong> Document de constitution officiel de l'organisation </strong></td>
 
-
-
-
-
+                                    <td><a href="/voir_doc/{{$structure->id}}" class="btn btn-primary btn-sm"><i class="bi bi-eye-fill">Voir document</i></a>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
+
+
 
                     </div>
                 </div>

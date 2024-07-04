@@ -48,7 +48,7 @@
                                         <th>Contact</th>
                                         <th>Age</th>
                                         <th>lieu de naissance </th>
-                                        <th>Email</th>
+
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -59,7 +59,7 @@
                                             <td>{{ $benevole->contact }}</td>
                                             <td>{{ $benevole->age }}</td>
                                             <td>{{ $benevole->lieu_naissance }}</td>
-                                            <td>{{ $benevole->email }}</td>
+
 
 
                                         </tr>

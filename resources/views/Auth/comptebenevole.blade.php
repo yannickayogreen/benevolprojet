@@ -55,6 +55,13 @@
                   <form method="POST" action="/create_benevole" class="row g-3 needs-validation">
                     @csrf
                     <div class="col-12">
+                        <label for="yourUsername" class="form-label">Entrer le numéro de votre carte CNI</label>
+                        <div class="input-group has-validation">
+                          <input type="text" name="contact"  class="form-control" id="yourUsername" required>
+                          <div class="invalid-feedback">Veuillez entrer votre numero .</div>
+                        </div>
+                      </div>
+                    <div class="col-12">
                       <label for="yourUsername" class="form-label">Entrer votre numéro de téléphone</label>
                       <div class="input-group has-validation">
                         <input type="text" name="contact"  class="form-control" id="yourUsername" required>
@@ -78,7 +85,7 @@
                       <button class="btn btn-success w-100" type="submit">S'inscrire</button>
                     </div>
                     <div class="col-12">
-                      <p class="small mb-0">Vous etes pas un benevole COCAN ? <a href="/create_compte">Créer un compte</a></p>
+                      <p class="small mb-0">Vous n'etes pas un benevole COCAN ? <a href="/create_compte">Créer un compte</a></p>
                     </div>
 
                   </form>

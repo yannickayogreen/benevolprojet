@@ -8,6 +8,7 @@ use App\Models\Categorie;
 use App\Models\Role;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
@@ -469,6 +470,17 @@ public function detail_attente($id){
 
     $structure=Structure::where('id',$id)->first();
     return view('OSCN.Structures.detail_attente',compact('structure'));
+}
+
+public function voir_doc($id){
+    $structure=Structure::where('id',$id)->first();
+
+    $filePath = $structure->num_enregistrement; // Assure-toi que l'extension correspond à ton document
+
+    $url = asset('storage/'.$filePath);
+
+
+    return view('OSCN.Structures.voir_doc',compact('url'));
 }
 
 }
