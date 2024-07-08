@@ -14,13 +14,13 @@ class StructureView extends Component
 {
     use WithFileUploads;
     public $currentStep = 1;
-    public $nom, $prenoms,$date_naissance, $sexe, $contact,$lieu_naissance,$email, $password, $password_confirmation;
+    public $nom, $prenoms,$age, $sexe, $contact,$lieu_naissance,$email, $password, $password_confirmation;
     public $nomstructure, $lien,$domaine, $contactstructure, $constitution_officiel;
 
     protected $rules = [
         'nom' => 'required|string|max:255',
         'prenoms' => 'required|string|max:255',
-        'date_naissance' => 'required|date',
+        'age' => 'required|string|max:255',
         'lieu_naissance' => 'required|string|max:255',
         'sexe' => 'required|string|in:Masculin,Feminin',
 
@@ -66,7 +66,7 @@ class StructureView extends Component
             $this->validate([
             'nom' => 'required|string|max:255',
             'prenoms' => 'required|string|max:255',
-            'date_naissance' => 'required|date',
+            'age' => 'required|date',
             'lieu_naissance' => 'required|max:255',
             'sexe' => 'required|string|in:Masculin,Feminin',
             'contact' => 'required|numeric',
@@ -103,7 +103,7 @@ class StructureView extends Component
             'role_id'=>7,
             'nom' => $this->nom,
             'prenoms' => $this->prenoms,
-            'date_naissance' => $this->date_naissance,
+            'age' => $this->age,
             'lieu_naissance' => $this->lieu_naissance,
             'sexe' => $this->sexe,
             'contact' => $this->contact,

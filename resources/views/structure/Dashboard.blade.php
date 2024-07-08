@@ -135,7 +135,7 @@
                       <th scope="col">Prenoms</th>
                       <th scope="col">Email</th>
                       <th scope="col">Contact</th>
-                      <th scope="col">Options</th>
+
                     </tr>
                   </thead>
                   <tbody>
@@ -146,12 +146,8 @@
                         <td>{{ $user->nom}}</td>
                         <td>{{ $user->prenoms}}</td>
                         <td>{{ $user->email}}</td>
-                        <td{{ $user->email }}></td>
-                        <td>
-                          <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Valider</span>
-                          <span class="badge bg-danger"><i class="bi bi-exclamation-octagon me-1"></i> Rejeter</span>
-                          <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i> Consulter</span>
-                        </td>
+                        <td>{{$user->contact}}</td>
+
                       </tr>
                     @endforeach
 

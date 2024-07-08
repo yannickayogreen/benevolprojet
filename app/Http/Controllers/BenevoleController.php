@@ -19,9 +19,21 @@ class BenevoleController extends Controller
 
     public function show($id)
     {
-        $pointage = Pointage::with('mission', 'benevole')->findOrFail($id);
-        return view('benevole.missions.liste_pointage', compact('pointage'));
+
+        $pointage = Pointage::find($id);
+
+        $missionId=$pointage->mission_id;
+
+        $userIds = is_array($pointage->users_id) ? $pointage->users_id : json_decode($pointage->users_id, true);
+
+
+        $benevoles = User::whereIn('id', $userIds)->get();
+
+
+
+        return view('benevole.missions.liste_pointage', compact('pointage','benevoles'));
     }
+
 
 
     public function store(Request $request)
@@ -35,13 +47,15 @@ class BenevoleController extends Controller
         $missionId = $request->mission_id; // Assurez-vous que vous passez l'ID de la mission dans votre formulaire
         $date = $request->date;
 
-        foreach ($request->benevole as $benevoleId) {
+
+        $benevoleId=$request->input('benevole', []);
+
             Pointage::create([
                 'mission_id' => $missionId,
                 'users_id' => $benevoleId,
                 'date_pointage' => $date,
             ]);
-        }
+
 
         return redirect()->back()->with('success', 'Pointage enregistré avec succès');
 
@@ -50,7 +64,7 @@ public function pointage(){
 
 
     $user = Auth::user();
-    $missions = $user->missions()->wherePivot('chef', true)->get();
+    $missions = $user->missions()->wherePivot('chef', true)->where('user_id',$user->id)->get();
 
     return view('benevole.pointage',compact('missions'));
 }
@@ -58,17 +72,17 @@ public function pointage(){
 
 public function pointage_show($mission){
 
-    $pointages = Pointage::with('mission', 'benevole')->get();
+    $pointages = Pointage::where('mission_id',$mission)->get();
 
     // Regroupe les pointages par date et mission
-    $groupedPointages = $pointages->groupBy(function ($item) {
-        return $item->mission_id . '|' . $item->date_pointage;
-    });
 
     $mission = Mission::where('id',$mission)->first();
     $benevoles=$mission->acceptedUsers;
+    $count=$mission->acceptedUsers->count();
 
-    return view('benevole.missions.pointage_show', compact('mission','benevoles','groupedPointages'));
+
+
+    return view('benevole.missions.pointage_show', compact('mission','benevoles','pointages','count'));
 }
 
     public function index()
@@ -164,9 +178,13 @@ public function pointage_show($mission){
         foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
 
 
+            $hasRefusedMission = $user->missions1()->where('missions.id', $mission->id)->wherePivot('statut', 'REFUSEE')->exists();
+            $hasAcceptedMission = $user->missions1()->where('missions.id', $mission->id)->wherePivot('statut', 'ACCEPTEE')->exists();
 
-            if(!$user->missions1()->wherePivot('statut','REFUSEE')->exists() && !$user->missions1()->wherePivot('statut','ACCEPTEE')->exists()){
+
+            if (!$hasRefusedMission && !$hasAcceptedMission) {
                 foreach($categories as $categorie){
+
 
                     if($mission->categories->contains('nom',$categorie->nom)){
                         $missions[]=$mission;
@@ -249,6 +267,29 @@ public function pointage_show($mission){
         $user->update(['password' => Hash::make($request->newPassword)]);
 
         return redirect()->back()->with('success', 'Votre mot de passe a été mis à jour avec succès.');
+
+    }
+
+    public function rapport_chef_equipe(Request $request, Mission $mission){
+
+        $request->validate([
+            'report_file' => 'required|file|mimes:pdf,doc,docx|max:2048', // Validation du fichier
+        ]);
+
+
+        $path = $request->file('report_file')->store('rapport', 'public');
+
+
+
+
+        $mission->rapport_chef_equipe=$path;
+        $mission->save();
+         return redirect()->back()->with('success','Rapport envoyé avec succès');
+    }
+
+    public function template_structure(){
+
+        return response()->download(public_path('FICHE_OSCN.pdf'));
 
     }
 }

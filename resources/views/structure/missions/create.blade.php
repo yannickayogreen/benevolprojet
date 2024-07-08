@@ -58,7 +58,7 @@
 
                                 <!-- Effectif -->
                                 <div class="form-group mt-3">
-                                    <label for="effectif">Effectif</label>
+                                    <label for="effectif">Effectif souhaité</label>
                                     <input type="number" class="form-control @error('effectif') is-invalid @enderror"
                                         id="effectif" name="effectif" value="{{ old('effectif') }}" required>
                                     @error('effectif')
@@ -68,7 +68,7 @@
 
                                 <!-- Conditions (Checkboxes) -->
                                 <div class="row mt-3">
-                                    <label for="catégories">Catégories</label>
+                                    <label for="catégories">Domaines de compétences </label>
                                     <div class="form-group">
                                         @foreach ($categories as $categorie)
                                             <div class="form-check mt-2">
@@ -135,12 +135,12 @@
                                         <div class="form-check mt-2">
                                             <input class="form-check-input @error('conditions') is-invalid @enderror"
                                                 type="checkbox" id="condition1" name="types[]" value="Oui">
-                                            <label class="form-check-label" for="condition1">Handicapé</label>
+                                            <label class="form-check-label" for="condition1">Handicapé(e)</label>
                                         </div>
                                         <div class="form-check mt-2">
                                             <input class="form-check-input @error('conditions') is-invalid @enderror"
                                                 type="checkbox" id="condition2" name="types[]" value="Non">
-                                            <label class="form-check-label" for="condition2">Non handicapé</label>
+                                            <label class="form-check-label" for="condition2">Non-handicapé(e)</label>
                                         </div>
                                         <div class="form-check mt-2">
                                             <input class="form-check-input @error('conditions') is-invalid @enderror"
@@ -156,7 +156,7 @@
 
 
                                 <div class="row mt-3">
-                                    <label for="conditions">voulez-vous des personnes de sexe ?</label>
+                                    <label for="conditions">Voulez-vous (uniquement) des personnes de sexe ?</label>
                                     <div class="form-group col-md-6">
                                         <div class="form-check mt-2">
                                             <input class="form-check-input @error('conditions') is-invalid @enderror"
@@ -170,7 +170,7 @@
                                         </div>
                                         <div class="form-check mt-2">
                                             <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition3" name="sexe[]" value="Mix">
+                                                type="checkbox" id="condition3" name="sexe[]" value="Mixte">
                                             <label class="form-check-label" for="condition3">Mixte</label>
                                         </div>
                                         @error('conditions')
@@ -179,6 +179,118 @@
                                     </div>
 
                                 </div>
+
+
+                                    <h5 class="text-center" > <strong> Spécification de la mission </strong> </h5>
+
+
+                                    <label for="conditions">Tous les âges  ?</label>
+                                    <br>
+
+                                    <div class="row">
+                                        <br>
+                                        <div class="col">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="radio" id="conditionOui" name="specification_age" value="oui" checked>
+                                            <label class="form-check-label" for="conditionOui">Oui</label>
+                                        </div>
+                                        <div class="col">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="radio" id="conditionNon" name="specification_age" value="non">
+                                            <label class="form-check-label" for="conditionNon">Non</label>
+                                        </div>
+                                </div>
+
+
+                                <br>
+                                <div id="conditionalDiv" style="display: none;">
+
+                                    <label for="conditions">Limite d'âge ?</label>
+                                    <br>
+                                    <div class="row">
+                                    <div class="col">
+                                        <div class="form-check mt-2">
+                                            <h6 class="text-center" >De </h6>
+                                            <select type="text" name="age_debut" class="form-control"
+                                            id="inputAddress" required>
+
+                                            <option value=""> Choisir un âge </option>
+                                            @for($i=14 ;$i<80 ;$i++)
+                                                <option value="{{ $i }}">{{ $i }} ans</option>
+                                            @endfor
+                                        </select>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-check mt-2">
+                                            <h6 class="text-center" >à</h6>
+                                            <select type="text" name="age_fin" class="form-control"
+                                            id="inputAddress" required>
+                                            <option value=""> Choisir un âge </option>
+                                            @for($i=14 ;$i<80 ;$i++)
+                                                <option value="{{ $i }}">{{ $i }} ans</option>
+                                            @endfor
+                                        </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <label for="conditions">Niveau scolaire quelconque  ?</label>
+                                    <br>
+
+                                    <div class="row">
+                                        <br>
+                                        <div class="col">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="radio" id="scolaireOui" name="scolaireOui" value="oui" checked>
+                                            <label class="form-check-label" for="conditionOui">Oui</label>
+                                        </div>
+                                        <div class="col">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="radio" id="scolaireNon" name="scolaireOui" value="non">
+                                            <label class="form-check-label" for="conditionNon">Non</label>
+                                        </div>
+                                </div>
+                                <br>
+                                <div id="scolaireid" style="display: none;">
+
+                                    <label for="conditions">Limite de niveau ?</label>
+                                    <br>
+                                    <div class="row">
+                                    <div class="col">
+                                        <div class="form-check mt-2">
+                                            <h6 class="text-center" >De </h6>
+                                            <select type="text" name="niveau_debut" class="form-control"
+                                            id="inputAddress" required>
+                                            <option value=""> Choisir un niveau </option>
+                                                <option value="Cours preparatoire">Cours preparatoires</option>
+                                                <option value="Cours élémentaires">Cours élémentaires</option>
+                                                <option value="Cours moyens">Cours moyens</option>
+                                                <option value="Secondaire prémier cycle">Secondaire prémier cycle</option>
+                                                <option value="Secondaire sécond cycle">Secondaire sécond cycle</option>
+                                                <option value="Université et grande école">Université et grande école</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-check mt-2">
+                                            <h6 class="text-center" >à</h6>
+                                            <select type="text" name="niveau_fin" class="form-control"
+                                            id="inputAddress" required>
+                                            <option value=""> Choisir un niveau </option>
+                                                <option value="Cours preparatoire">Cours preparatoires (CP1 - CP2)</option>
+                                                <option value="Cours élémentaires">Cours élémentaires (CE1 - CE2)</option>
+                                                <option value="Cours moyens">Cours moyens (CM1-CM2)</option>
+                                                <option value="Secondaire prémier cycle">Secondaire prémier cycle (6ème - 3ème)</option>
+                                                <option value="Secondaire sécond cycle">Secondaire sécond cycle (2nde - Terminale)</option>
+                                                <option value="Université et grande école">Université et grande école (1ère année - Doctorat)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <br>
 
 
                                 <!-- Submit Button -->
@@ -196,5 +308,51 @@
 
             </div>
     </section>
+
+    <script>
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const conditionOui = document.getElementById('scolaireOui');
+            const conditionNon = document.getElementById('scolaireNon');
+            const conditionalDiv = document.getElementById('scolaireid');
+
+            function toggleConditionalDiv() {
+                if (conditionNon.checked) {
+                    conditionalDiv.style.display = 'block';
+                } else {
+                    conditionalDiv.style.display = 'none';
+                }
+            }
+
+            // Ajouter des écouteurs d'événements aux boutons radio
+            conditionOui.addEventListener('change', toggleConditionalDiv);
+            conditionNon.addEventListener('change', toggleConditionalDiv);
+
+            // Appeler la fonction pour régler l'état initial
+            toggleConditionalDiv();
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const conditionOui = document.getElementById('conditionOui');
+            const conditionNon = document.getElementById('conditionNon');
+            const conditionalDiv = document.getElementById('conditionalDiv');
+
+            function toggleConditionalDiv() {
+                if (conditionNon.checked) {
+                    conditionalDiv.style.display = 'block';
+                } else {
+                    conditionalDiv.style.display = 'none';
+                }
+            }
+
+            // Ajouter des écouteurs d'événements aux boutons radio
+            conditionOui.addEventListener('change', toggleConditionalDiv);
+            conditionNon.addEventListener('change', toggleConditionalDiv);
+
+            // Appeler la fonction pour régler l'état initial
+            toggleConditionalDiv();
+        });
+    </script>
 
 @endsection

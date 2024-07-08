@@ -28,7 +28,6 @@ class DatabaseSeeder extends Seeder
                 ]);
         });
         //$this->call(MissionsTableSeeder::class);
-        Benevole::factory(100)->create();
 
         User::factory(30)->create();
         User::factory()->create([

@@ -13,12 +13,16 @@ class Multiform extends Component
 {
        use WithFileUploads;
     public $currentStep = 1;
-    public $nom, $prenoms,$region,$ville,$CV,$piece_joint, $date_naissance, $sexe, $nationnalite, $contact, $piece, $num_piece, $lieu_naissance, $lieu_residence, $handicap, $scolarise, $diplome, $situation_pro, $situation_acad, $langue, $disponibilite, $old_benevole, $email, $password, $password_confirmation;
-
+    public $nom, $prenoms,$region,$ville,$CV,$piece_joint, $age, $sexe, $nationnalite, $contact, $piece, $num_piece, $lieu_naissance, $lieu_residence, $handicap, $scolarise, $diplome, $situation_pro, $situation_acad, $langue, $disponibilite, $old_benevole, $email, $password, $password_confirmation;
+    public $cniparent,$parentName,$télephoneparent;
     protected $rules = [
+
+        'age' => 'required|integer|min:14|max:79',
+    'parentName' => 'required_if:age,14|string|max:255',
+    'télephoneparent' => 'required_if:age,14|string|max:255',
         'nom' => 'required|string|max:255',
         'prenoms' => 'required|string|max:255',
-        'date_naissance' => 'required|date',
+        'age' => 'required|date',
         'lieu_naissance' => 'required|string|max:255',
         'sexe' => 'required|string|in:Masculin,Feminin',
 
@@ -52,6 +56,15 @@ class Multiform extends Component
         $this->updatedRegion();
     }
 
+    public function updatedAge($value)
+    {
+        // Si l'âge est 14, les champs pour le nom et prénom du parent seront affichés
+        if ($value == 14) {
+            $this->emit('showParentFields');
+        } else {
+            $this->emit('hideParentFields');
+        }
+    }
 
 
 
@@ -77,9 +90,12 @@ class Multiform extends Component
     {
         if ($this->currentStep == 1) {
             $this->validate([
+
             'nom' => 'required|string|max:255',
             'prenoms' => 'required|string|max:255',
-            'date_naissance' => 'required|date',
+           'age' => 'required|integer|min:14|max:79',
+          'parentName' => 'required_if:age,14|string|max:255',
+        'télephoneparent' => 'required_if:age,14|string|max:255',
             'lieu_naissance' => 'required|max:255',
             'sexe' => 'required|string|in:Masculin,Feminin',
             'contact' => 'required|numeric',
@@ -123,7 +139,7 @@ class Multiform extends Component
             'role_id'=>4,
             'nom' => $this->nom,
             'prenoms' => $this->prenoms,
-            'date_naissance' => $this->date_naissance,
+            'age' => $this->age,
             'lieu_naissance' => $this->lieu_naissance,
             'sexe' => $this->sexe,
             'nationnalite' => $this->nationnalite,

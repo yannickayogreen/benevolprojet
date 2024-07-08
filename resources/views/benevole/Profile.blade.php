@@ -59,7 +59,7 @@
 
                             <div class="row">
                                 <div class="col-lg-3 col-md-4 label">Date de naissance</div>
-                                <div class="col-lg-9 col-md-8">{{ $user->date_naissance->format('d-m-Y') }}</div>
+                                <div class="col-lg-9 col-md-8">{{ $user->age}}</div>
                             </div>
 
                             <div class="row">

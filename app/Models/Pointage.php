@@ -15,9 +15,18 @@ class Pointage extends Model
     {
         return $this->belongsTo(Mission::class);
     }
-
-    public function benevole()
+    protected function casts(): array
     {
-        return $this->belongsTo(User::class, 'users_id');
+        return [
+            'users_id' => 'array',
+        ];
     }
+
+    public function userCount()
+    {
+        return count(array_unique($this->users_id));
+    }
+
+
+
 }

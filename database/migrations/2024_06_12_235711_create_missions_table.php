@@ -27,6 +27,14 @@ return new class extends Migration
             $table->json('conditions')->nullable();
             $table->json('types')->nullable();
             $table->json('sexe')->nullable();
+            $table->string('rapport_structure')->nullable();
+            $table->string('mission_note')->nullable();
+            $table->string('structure_note')->nullable();
+            $table->string('rapport_oscn')->nullable();
+            $table->string('rapport_chef_equipe')->nullable();
+            $table->string('chef')->nullable();
+
+
             $table->timestamps();
         });
     }

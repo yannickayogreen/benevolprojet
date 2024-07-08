@@ -11,6 +11,12 @@
                 <div class="card p-3">
                     <div class="card-body">
                         <h5 class="card-title">Liste des missions</h5>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/template_structure" type="text" name="generer_nbre" class="btn btn-success btn-sm">Télécharger template de rapport</a>
+
+
+  </div>
+  <br>
                         @if (count($missions) == 0)
                             <div class="d-flex flex-sm-column justify-content-center align-items-center">
                                 <div class="text-center mt-3">
@@ -53,10 +59,38 @@
                                                     href="{{ route('structure.missions.show', $mission->id) }}"><i
                                                         class="bi bi-eye-fill"> Voir plus</i></a>
                                                                 @if ($mission->statut == "EN COURS")
-                                                            <a href="{{route('structure.missions.stop',['mission' => $mission])}}" class="btn btn-danger btn-sm"> <i
-                                                                class="bi bi-hand-thumbs-up"> Terminer la mission </i></a>
+
+                                                                <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#reportModal-{{ $mission->id }}">
+                                                                    <i class="bi bi-file-earmark-text"> Terminer la mission </i>
+                                                                </button>
+                                                                <!-- Modal -->
+<div class="modal fade" id="reportModal-{{ $mission->id }}" tabindex="-1" aria-labelledby="reportModalLabel-{{ $mission->id }}" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reportModalLabel-{{ $mission->id }}">Soumettre un Rapport pour la Mission {{ $mission->id }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{{route('structure.missions.stop',['mission' => $mission])}}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="report_file" class="form-label">Joindre votre rapport</label>
+                        <input type="file" name="report_file" id="report_file" class="form-control" required>
+                        @error('report_file')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <button type="submit" class="btn btn-primary">Soumettre le Rapport</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
                                                                 @endif
                                                             </td>
+
                                         </tr>
                                     @endforeach
                                 </tbody>

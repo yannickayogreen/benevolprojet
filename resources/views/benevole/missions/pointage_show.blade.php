@@ -9,7 +9,7 @@
                 <div class="card p-3">
                     <div class="pagetitle d-flex justify-content-between align-items-center">
 
-                        <a href="{{ url()->previous() }}" type="button" class="btn btn-outline-secondary"><i
+                        <a href="/missions/en-cours" type="button" class="btn btn-outline-secondary"><i
                                 class="bi bi-arrow-left m-1"></i> retour à la liste
                         </a>
                     </div>
@@ -86,18 +86,21 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($groupedPointages as $key => $pointages)
-                                        @php
-                                            $firstPointage = $pointages->first();
-                                            list($missionId, $datePointage) = explode('|', $key);
-                                            $nombrePresents = $pointages->count();
-                                        @endphp
+                                    @foreach($pointages as $pointage)
+
+@php
+
+$nombre=$pointage->userCount();
+
+
+@endphp
+
                                         <tr>
-                                            <td>{{ $missionId }}</td>
-                                            <td>{{ $datePointage }}</td>
-                                            <td>{{ $nombrePresents }}</td>
+                                            <td>{{ $pointage->id }}</td>
+                                            <td>{{ $pointage->date_pointage }}</td>
+                                            <td> {{$nombre}}/{{ $count }}</td>
                                             <td>
-                                                <a href="{{ route('pointages.show', ['id' => $firstPointage->id]) }}" class="btn btn-primary btn-sm">Voir liste</a>
+                                                <a href="{{ route('pointages.show', ['id' => $pointage->id]) }}" class="btn btn-primary btn-sm">Voir liste</a>
                                             </td>
                                         </tr>
                                     @endforeach

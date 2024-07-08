@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pointages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('mission_id')->constrained()->onDelete('cascade');
-            $table->foreignId('users_id')->constrained()->onDelete('cascade');
+            $table->json('users_id')->nullable();
             $table->date('date_pointage');
             $table->timestamps();
         });

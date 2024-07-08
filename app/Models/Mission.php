@@ -28,6 +28,13 @@ class Mission extends Model
         'type_mission',
         'types',
        'sexe',
+       'rapport_structure',
+       'mission_note',
+       'structure_note',
+       'rapport_oscn',
+        'rapport_chef_equipe',
+          'chef'
+
     ];
     /**
      * The attributes that should be cast to native types.
@@ -43,6 +50,7 @@ class Mission extends Model
             'conditions' => 'array',
             'types' => 'array',
             'sexe' => 'array',
+
         ];
     }
     public function structure(){
@@ -65,5 +73,7 @@ class Mission extends Model
     {
         return $this->hasMany(Pointage::class);
     }
+
+
 
 }

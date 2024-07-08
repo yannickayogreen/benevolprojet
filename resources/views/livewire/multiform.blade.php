@@ -67,13 +67,38 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="date_naissance" class="form-label"><strong>Date de naissance</strong> </label>
-                        <input type="date" wire:model="date_naissance" class="form-control" id="contact"
-                            placeholder="Entrer votre date de naissance">
-                        @error('date_naissance')
-                            <span class="error">{{ $message }}</span>
-                        @enderror
+                        <label for="age" class="form-label"><strong> Votre age</strong> </label>
+                        <select type="text" wire:model="age" class="form-control"
+                        id="inputAddress" required>
+                        <option value="">Choisir un age </option>
+                        @for($i=14 ;$i<80 ;$i++)
+                            <option value="{{ $i }}">{{ $i }} ans</option>
+                        @endfor
+                    </select>
+
+                    <div x-data="{ age: @entangle('age') }">
+                        <div x-show="age == 14" id="parentFields">
+                            <br />
+                            <div class="form-group">
+                                <label for="parentName">Nom et prenom du garant </label>
+                                <input type="text" wire:model="parentName" id="parentName" class="form-control" placeholder="Entrez nom et prénom du garant" />
+                            </div>
+                            <br />
+                            <div class="form-group">
+                                <label for="parentSurname">Numéro de CNI du garant </label>
+                                <input type="text" wire:model="cniparent" id="cniparent" class="form-control" placeholder="Entrez numéro de CNI du garant" />
+                            </div>
+                            <br />
+                            <div class="form-group">
+                                <label for="parentSurname">Téléphone du garant </label>
+                                <input type="text" wire:model="télephoneparent" id="cniparent" class="form-control" placeholder="Entrez téléphone du garant  " />
+                            </div>
+
+                        </div>
                     </div>
+                    </div>
+
+
                     <div class="col-md-6">
                         <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
                         <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance"
@@ -147,7 +172,8 @@
                             <select type="text" wire:model="region"
                                 wire:change="updatelisteVille($event.target.value)" class="form-control"
                                 id="inputAddress" required>
-                                <selected value="">Choisir une région </selected>
+                                <option value="">Choisir une région </option>
+
                                 @foreach ($regions as $region)
                                     <option value="{{ $region->id }}">{{ $region->labelle }}</option>
                                 @endforeach
@@ -160,7 +186,8 @@
                         <div class="col-md-6">
                             <label for="inputAddress" class="form-label"> <strong> Ville</strong></label>
                             <select type="text" wire:model="ville" class="form-control" >
-                                <selected value="">Choisir une ville </selected>
+                                <option value="">Choisir une ville </option>
+
                                 @foreach ($cities as $city)
                                     <option value="{{$city->labelle}}">{{ $city->labelle}}</option>
                                 @endforeach
@@ -271,7 +298,7 @@
                     <div class="col-md-6">
                         <label for="inputAddress" class="form-label"><strong>Pièce </strong></label>
                         <select type="text" wire:model="piece" class="form-control" id="inputAddress">
-                            <selected value="">Choisir une pièce </selected>
+                            <option value="">Choisir une pièce </option>
                             <option value="CNI"> CNI </option>
                             <option value="Attestation d’identité">Attestation d’identité </option>
                             <option value="Extrait de Naissance">Extrait de Naissance </option>
@@ -424,3 +451,5 @@
 </div>
 
 <script src="{{asset('assets/js/flowbite.js')}}"></script>
+
+

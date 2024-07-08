@@ -192,6 +192,7 @@ class AuthController extends Controller
 
 
     $contact= $request->post('contact');
+
     $contact2= '225'.$request->post('contact');
      $benevole = Benevole::where('contact', $contact)
              ->orWhere('contact2', $contact)
@@ -202,7 +203,7 @@ class AuthController extends Controller
              ->first();
 
              if($benevole == null && $benevole2 == null){
-                 return redirect()->back()->withErrors('Ce contact apartient à aucun compte bénévole');
+                 return redirect()->back()->withErrors("Ce contact apartient à aucun compte bénévole");
              }
 
      $user=User::where('contact',$contact)->first();
@@ -217,6 +218,7 @@ class AuthController extends Controller
     $rules = [
         'contact' => 'required|string|unique:users,contact',
         'password' => 'required|string|min:6|confirmed',
+        'email' => 'required|email|unique:users,email',
 
     ];
 
@@ -229,25 +231,27 @@ class AuthController extends Controller
             ->withInput();
     }
 
+    if($benevole->date_naissance == null){
+        $benevole->date_naissance = Carbon::now();
+    }
 
-
-        $user= Users::create([
-        'role_id'=>'3',
+        $user= User::create([
+        'role_id'=>'4',
         'nom' => $request->post('nom'),
         'email' =>  $request->post('email'),
         'password' => Hash::make($request->post('password')),
-        'date_naissance' =>$benevole->date_naissance,
+        'date_naissance' => Carbon::parse($benevole->date_naissance)->format('d-m-Y'),
         'lieu_residence' =>$benevole->lieu_residence,
         'sexe' =>$benevole->sexe,
         'nationnalite' =>$benevole->nationalite,
         'handicap' =>$benevole->handicap,
         'piece' =>$benevole->piece,
         'num_piece' =>$benevole->num_piece,
+        'contact' =>$contact,
         ]);
 
         return redirect('/')->with('success', 'Inscription réussie!')->withInput($request->all());
 
 
 }
-
 }

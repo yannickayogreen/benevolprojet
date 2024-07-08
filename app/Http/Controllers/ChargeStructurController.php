@@ -204,12 +204,13 @@ class ChargeStructurController extends Controller
         foreach ($missions as $mission) {
             $dateDeDebutMoinsTroisJours = Carbon::parse($mission->date_debut)->subDays(3);
 
+            $dateDeDebut = Carbon::parse($mission->date_debut)->startOfDay();
 
-
-            if($dateDeDebutMoinsTroisJours == $threeDaysFromNow ){
-                    $mission->statut = 'LANCEE';
-                    $mission->save();
-                }
+            if ($now->between($dateDeDebutMoinsTroisJours, $dateDeDebut)) {
+                // Mettre à jour le statut de la mission
+                $mission->statut = 'LANCEE';
+                $mission->save();
+            }
 
         }
         $missions = Mission::where('statut', 'LANCEE')
@@ -379,6 +380,55 @@ class ChargeStructurController extends Controller
           }
 
 
+          public function evaluate(Request $request, Mission $mission)
+{
+    $request->validate([
+        'mission_rating' => 'required|integer|between:1,5',
+        'structure_rating' => 'required|integer|between:1,5',
+    ]);
+
+    // Enregistrez les évaluations dans la base de données ou effectuez d'autres actions nécessaires
+    $mission->mission_note = $request->input('mission_rating');
+    $mission->structure_note= $request->input('structure_rating');
+    $mission->save();
+
+
+    return redirect()->back()->with('success', 'Évaluation soumise avec succès.');
+}
+
+
+public function joindre_rapport(Request $request,Mission $mission){
+
+
+    $request->validate([
+        'report_file' => 'required|file|mimes:pdf,doc,docx|max:2048', // Validation du fichier
+    ]);
+
+
+    $path = $request->file('report_file')->store('rapport', 'public');
+
+
+
+    $mission->statut='CLOTUREE';
+    $mission->rapport_oscn=$path;
+    $mission->save();
+     return redirect()->back()->with('success','Mission cloturée');
+}
+
+
+public function liste_mission_cloturer(){
+
+  $Mission=Mission::where("Statut","CLOTUREE")->get();
+        return view('chargé_structure.historique_mission',compact('Mission'));
+
+}
+
+
+public function template_structure(){
+
+    return response()->download(public_path('FICHE_OSCN.pdf'));
+
+}
 
 }
 

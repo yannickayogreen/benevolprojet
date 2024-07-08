@@ -14,7 +14,7 @@
                         @if (count($missions) == 0)
                             <div class="d-flex flex-sm-column justify-content-center align-items-center">
                                 <div class="text-center mt-3">
-                                    Vous n'avez proposé aucune mission cloturée
+                                    Vous n'avez proposé aucune mission
                                 </div>
 
                             </div>

@@ -44,9 +44,14 @@
 
                                     <td>
                                 <ul>
-                                    @foreach($pointage->benevole as $benevole)
-                                        <li>{{ $benevole }}</li>
-                                    @endforeach
+
+
+                    @foreach ($benevoles as $benevole)
+
+
+                        <li>{{ $benevole->nom }} {{ $benevole->prenoms }} </li>
+
+                         @endforeach
                                 </ul>
                             </td>
                             </tr>

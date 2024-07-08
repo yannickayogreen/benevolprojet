@@ -31,11 +31,16 @@ Route::match(['get', 'post'], '/structure/missions/create', [StructureController
 Route::get('/structure/missions/show/{mission}',[StructureController::class,'show_mission'])->name('structure.missions.show');
 Route::get('/structure/missions/choose/{mission}/{user}',[StructureController::class,'choose_chief'])->name('structure.missions.choose');
 Route::get('/structure/missions/launch/{mission}',[StructureController::class,'launch_mission'])->name('structure.missions.launch');
-Route::get('/structure/missions/stop/{mission}',[StructureController::class,'stop_mission'])->name('structure.missions.stop');
+Route::post('/structure/missions/stop/{mission}',[StructureController::class,'stop_mission'])->name('structure.missions.stop');
 Route::get('/structure/missions/accept/{mission}/{user}',[StructureController::class,'accept_user'])->name('structure.missions.accept_user');
 Route::get('/structure/missions/refuse/{mission}/{user}',[StructureController::class,'refuse_user'])->name('structure.missions.refuse_user');
 Route::get('/structure/missions/show/{mission}/{user}',[StructureController::class,'show_user'])->name('structure.missions.show_user');
 Route::get('/structure/missions/index',[StructureController::class,'index_missions'])->name('structure.missions.index');
+
+Route::get('/voir_rapport/{id}',[StructureController::class,'voir_rapport'])->name('voir_rapport');
+Route::get('/template_structure',[StructureController::class,'template_structure'])->name('template_structure');
+
+
 
 Route::get('/', function () {
 
@@ -149,8 +154,11 @@ Route::get('liste_mission_en_attente', [ChargeStructurController::class, 'liste_
 Route::get('liste_mission_en_cours', [ChargeStructurController::class, 'liste_mission_en_cours'])->name('mission_en_cours');
 Route::get('liste_mission_terminer', [ChargeStructurController::class, 'liste_mission_terminer'])->name('liste_mission_terminer');
 Route::get('liste_mission_refuser', [ChargeStructurController::class, 'liste_mission_refuser'])->name('liste_mission_refuser');
+Route::get('liste_mission_cloturer', [ChargeStructurController::class, 'liste_mission_cloturer'])->name('liste_mission_cloturer');
 
+Route::post('/missions/{mission}/evaluate', [ChargeStructurController::class, 'evaluate'])->name('structure.missions.evaluate');
 Route::get('mission_lancer', [ChargeStructurController::class, 'mission_lancer'])->name('mission_lancer');
+Route::post('joindre_rapport/{mission}', [ChargeStructurController::class, 'joindre_rapport'])->name('joindre_rapport');
 
 
 Route::get('detail_mission/{id}', [ChargeStructurController::class, 'detail_mission'])->name('detail_mission_structure');
@@ -159,6 +167,8 @@ Route::get('detail_mission/{id}', [ChargeStructurController::class, 'detail_miss
 Route::get('mission_accepte', [ChargeStructurController::class, 'mission_accepte'])->name('mission_accepte');
 Route::get('liste_benevole_structure', [ChargeStructurController::class, 'liste_benevole_structure'])->name('liste_benevole_structure');
 Route::get('add_catégorie_view', [ChargeStructurController::class, 'add_catégorie_view'])->name('add_catégorie_view');
+Route::get('/template_oscn', [ChargeStructurController::class, 'template_structure'])->name('template_oscn');
+
 
 Route::post('Ajoute_catégorie', [ChargeStructurController::class, 'Ajoute_catégorie']);
 Route::get('Editer_catégorieview/{id}', [ChargeStructurController::class, 'editcategorie']);
@@ -183,6 +193,10 @@ Route::get('/pointage_show/{id}', [BenevoleController::class, 'pointage_show'])-
 Route::get('/pointages/{id}', [BenevoleController::class, 'show'])->name('pointages.show');
 
 Route::post('/missions/pointage', [BenevoleController::class, 'store'])->name('missions.pointage.store');
+Route::post('/rapport_chef_equipe/{mission}', [BenevoleController::class, 'rapport_chef_equipe'])->name('rapport_chef_equipe');
+
+Route::get('/template_benevole', [BenevoleController::class, 'template_structure'])->name('template_benevole');
+
 
 
 $mesroutes=['mesattestations'];

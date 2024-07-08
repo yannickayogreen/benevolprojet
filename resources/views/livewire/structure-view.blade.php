@@ -126,13 +126,14 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="date_naissance" class="form-label"><strong>Date de naissance</strong> </label>
-                        <input type="date" wire:model="date_naissance" class="form-control" id="contact"
-                            placeholder="Entrer votre date de naissance">
-                        @error('date_naissance')
-                            <span class="error">{{ $message }}</span>
-                        @enderror
-                    </div>
+                        <label for="age" class="form-label"><strong>L'age</strong> </label>
+                        <select type="text" wire:model="age" class="form-control"
+                        id="inputAddress" required>
+                        <option value=""> Choisir un age </option>
+                        @for($i=14 ;$i<80 ;$i++)
+                            <option value="{{ $i }}">{{ $i }} ans</option>
+                        @endfor
+                    </select>
                     <div class="col-md-6">
                         <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
                         <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance"

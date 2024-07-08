@@ -37,7 +37,7 @@
                     </a>
                         @endif
 
-                        @if ($mission->statut == "TERMINEE")
+                        @if ($mission->statut == "CLOTUREE")
                         <a href="{{ route('structure.missions.terminee') }}" type="button" class="btn btn-outline-secondary"><i
                             class="bi bi-arrow-left m-1"></i> retour à la liste
                     </a>
@@ -78,7 +78,7 @@
                                             @endif
 
                                             @if ($mission->statut == "TERMINEE")
-                                            <p type="button" class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> Mission cloturée</i></p>
+                                            <p type="button" class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> Mission terminée</i></p>
 
 
                                             @endif
@@ -136,7 +136,14 @@
                                         </td>
                                     </tr>
 
+                                    @if ($mission->statut == "TERMINEE")
 
+                                    <tr>
+                                        <td><strong>Votre Rapport</strong></td>
+                                        <td><a href="/voir_rapport/{{$mission->id}}" class="btn btn-primary btn-sm"><i class="bi bi-eye-fill">Voir document</i></a>
+
+                                    </tr>
+                                    @endif
 
                                     </tr>
                                 </tbody>
@@ -154,7 +161,7 @@
 
                          <br>
 
-                        @if ($mission->statut != 'REFUSEE' && $mission->statut !=' EN ATTENTE')
+                        @if ($mission->statut != 'REFUSEE' && $mission->statut !=' EN ATTENTE' && $mission->statut !='TERMINEE' && $mission->statut !='CLOTUREE')
                             <div>
                                 <h5>Liste des bénévoles</h5>
                             </div>
@@ -187,7 +194,7 @@
                                                             class="btn btn-danger m-1">Refuser</a>
                                                     @endif
                                                     @if ($mission->statut == 'EN COURS')
-                                                    @if($user->pivot->chef != 1)
+                                                    @if($mission->chef !=1)
                                                     <a href="{{ route('structure.missions.choose', ['mission' => $mission, 'user' => $user]) }}"
                                                         class="btn btn-success">Choisir comme chef</a>
                                                         @endif

@@ -57,7 +57,7 @@
 
 
                                         @if ($mission->statut == "TERMINEE")
-                                        <p type="button" class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> Mission cloturée</i></p>
+                                        <p type="button" class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> Mission terminée</i></p>
 
 
                                         @endif
@@ -138,9 +138,63 @@
                                     </td>
                                 </tr>
 
+                                @if($mission->rapport_chef_equipe==null)
+                                <tr>
+                                    <td><strong>le rapport du chef d'equipe</strong></td>
 
+                                    <td>Aucun rapport</td>
+                                        @else
+                                    <td><a href="/voir_rapport/{{$mission->id}}" class="btn btn-primary btn-sm"><i class="bi bi-eye-fill">Voir document</i></a></td>
 
                                 </tr>
+                                @endif
+                                @if($mission->rapport_structure==null)
+
+                                <tr>
+
+                                    <td><strong>le rapport de la structure</strong></td>
+
+                                    <td>Aucun rapport</td>
+                                        @else
+                                    <td><a href="/voir_rapport/{{$mission->id}}" class="btn btn-primary btn-sm"><i class="bi bi-eye-fill">Voir document</i></a></td>
+
+                                </tr>
+                                @endif
+                                @if($mission->rapport_oscn==null)
+
+                                <tr>
+
+                                    <td><strong>le rapport de l'OSCN</strong></td>
+
+                                    <td>Aucun rapport</td>
+                                        @else
+                                    <td><a href="/voir_rapport/{{$mission->id}}" class="btn btn-primary btn-sm"><i class="bi bi-eye-fill">Voir document</i></a></td>
+
+                                </tr>
+                                @endif
+                                @if($mission->mission_note==null)
+                                <tr>
+                                    <td><strong>Note de la mission</strong></td>
+
+                                    <td>Aucune note</td>
+                                    @else
+                                    <td>{{ $mission->mission_note }} / 5</td>
+
+                                </tr>
+                                @endif
+                                @if($mission->structure_note==null)
+                                <tr>
+                                    <td><strong>Note de la structure </strong></td>
+
+                                    <td>Aucune note</td>
+                                    @else
+                                    <td>{{ $mission->structure_note }} /5</td>
+
+                                </tr>
+                                @endif
+
+
+
                             </tbody>
                         </table>
 

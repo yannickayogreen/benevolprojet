@@ -1,10 +1,31 @@
-
-
-
 @extends('layout.masterBenevole')
+@if(Auth::User()->role_id==1)
+
 @section('title1', "Bienvenue dans votre espace d'administration du portail des bénévoles de Côte d'Ivoire")
 @section('bigTitle', 'Gestion des structures')
 @section('title2', 'Voir document')
+
+
+@endif
+
+@if(Auth::User()->role_id == 7)
+
+@section('title1', "Bienvenue dans votre espace d'administration du portail des Structures")
+@section('bigTitle', 'Gestion des missions')
+@section('title2', 'Voir document')
+
+@endif
+
+
+@if(Auth::User()->role_id==2)
+
+@section('title1', 'Bienvenue dans votre espace OSCN chargé de structures et de missions')
+@section('bigTitle', 'Gestion des missions')
+@section('title2', 'Voir document')
+@endif
+
+
+
 @section('content')
 <section class="section">
     <div class="row">

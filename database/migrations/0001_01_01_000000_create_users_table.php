@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedBigInteger('structure_id')->nullable();
             $table->string('nom')->nullable();
             $table->string('prenoms')->nullable();
-            $table->timestamp('date_naissance')->nullable();
+            $table->string('date_naissance')->nullable();
             $table->string('lieu_naissance')->nullable();
             $table->string('sexe')->nullable();
             $table->string('nationnalite')->nullable();

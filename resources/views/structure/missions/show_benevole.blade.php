@@ -25,8 +25,8 @@
                                         <td>{{ $user->prenoms }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong> Date de naissance : </strong></td>
-                                        <td>{{ $user->date_naissance->format('d-m-Y') }}</td>
+                                        <td><strong> Age : </strong></td>
+                                        <td>{{ $user->age }}</td>
                                     </tr>
                                     <tr>
                                         <td><strong> Ivoirien ?:  </strong></td>

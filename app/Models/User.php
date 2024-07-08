@@ -22,7 +22,7 @@ class User extends Authenticatable
         'structure_id',
         'nom',
         'prenoms',
-        'date_naissance',
+        'age',
         'lieu_naissance',
         'sexe',
         'nationnalite',
@@ -87,7 +87,7 @@ class User extends Authenticatable
 
     public function missions(){
         return $this->belongsToMany(Mission::class)->withPivot('statut', 'chef')
-        ->withTimestamps();;
+        ->withTimestamps();
     }
 
     public function missions1()
@@ -95,10 +95,6 @@ class User extends Authenticatable
         return $this->belongsToMany(Mission::class)->withPivot('statut');
     }
 
-    public function pointages()
-    {
-        return $this->hasMany(Pointage::class, 'users_id');
-    }
 
 
 }

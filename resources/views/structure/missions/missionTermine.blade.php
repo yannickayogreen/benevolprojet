@@ -48,6 +48,7 @@
                                                 <a class="btn btn-primary btn-sm"
                                                     href="{{ route('structure.missions.show', $mission->id) }}"><i
                                                         class="bi bi-eye-fill"> voir plus</i></a>
+
                                              </td>
                                         </tr>
                                     @endforeach

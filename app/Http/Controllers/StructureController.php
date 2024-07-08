@@ -14,6 +14,18 @@ use Illuminate\Support\Facades\Validator;
 class StructureController extends Controller
 {
 
+public function voir_rapport($id){
+    $structure=Mission::where('id',$id)->first();
+
+    $filePath = $structure->rapport_structure; // Assure-toi que l'extension correspond à ton document
+
+    $url = asset('storage/'.$filePath);
+
+
+    return view('OSCN.Structures.voir_doc',compact('url'));
+
+
+}
 
     public function index_missions(){
         $page=['mission','index'];
@@ -62,8 +74,11 @@ class StructureController extends Controller
         $user=Auth::user();
         $missions=null;
         if($user->structure->missions!==null){
-            $missions=$user->structure->missions->where('statut', 'TERMINEE')
-            ->sortByDesc('id');
+            $missions = $user->structure->missions()
+            ->whereIn('statut', ['CLOTUREE', 'TERMINEE'])
+            ->orderByDesc('id')
+            ->get();
+
         }
         return view('structure.missions.missionTermine',['missions'=>$missions,'page'=>$page]);
     }
@@ -244,12 +259,26 @@ class StructureController extends Controller
         $mission->save();
         return redirect()->back()->with('success','Mission en cours d\'execution');
     }
-    public function stop_mission(Mission $mission){
+    public function stop_mission(Request $request ,Mission $mission){
+
+
+        $request->validate([
+            'report_file' => 'required|file|mimes:pdf,doc,docx|max:2048', // Validation du fichier
+        ]);
+
+
+        $path = $request->file('report_file')->store('rapport', 'public');
+
+
+
         $mission->statut='TERMINEE';
+        $mission->rapport_structure=$path;
         $mission->save();
-        return view('structure.missions.show',['mission'=>$mission])->with('success','Mission terminée');
+         return redirect()->back()->with('success','Mission terminée');
     }
     public function choose_chief(Mission $mission, User $user){
+        $mission->chef=1;
+        $mission->save();
         $mission->users()->updateExistingPivot($user->id,['chef'=>true]);
         return redirect()->back()->with('success','Bénévole-chef choisi');
     }
@@ -263,5 +292,12 @@ class StructureController extends Controller
     }
     public function show_user(Mission $mission, User $user){
         return view('structure.missions.show_benevole',compact('mission','user'));
+    }
+
+
+    public function template_structure(){
+
+        return response()->download(public_path('FICHE_STRUCTURE_ACCUEIL.pdf'));
+
     }
 }
