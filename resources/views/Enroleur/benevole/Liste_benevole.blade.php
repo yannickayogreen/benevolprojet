@@ -1,0 +1,67 @@
+@extends('layout.masterBenevole')
+@section('title1', "Bienvenue dans votre espace d'administration du portail des Enroleur")
+@section('bigTitle', 'Gestion des bénévoles')
+@section('title2', 'Parametrer des bénévoles')
+@section('content')
+    <section class="section">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="card p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Liste des bénévoles</h5>
+
+
+                        <div class="table-responsive">
+
+                        <table class="table datatable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom/Prénoms</th>
+                                    <th>Email</th>
+                                    <th>Contact</th>
+
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($benevoles as $acteur)
+                                    <tr>
+                                        <td>{{ $acteur->id }}</td>
+                                        <td>{{ $acteur->nom }} {{$acteur->prenoms}}</td>
+                                        <td>{{ $acteur->email }}</td>
+                                        <td>{{ $acteur->contact }}</td>
+                                         <!-- Assurez-vous que la relation est définie -->
+                                        <td>
+                                            <a class="btn btn-primary btn-sm"
+                                            href="{{ route('enroleur.show_benevoles', $acteur->id) }}"><i
+                                                class="bi bi-eye-fill"> </i></a>
+                                            <div class="btn-group mr-2" role="group" aria-label="First group">
+                                                <a href=" {{ route('enroleur.edit_benevoles', $acteur->id) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                                            </div>
+                                            <div class="btn-group ml-2" role="group" aria-label="Second group">
+                                                <form action="/delete_acteur/{{ $acteur->id}}" method="POST" style="display:inline-block;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet acteur ?')">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+
+                                        </td>
+                                    </tr>
+                                @endforeach
+
+                            </tbody>
+                        </table>
+                        <!-- End Table with stripped rows -->
+
+                    </div>
+                </div>
+            </div>
+    </section>
+
+
+@endsection

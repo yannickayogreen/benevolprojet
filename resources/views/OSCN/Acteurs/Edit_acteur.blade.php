@@ -20,30 +20,38 @@
                             @csrf
                             @method('PUT')
 
-                            <div class="form-group">
+                            <div class="row">
+
+                                <div class="col-6">
+
                                 <label for="nom">Nom</label>
                                 <input type="text" name="nom" class="form-control" id="nom"
                                     value="{{ old('nom', $acteur->nom) }}" required>
                             </div>
 
-                            <div class="form-group">
+                            <div class="col-6">
                                 <label for="prenoms">Prénoms</label>
                                 <input type="text" name="prenoms" class="form-control" id="prenoms"
                                     value="{{ old('prenoms', $acteur->prenoms) }}" required>
                             </div>
+                        </div>
+                        <br>
+                        <div class="row">
 
-                            <div class="form-group">
+                            <div class="col-6">
                                 <label for="email">Email</label>
                                 <input type="email" name="email" class="form-control" id="email"
                                     value="{{ old('email', $acteur->email) }}" required>
                             </div>
 
-                            <div class="form-group">
+                            <div class="col-6">
                                 <label for="contact">Contact</label>
                                 <input type="text" name="contact" class="form-control" id="contact"
                                     value="{{ old('contact', $acteur->contact) }}" required>
                             </div>
 
+                        </div>
+                        <br>
                             <div class="form-group">
                                 <label for="role_id">Rôle</label>
                                 <select name="role_id" class="form-control" id="role_id" required>

@@ -123,7 +123,7 @@
      </!--div--><!-- End Customers Card -->
 
           <!-- Recent Sales -->
-          <div class="col-12">
+          <!--div class="col-12">
             <div class="card recent-sales overflow-auto">
               <div class="card-body">
                 <h5 class="card-title">Consultez les rapports transmis par les structures d'accueil</h5>
@@ -203,15 +203,15 @@
                 </table>
               </div>
             </div>
-          </div><!-- End Recent Sales -->
+          </div> End Recent Sales -
 
         </div>
-      </div><!-- End Left side columns -->
+      </div> End Left side columns -->
 
       <!-- Right side columns -->
-      <div class="col-lg-12">
+      <!--div class="col-lg-12">
 
-        <!-- News & Updates Traffic -->
+        <- News & Updates Traffic -
         <div class="card">
           <div class="card-body pb-0">
             <h5 class="card-title">Récentes missions proposées</h5>
@@ -241,18 +241,18 @@
                 <p>Qui enim quia optio. Eligendi aut asperiores enim repellendusvel rerum cuder...</p>
               </div>
 
-              <!--div class="post-item clearfix">
+              div class="post-item clearfix">
                 <img src="assets/img/news-5.jpg" alt="">
                 <h4><a href="#">Et dolores corrupti quae illo quod dolor</a></h4>
                 <p>Odit ut eveniet modi reiciendis. Atque cupiditate libero beatae dignissimos eius...</p>
-              <div-->
+              <div--
 
-            </div-><!-- End sidebar recent posts-->
+            </div-> End sidebar recent posts-
 
           </div>
-        </div><!-- End News & Updates -->
+        </div>- End News & Updates --
 
-      </div><!-- End Right side columns -->
+      </div>-- End Right side columns -->
 
     </div>
   </section>

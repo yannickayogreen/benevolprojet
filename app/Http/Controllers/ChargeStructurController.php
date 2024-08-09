@@ -6,13 +6,16 @@ use App\Models\Structure;
 use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\User;
+use App\Models\certificat;
 use App\Models\Benevole;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\Benevoles;
+use App\models\Pointage;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Jobs\ImportExcelJob;
-
+use App\Notifications\message;
 class ChargeStructurController extends Controller
 {
 
@@ -30,7 +33,7 @@ class ChargeStructurController extends Controller
         $missions = Mission::all()->count();
 
         $structures = Structure::all()->count();
-        $missionsrecent = Mission::latest()
+        $missionsrecent = Mission::where('statut','EN ATTENTE')
         ->take(5)
         ->get();
 
@@ -203,13 +206,26 @@ class ChargeStructurController extends Controller
 
         foreach ($missions as $mission) {
             $dateDeDebutMoinsTroisJours = Carbon::parse($mission->date_debut)->subDays(3);
-
             $dateDeDebut = Carbon::parse($mission->date_debut)->startOfDay();
 
             if ($now->between($dateDeDebutMoinsTroisJours, $dateDeDebut)) {
+
+
                 // Mettre à jour le statut de la mission
                 $mission->statut = 'LANCEE';
                 $mission->save();
+                $user=Auth::user();
+
+                $user->notify(new message(
+
+                    "Attention ! Démarrage de la mission de  ".$mission->structure->nom." dans 72h. Lancez-là",
+                    "bi bi-exclamation-diamond",
+                    "text-warning",
+                    "/mission_lancer"
+                    ));
+
+
+
             }
 
         }
@@ -342,13 +358,41 @@ class ChargeStructurController extends Controller
 
           }
 
+public function update_repport(Request $request,$id){
+
+ $mission = Mission::find($id);
+ $user=User::where('structure_id',$mission->structure->id)->first();
+
+
+ $mission->date_debut = $request->input('dateReport');
+
+ $mission->statut = 'ACCEPTEE';
+ $mission->save();
+
+ $user->notify(new message(
+    "Votre mission ".$mission->titre." a été reportée.",
+      "bi bi-clock",
+      "text-warning",
+      "/mission_lancer"
+
+  ));
+
+  return redirect('/liste_mission_en_attente')->with('success', 'Mission reporté avec succès.');
 
 
 
-          public function updateStatus($id,$status)
+
+}
+
+
+          public function updateStatus(Request $request,$id,$status)
           {
               // Find the mission by its ID
               $mission = Mission::find($id);
+
+
+              $user=User::where('structure_id',$mission->structure->id)->first();
+
 
               // Check if the mission exists
               if ($mission) {
@@ -358,14 +402,49 @@ class ChargeStructurController extends Controller
                     $mission->statut = 'ACCEPTEE';
                     $mission->save();
 
+                     if ($user->role_id =="3" ) {
+
+                        $user->notify(new message(
+
+                          "Votre mission ".$mission->titre." a été validée.",
+                            "bi bi-check-circle",
+                            "text-success",
+                            "/enroleur/missions/acceptee",
+
+                        ));
+
+                     }else {
+
+
+                        $user->notify(new message(
+                            "Votre mission ".$mission->titre." a été validée.",
+                              "bi bi-check-circle",
+                              "text-success",
+                              "/structure/missions/acceptee",
+                          ));
+
+                        }
+
                     // Redirect with a success message
                     return redirect('/liste_mission_en_attente')->with('success', 'Mission accepté avec succès.');
 
 
                 }else{
 
+
+                    $mission->raison = $request->input('raison');
+
                     $mission->statut = 'REFUSEE';
                     $mission->save();
+
+                    $user->notify(new message(
+                        "Votre mission ".$mission->titre." a  été rejetée. .",
+                          "bi bi-x-circle ",
+                          "text-danger",
+                          "/structure/missions/refusee"
+
+                      ));
+
 
                     // Redirect with a success message
                     return redirect('/liste_mission_en_attente')->with('success','Mission refusé avec succès.');
@@ -412,6 +491,36 @@ public function joindre_rapport(Request $request,Mission $mission){
     $mission->statut='CLOTUREE';
     $mission->rapport_oscn=$path;
     $mission->save();
+
+    $userIds = Pointage::where('mission_id', $mission->id)
+    ->select('users_id', DB::raw('count(*) as total'))
+    ->groupBy('users_id')
+    ->having('total', '>', 0)
+    ->pluck('users_id')->toArray();
+
+
+    foreach($userIds as $userId){
+
+        $users = User::where('id',$userId)->first();
+
+
+        $certificat=new certificat();
+        $certificat->mission_id=$mission->id;
+        $certificat->user_id=$users->id;
+        $certificat->save();
+
+         $users->notify(new message(
+            "Votre certificat pour la  mission ".$mission->titre." est maintenant disponible.",
+              "bi bi-check-circle",
+              "text-success",
+              "/mesattestations",
+
+          ));
+
+        }
+
+
+
      return redirect()->back()->with('success','Mission cloturée');
 }
 

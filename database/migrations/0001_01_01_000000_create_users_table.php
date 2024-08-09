@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedBigInteger('structure_id')->nullable();
             $table->string('nom')->nullable();
             $table->string('prenoms')->nullable();
-            $table->string('date_naissance')->nullable();
+            $table->string('age')->nullable();
             $table->string('lieu_naissance')->nullable();
             $table->string('sexe')->nullable();
             $table->string('nationnalite')->nullable();
@@ -37,6 +37,7 @@ return new class extends Migration
             $table->string('langue')->nullable();
             $table->string('disponibilite')->nullable();
             $table->boolean('old_benevole')->nullable();
+            $table->string('type_inscription')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
@@ -53,7 +54,7 @@ return new class extends Migration
                 'nom'    => 'amouan',
                 'prenoms'    => 'adja yannick',
                 'email'    => 'amouanadjayannick@gmail.com',
-                'password' => Hash::make('@12345678'),
+                'password' => Hash::make('12345678'),
                 'contact'   => '+2250140985168',
                 'role_id'   => '1',
                 'created_at' => now(),
@@ -66,7 +67,7 @@ return new class extends Migration
                     'nom'    => 'amouan',
                     'prenoms'    => 'adja yannick',
                     'email'    => 'amouanadjayannick1@gmail.com',
-                    'password' => Hash::make('@12345678'),
+                    'password' => Hash::make('12345678'),
                     'contact'   => '+2250140985167',
                     'role_id'   => '2',
                     'created_at' => now(),

@@ -6,15 +6,52 @@ use App\Models\User;
 use App\Models\Categorie;
 use App\Models\Mission;
 use App\Models\Pointage;
+use App\Models\certificat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Symfony\Component\Process\Exception\ProcessFailedException;
+use Symfony\Component\Process\Process;
+use App\Notifications\message;
 
 class BenevoleController extends Controller
 {
     //
 
+    public function mesnotification(){
+
+        return view('benevole.mesnotifis');
+    }
+    public function mesattestations(){
+
+        $mesattestations=certificat::where("user_id",Auth::user()->id)->get();
+
+        return view('benevole.mesattestations',compact('mesattestations'));
+    }
+    public function generatePdf($id)
+    {
+
+        $outputPath = storage_path('app/public/certificat.pdf');
+
+        $mission=Mission::find($id);
+
+        $user=Auth::user();
+
+        $nom=$user->nom;
+        $prenom=$user->prenoms;
+        $titre=$mission->titre;
+        $structure=$mission->structure->nom;
+
+        $process = new Process(['node', base_path('node_scripts/generatePdf.js'), $outputPath,$nom,$prenom,$titre,$structure]);
+        $process->run();
+
+        if (!$process->isSuccessful()) {
+            throw new ProcessFailedException($process);
+        }
+
+        return response()->download($outputPath);
+    }
 
 
     public function show($id)
@@ -89,13 +126,36 @@ public function pointage_show($mission){
     {
         // Vous pouvez ajouter des données supplémentaires à passer à la vue
 
+        $user=Auth::user();
+        $missions=[];
+        $categories=$user->categories;
+
+
+        foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
+
+
+
+            if(!$user->missions1()->wherePivot('statut','REFUSEE')->exists() && !$user->missions1()->wherePivot('statut','ACCEPTEE')->exists()){
+
+
+                foreach($categories as $categorie){
+
+                    if($mission->categories->contains('nom',$categorie->nom)){
+                        $missions[]=$mission;
+                        break;
+                    }
+                }
+            }
+        }
+
         $benevoles =20000+User::where('role_id',4)->count();
         $user=Auth::user();
         $missionsacceptee = $user->missions()->wherePivot('statut', 'ACCEPTEE')->count();
         $structures = User::where('role_id',7)->count();
-        $missions = Mission::all()->count();
+        $mission = Mission::all()->count();
 
-        return view('benevole.Dashboard',compact('benevoles','missions','missionsacceptee'));
+
+        return view('benevole.Dashboard',compact('benevoles','mission','missions','missionsacceptee'));
     }
 
 
@@ -163,6 +223,7 @@ public function pointage_show($mission){
         $mission=Mission::where('statut','ACCEPTEE')->get();
         return view('benevole.consultermission',compact('mission'));
     }
+
     public function missions_dispo(){
         $missions=[];
         /** @var \App\Models\User $user **/
@@ -175,24 +236,20 @@ public function pointage_show($mission){
 
 
 
-        foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
+foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mission){
 
 
-            $hasRefusedMission = $user->missions1()->where('missions.id', $mission->id)->wherePivot('statut', 'REFUSEE')->exists();
-            $hasAcceptedMission = $user->missions1()->where('missions.id', $mission->id)->wherePivot('statut', 'ACCEPTEE')->exists();
 
+    if(!$user->missions1()->wherePivot('statut','REFUSEE')->exists() && !$user->missions1()->wherePivot('statut','ACCEPTEE')->exists()){
+        foreach($categories as $categorie){
 
-            if (!$hasRefusedMission && !$hasAcceptedMission) {
-                foreach($categories as $categorie){
-
-
-                    if($mission->categories->contains('nom',$categorie->nom)){
-                        $missions[]=$mission;
-                        break;
-                    }
-                }
+            if($mission->categories->contains('nom',$categorie->nom)){
+                $missions[]=$mission;
+                break;
             }
         }
+    }
+}
 
         return view('benevole.missions.missions_dispo',compact('missions','user'));
     }
@@ -202,12 +259,37 @@ public function pointage_show($mission){
         $user->missions()->attach(Mission::find($id));
         $user->missions()->updateExistingPivot($id,['statut'=>'EN COURS']);
 
+
+        $mission = Mission::find($id);
+        $admin=User::where('structure_id',$mission->structure->id)->first();
+
+
+
+        $admin->notify(new message(
+          "Un(e) bénévole s’est inscrit(e) à votre mission ".$mission->titre,
+          "bi bi-person-fill-add",
+          "text-success",
+          "/mission_lancer"
+  ));
+
+
         return redirect('/missions/disponibles')->with('success', 'Mission postulée');
     }
     public function depostuler($id){
         /** @var \App\Models\User $user **/
         $user=Auth::user();
         $user->missions()->detach(Mission::find($id));
+
+        $mission = Mission::find($id);
+        $admin=User::where('structure_id',$mission->structure->id)->first();
+
+        $admin->notify(new message(
+          "Un(e) bénévole s’est retiré(e) à votre mission ".$mission->titre,
+          "bi bi-person-fill-dash",
+          "text-danger",
+          "/mission_lancer"
+
+        ));
         return redirect('/missions/disponibles')->with('success', 'Mission dépostulée');
     }
     public function missions_postule(){

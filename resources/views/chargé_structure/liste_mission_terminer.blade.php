@@ -91,14 +91,14 @@
                                     <td>{{ $mission->effectif }}</td>
                                     <!-- Assurez-vous que la relation est définie -->
                                     <td>
-                                        <a href="/detail_mission/{{ $mission->id }}" class="btn btn-primary"><i
+                                        <a href="/detail_mission/{{ $mission->id }}" class="btn btn-primary btn-sm"><i
                                             class="bi bi-eye-fill"></i></a>
-                                            <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#evaluateModal-{{ $mission->id }}">
-                                                <i class="bi bi-pencil-fill"> évaluer la mission </i>
+                                            <button type="buttidon" class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#evaluateModal-{{ $mission->id }}">
+                                                <i class="bi bi-star-fill">  </i>
                                             </button>
 
                                             <button type="button" class="btn btn-danger btn-sm"  data-bs-toggle="modal" data-bs-target="#reportModal-{{ $mission->id }}">
-                                                <i class="bi bi-door-closed-fill"> cloturer mission </i>
+                                                <i class="bi bi-door-closed-fill"> </i>
                                             </button>
 
 

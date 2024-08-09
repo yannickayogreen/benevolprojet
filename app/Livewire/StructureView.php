@@ -8,7 +8,10 @@ use App\Models\Region;
 use App\Models\Ville;
 use App\Models\Structure;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
 use Livewire\WithFileUploads;
+use App\Notifications\message;
 
 class StructureView extends Component
 {
@@ -66,7 +69,7 @@ class StructureView extends Component
             $this->validate([
             'nom' => 'required|string|max:255',
             'prenoms' => 'required|string|max:255',
-            'age' => 'required|date',
+            'age' => 'required',
             'lieu_naissance' => 'required|max:255',
             'sexe' => 'required|string|in:Masculin,Feminin',
             'contact' => 'required|numeric',
@@ -108,7 +111,7 @@ class StructureView extends Component
             'sexe' => $this->sexe,
             'contact' => $this->contact,
             'email' => $this->email,
-            'password' => bcrypt($this->password),
+            'password' => Hash::make($this->password),
             'structure_id' =>$last->id,
 
         ]);

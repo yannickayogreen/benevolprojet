@@ -15,7 +15,7 @@
             <table class="table table-borderless datatable">
               <thead>
                 <tr>
-                  <th scope="col">#</th>
+
                   <th scope="col">Mission</th>
                   <th scope="col">Structure</th>
                   <th scope="col"></th>
@@ -23,17 +23,20 @@
                 </tr>
               </thead>
               <tbody>
+                @foreach ( $mesattestations as  $attestation)
+
+
                 <tr>
-                  <th scope="row"><a href="#">1</a></th>
-                  <td>nettoyage de la ville de bouake</td>
-                  <td>mairie de bouake</td>
+
+                  <td>{{ $attestation->mission->titre  }}</td>
+                  <td>{{ $attestation->mission->structure->nom }}</td>
 
                   <td>
-                    <a href="/detail_mission/" class="btn btn-primary"><i
-                        class="bi bi-eye-fill"></i></a>
+                    <a href="/generate-pdf/{{$attestation->mission->id }}" class="btn btn-primary"><i
+                        class="bi bi-arrow-down-circle"></i></a>
                   </td>
                 </tr>
-
+                @endforeach
               </tbody>
             </table>
             <!-- End Table with stripped rows -->

@@ -112,6 +112,19 @@
                                         <td><strong>Effectif</strong></td>
                                         <td>{{ $mission->effectif }}</td>
                                     </tr>
+                                    <tr>
+                                        <td><strong> Personnes en situation d'handicape ?</strong></td>
+
+                                            <td>{{ $mission->types }}</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td><strong> Personnes de sexe ?</strong></td>
+
+                                            <td>{{ $mission->sexe }}</td>
+
+                                    </tr>
+
 
                                     <tr>
                                         <td><strong>Categories</strong></td>
@@ -161,7 +174,9 @@
 
                          <br>
 
-                        @if ($mission->statut != 'REFUSEE' && $mission->statut !=' EN ATTENTE' && $mission->statut !='TERMINEE' && $mission->statut !='CLOTUREE')
+
+
+                        @if ($mission->statut != "REFUSEE" && $mission->statut !="EN ATTENTE" && $mission->statut !="TERMINEE" && $mission->statut !="CLOTUREE")
                             <div>
                                 <h5>Liste des bénévoles</h5>
                             </div>

@@ -24,6 +24,7 @@
                                         <th>#</th>
                                         <th>Intitulé</th>
                                         <th>Lieu</th>
+                                        <th>Raison du refus</th>
                                         <th>Période</th>
                                         <th>Effectif</th>
                                         <th>Statut</th>
@@ -36,16 +37,17 @@
                                             <td>{{ $loop->index + 1 }}</td>
                                             <td>{{ $mission->titre }}</td>
                                             <td>{{ $mission->lieu }}</td>
+                                            <td>{{ $mission->raison }}</td>
                                             <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
                                                 {{ $mission->date_fin->format('d-m-Y') }}</td>
                                             <td>{{ $mission->effectif }}</td>
                                             <td>
-                                                <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> Réfuser</span>
+                                                <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> </span>
 
                                               </td>
                                             <td><a class="btn btn-primary btn-sm"
                                                     href="{{ route('structure.missions.show', $mission->id) }}"><i
-                                                        class="bi bi-eye-fill"> Voir plus </i></a></td>
+                                                        class="bi bi-eye-fill">  </i></a></td>
                                         </tr>
                                     @endforeach
                                 </tbody>

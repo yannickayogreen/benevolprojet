@@ -122,7 +122,7 @@
      </!--div--><!-- End Customers Card -->
 
           <!-- Recent Sales -->
-          <div class="col-12">
+          <!--div class="col-12">
             <div class="card recent-sales overflow-auto">
               <div class="card-body">
                 <h5 class="card-title">Consultez les inscrits à vos dernières missions</h5>
@@ -155,7 +155,7 @@
                 </table>
               </div>
             </div>
-          </div><!-- End Recent Sales -->
+          </div--><!-- End Recent Sales -->
 
         </div>
       </div><!-- End Left side columns -->
@@ -168,22 +168,81 @@
           <div class="card-body pb-0">
             <h5 class="card-title">Récentes missions proposées</h5>
 
-            <div class="news">
-                @foreach ($missionsrecent as  $missionsrecent)
-                <div class="post-item clearfix">
-                    <img src="assets/img/news-1.jpg" alt="">
-                    <h4><a href="#">{{ $missionsrecent->titre }}</a></h4>
-                    <p>{{ $missionsrecent->description}}</p>
-                  </div>
-                @endforeach
+
+
+                <table class="table datatable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+
+                            <th>Intitulé</th>
+                            <th>Lieu</th>
+                            <th>Statut</th>
+
+                            <th>Période</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($missionsrecent as $mission)
+                            <tr>
+                                <td>{{ $loop->index + 1 }}</td>
+
+                                <td>{{ $mission->titre }}</td>
+                                <td>{{ $mission->lieu }}</td>
+                                <td>
+                                    @if ($mission->statut == "EN ATTENTE")
+                                    <p class="btn btn-warning btn-sm"><i class="bi bi-clock"></i> </p>
+                                    @endif
+
+                                    @if ($mission->statut == "REFUSEE")
+                                    <p class="btn btn-danger btn-sm"><i class="bi bi-x-circle"> </i></p>
+                                    @endif
+
+                                    @if ($mission->statut == "ACCEPTEE")
+                                    <p class="btn btn-success btn-sm"><i class=" bi bi-check-circle"> </i></p>
+
+
+                                    @endif
+                                    @if ($mission->statut == "EN COURS")
+                                    <p class="btn btn-warning btn-sm"><i class=" bi bi-clock"> </i></p>
+
+
+                                    @endif
+
+                                    @if ($mission->statut == "TERMINEE")
+                                    <p class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> </i></p>
+
+
+                                    @endif
+                                    @if ($mission->statut == "CLOTUREE")
+                                    <p class="btn btn-primary btn-sm"><i class="bi-hand-thumbs-up"> </i></p>
+
+
+                                    @endif
 
 
 
-              <!--div class="post-item clearfix">
-                <img src="assets/img/news-5.jpg" alt="">
-                <h4><a href="#">Et dolores corrupti quae illo quod dolor</a></h4>
-                <p>Odit ut eveniet modi reiciendis. Atque cupiditate libero beatae dignissimos eius...</p>
-              <div-->
+
+                                    </td>
+
+                                <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
+                                    {{ $mission->date_fin->format('d-m-Y') }}</td>
+                                <td><a class="btn btn-primary m-1"
+                                        href="{{ route('missions.show_mission', $mission->id) }}"><strong><i
+                                                class="bi bi-eye-fill"></i></strong></a>
+
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+
+
+
+
+
+
 
             </div-><!-- End sidebar recent posts-->
 

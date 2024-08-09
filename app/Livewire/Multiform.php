@@ -8,6 +8,7 @@ use App\Models\Ville;
 use App\Models\Categorie;
 use App\Models\User;
 use Livewire\WithFileUploads;
+use App\Notifications\message;
 
 class Multiform extends Component
 {
@@ -15,16 +16,15 @@ class Multiform extends Component
     public $currentStep = 1;
     public $nom, $prenoms,$region,$ville,$CV,$piece_joint, $age, $sexe, $nationnalite, $contact, $piece, $num_piece, $lieu_naissance, $lieu_residence, $handicap, $scolarise, $diplome, $situation_pro, $situation_acad, $langue, $disponibilite, $old_benevole, $email, $password, $password_confirmation;
     public $cniparent,$parentName,$télephoneparent;
+
+    public $type_handicap;
     protected $rules = [
 
         'age' => 'required|integer|min:14|max:79',
-    'parentName' => 'required_if:age,14|string|max:255',
-    'télephoneparent' => 'required_if:age,14|string|max:255',
         'nom' => 'required|string|max:255',
         'prenoms' => 'required|string|max:255',
-        'age' => 'required|date',
         'lieu_naissance' => 'required|string|max:255',
-        'sexe' => 'required|string|in:Masculin,Feminin',
+        'sexe' => 'required|string',
 
         // Ajoutez les autres règles de validation ici
     ];
@@ -59,11 +59,9 @@ class Multiform extends Component
     public function updatedAge($value)
     {
         // Si l'âge est 14, les champs pour le nom et prénom du parent seront affichés
-        if ($value == 14) {
-            $this->emit('showParentFields');
-        } else {
-            $this->emit('hideParentFields');
-        }
+
+            $this->age=$value;
+
     }
 
 
@@ -94,8 +92,8 @@ class Multiform extends Component
             'nom' => 'required|string|max:255',
             'prenoms' => 'required|string|max:255',
            'age' => 'required|integer|min:14|max:79',
-          'parentName' => 'required_if:age,14|string|max:255',
-        'télephoneparent' => 'required_if:age,14|string|max:255',
+            //'parentName' => 'required_if:age,14|string|max:255',
+           //'télephoneparent' => 'required_if:age,14|string|max:255',
             'lieu_naissance' => 'required|max:255',
             'sexe' => 'required|string|in:Masculin,Feminin',
             'contact' => 'required|numeric',
@@ -136,6 +134,7 @@ class Multiform extends Component
         $categories=$this->selectedCategories;
 
         $user=User::create([
+            'type_inscription'=>"plateforme",
             'role_id'=>4,
             'nom' => $this->nom,
             'prenoms' => $this->prenoms,
@@ -148,6 +147,7 @@ class Multiform extends Component
             'num_piece' => $this->num_piece,
             'lieu_residence' =>Region::find($this->region)->labelle.'/'.$this->ville,
             'handicap' => $this->handicap,
+            'type_handicap' => $this->type_handicap,
             'email' => $this->email,
             'password' => bcrypt($this->password),
             'ville' => $this->ville,
@@ -157,6 +157,32 @@ class Multiform extends Component
         ]);
         foreach($categories as $categorie){
             $user->categories()->attach($categorie);
+        }
+
+        $adminnotif=User::where('role_id',['1'])->get();
+        $charge_strtucture=User::where('role_id','2')->get();
+
+
+        foreach($adminnotif as $user){
+            $user->notify(new message(
+                "Un bénévole vient de s’inscrire.",
+                "bi bi-person-fill-add",
+                "text-primary",
+                ""
+            ));
+        }
+
+
+            foreach($charge_strtucture as $user){
+                $user->notify(new message(
+                'Un bénévole vient de s’inscrire.',
+                 "bi bi-person-fill-add",
+                "text-primary",
+                    "/"
+
+                ));
+
+
         }
 
 

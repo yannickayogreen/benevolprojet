@@ -41,7 +41,7 @@
                                             <td>{{ $mission->effectif }}</td>
                                             <td>
                                                 @if ($mission->statut == "EN ATTENTE")
-                                                <span class="badge bg-warning text-dark fs-6"><i class="bi bi-exclamation-triangle"></i> en attente de validation</span>
+                                                <span class="badge bg-warning text-dark fs-6"><i class="bi bi-exclamation-triangle"></i> </span>
                                                       @endif
 
 

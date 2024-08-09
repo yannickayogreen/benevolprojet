@@ -134,6 +134,7 @@
                             <option value="{{ $i }}">{{ $i }} ans</option>
                         @endfor
                     </select>
+                </div>
                     <div class="col-md-6">
                         <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
                         <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance"
@@ -283,9 +284,9 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Date de naissance :</strong></td>
+                                    <td><strong>Age :</strong></td>
                                     <td>
-                                        {{ $date_naissance }}
+                                        {{ $age }}
                                     </td>
                                 </tr>
                                 <tr>

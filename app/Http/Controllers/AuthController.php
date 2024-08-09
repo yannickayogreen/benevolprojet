@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Categorie;
 use App\Models\Structure;
 
+
 use App\Models\Benevole;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -16,6 +17,7 @@ use Illuminate\Auth\Events\PasswordReset;
 
 use Illuminate\Support\Str;
 use PhpParser\Node\Stmt\Break_;
+use App\Notifications\message;
 
 class AuthController extends Controller
 {
@@ -111,7 +113,10 @@ class AuthController extends Controller
                     return redirect('/dashboard_benevole')->with('success', 'Connecter avec succès.');
                 case "4":
                     return redirect('/dashboard_benevole')->with('success', 'Connecter avec succès.');
-                case "7":
+                   case "6":
+                        return redirect('/ministre/dashboard')->with('success', 'Connecter avec succès.');
+
+                    case "7":
 
                     $structure=Structure::where('id', Auth::user()->structure_id)->first();
 
@@ -182,6 +187,7 @@ class AuthController extends Controller
     }
 
     public function Benevole_compte (){
+
 
         return view('Auth.comptebenevole');
 

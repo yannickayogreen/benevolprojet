@@ -77,26 +77,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row">
-                                    <div class="col-12">
-                                        <label for="inputNanme4" class="form-label"><strong>Compétences </strong> </label>
-                                        @foreach ($categories as $categorie)
-                                        <div class="row mb-3">
-                                            <div class="col-sm-10 offset-sm-1">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" value="{{ $categorie->id }}" name="categories[]"
-                                                        wire:model="selectedCategories" id="categorie_{{ $categorie->id }}">
-                                                    <label class="form-check-label" for="categorie_{{ $categorie->id }}">
-                                                        {{ $categorie->nom }}
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        @endforeach
 
-
-                                    </div>
-                                </div>
                                 <br>
 
                                 <button type="submit" class="btn btn-primary">Enregistrer</button>

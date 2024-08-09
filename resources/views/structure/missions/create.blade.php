@@ -1,5 +1,5 @@
 @extends('layout.masterBenevole')
-@section('title1', "Bienvenue dans votre espace d'administration du portail des Structures")
+@section('title1', "Bienvenue dans votre espace d'administration du portail des Structure")
 @section('bigTitle', 'Gestion des missions')
 @section('title2', 'Proposez votre mission')
 @section('content')
@@ -12,7 +12,7 @@
                             <form action="{{ route('structure.missions.create') }}" method="POST">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="lieu">Titre de la mission</label>
+                                    <label for="lieu"><strong>Titre de la mission </strong></label>
                                     <input type="text" class="form-control @error('titre') is-invalid @enderror"
                                         id="titre" name="titre" value="{{ old('titre') }}" required maxlength="255">
                                     @error('titre')
@@ -20,7 +20,7 @@
                                     @enderror
                                 </div>
                                 <div class="form-group mt-3">
-                                    <label for="description">Description</label>
+                                    <label for="description"><strong>Description </strong></label>
                                     <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" required>{{ old('description') }}</textarea>
                                     @error('description')
                                         <div class="invalid-feedback">{{ $message }}</div>
@@ -30,7 +30,7 @@
                                 <!-- Lieu et Dates -->
                                 <div class="row mt-3">
                                     <div class="form-group col-md-4">
-                                        <label for="lieu">Lieu</label>
+                                        <label for="lieu"><strong>Lieu </strong></label>
                                         <input type="text" class="form-control @error('lieu') is-invalid @enderror"
                                             id="lieu" name="lieu" value="{{ old('lieu') }}" required
                                             maxlength="255">
@@ -39,7 +39,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label for="date_debut">Date de début</label>
+                                        <label for="date_debut"><strong>Date de début </strong></label>
                                         <input type="date" class="form-control @error('date_debut') is-invalid @enderror"
                                             id="date_debut" name="date_debut" value="{{ old('date_debut') }}" required>
                                         @error('date_debut')
@@ -47,7 +47,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label for="date_fin">Date de fin</label>
+                                        <label for="date_fin"> <strong>Date de fin </strong></label>
                                         <input type="date" class="form-control @error('date_fin') is-invalid @enderror"
                                             id="date_fin" name="date_fin" value="{{ old('date_fin') }}" required>
                                         @error('date_fin')
@@ -58,7 +58,7 @@
 
                                 <!-- Effectif -->
                                 <div class="form-group mt-3">
-                                    <label for="effectif">Effectif souhaité</label>
+                                    <label for="effectif"> <strong>Effectif souhaité </strong></label>
                                     <input type="number" class="form-control @error('effectif') is-invalid @enderror"
                                         id="effectif" name="effectif" value="{{ old('effectif') }}" required>
                                     @error('effectif')
@@ -68,7 +68,7 @@
 
                                 <!-- Conditions (Checkboxes) -->
                                 <div class="row mt-3">
-                                    <label for="catégories">Domaines de compétences </label>
+                                    <label for="catégories"> <strong>Domaines de compétences </strong> </label>
                                     <div class="form-group">
                                         @foreach ($categories as $categorie)
                                             <div class="form-check mt-2">
@@ -82,7 +82,7 @@
                                     </div>
                                 </div>
                                 <div class="row mt-3">
-                                    <label for="conditions">Conditions</label>
+                                    <label for="conditions"><strong>Conditions </strong></label>
                                     <div class="form-group col-md-6">
                                         <div class="form-check mt-2">
                                             <input class="form-check-input @error('conditions') is-invalid @enderror"
@@ -127,64 +127,53 @@
                                         @enderror
                                     </div>
                                 </div>
+                                <br>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                    <label for="conditions"><strong>Voulez-vous des personnes en situation d'handicap ?</strong> </label>
+
+                                        <select type="text" name="types" class="form-control"
+                                            id="inputAddress" >
+                                            <option value=""> Choisir un type </option>
+                                                <option value="Masculin">Handicapé(e)</option>
+                                                <option value="Féminin">Non-handicapé(e)</option>
+                                                <option value="Mixte">Mixte</option>
+                                              </select>
 
 
-                                <div class="row mt-3">
-                                    <label for="conditions">Voulez-vous des personnes en situation d'handicape ? </label>
-                                    <div class="form-group col-md-6">
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition1" name="types[]" value="Oui">
-                                            <label class="form-check-label" for="condition1">Handicapé(e)</label>
-                                        </div>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition2" name="types[]" value="Non">
-                                            <label class="form-check-label" for="condition2">Non-handicapé(e)</label>
-                                        </div>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition3" name="types[]" value="Mixte">
-                                            <label class="form-check-label" for="condition3">Mixte</label>
-                                        </div>
                                         @error('conditions')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
 
-                                </div>
 
 
-                                <div class="row mt-3">
-                                    <label for="conditions">Voulez-vous (uniquement) des personnes de sexe ?</label>
-                                    <div class="form-group col-md-6">
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition1" name="sexe[]" value="Masculin">
-                                            <label class="form-check-label" for="condition1">Masculin</label>
-                                        </div>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition2" name="sexe[]" value="Feminin">
-                                            <label class="form-check-label" for="condition2">Féminin</label>
-                                        </div>
-                                        <div class="form-check mt-2">
-                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
-                                                type="checkbox" id="condition3" name="sexe[]" value="Mixte">
-                                            <label class="form-check-label" for="condition3">Mixte</label>
-                                        </div>
+
+                                <div class="col-md-6">
+                                    <label for="conditions"><strong>Voulez-vous (uniquement) des personnes de sexe ? </strong></label>
+
+                                        <select type="text" name="sexe" class="form-control"
+                                            id="inputAddress" >
+                                            <option value=""> Choisir un sexe </option>
+                                                <option value="Masculin">Masculin</option>
+                                                <option value="Féminin">Féminin</option>
+                                                <option value="Mixte">Mixte</option>
+                                              </select>
+
                                         @error('conditions')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
 
+
                                 </div>
 
-
+                                <br>
                                     <h5 class="text-center" > <strong> Spécification de la mission </strong> </h5>
 
 
-                                    <label for="conditions">Tous les âges  ?</label>
+                                    <label for="conditions"><strong>Tous les âges  ?</strong></label>
                                     <br>
 
                                     <div class="row">
@@ -205,14 +194,14 @@
                                 <br>
                                 <div id="conditionalDiv" style="display: none;">
 
-                                    <label for="conditions">Limite d'âge ?</label>
+                                    <label for="conditions"><strong>Limite d'âge ? </strong></label>
                                     <br>
                                     <div class="row">
                                     <div class="col">
                                         <div class="form-check mt-2">
                                             <h6 class="text-center" >De </h6>
                                             <select type="text" name="age_debut" class="form-control"
-                                            id="inputAddress" required>
+                                            id="inputAddress" >
 
                                             <option value=""> Choisir un âge </option>
                                             @for($i=14 ;$i<80 ;$i++)
@@ -225,7 +214,7 @@
                                         <div class="form-check mt-2">
                                             <h6 class="text-center" >à</h6>
                                             <select type="text" name="age_fin" class="form-control"
-                                            id="inputAddress" required>
+                                            id="inputAddress" >
                                             <option value=""> Choisir un âge </option>
                                             @for($i=14 ;$i<80 ;$i++)
                                                 <option value="{{ $i }}">{{ $i }} ans</option>
@@ -236,7 +225,7 @@
                                 </div>
                             </div>
                             <br>
-                            <label for="conditions">Niveau scolaire quelconque  ?</label>
+                            <label for="conditions"><strong>Niveau scolaire quelconque  ? </strong></label>
                                     <br>
 
                                     <div class="row">
@@ -262,7 +251,7 @@
                                         <div class="form-check mt-2">
                                             <h6 class="text-center" >De </h6>
                                             <select type="text" name="niveau_debut" class="form-control"
-                                            id="inputAddress" required>
+                                            id="inputAddress" >
                                             <option value=""> Choisir un niveau </option>
                                                 <option value="Cours preparatoire">Cours preparatoires</option>
                                                 <option value="Cours élémentaires">Cours élémentaires</option>
@@ -277,7 +266,7 @@
                                         <div class="form-check mt-2">
                                             <h6 class="text-center" >à</h6>
                                             <select type="text" name="niveau_fin" class="form-control"
-                                            id="inputAddress" required>
+                                            id="inputAddress" >
                                             <option value=""> Choisir un niveau </option>
                                                 <option value="Cours preparatoire">Cours preparatoires (CP1 - CP2)</option>
                                                 <option value="Cours élémentaires">Cours élémentaires (CE1 - CE2)</option>
@@ -289,7 +278,7 @@
                                         </div>
                                     </div>
                                 </div>
-
+                            </div>
                                 <br>
 
 

@@ -1,21 +1,29 @@
 @php
     $profile = [
         'Benevole'=>'profile',
-        'Responsable'=>'structure.profile',
-        'OSCN_structure'=>'structures.index',
-        'OSCN_administrateur'=>'dashboard_administrateur',
+        'Responsable'=>'profile',
+        'OSCN_structure'=>'profile',
+        'OSCN_administrateur'=>'profile',
+        'Enroleur'=>'profile',
+        'Ministre'=>'profile',
     ];
     $dashboard = [
         'Benevole'=>'dashboard',
         'Responsable' => 'structure.dashboard',
         'OSCN_structure'=>'structures.index',
-        'OSCN_administrateur'=>'dashboard_administrateur'
+        'OSCN_administrateur'=>'dashboard_administrateur',
+        'Enroleur'=>'enroleur.dashboard',
+        'Ministre'=>'ministre.dashboard',
+
+
     ];
     $slidebar=[
         'Benevole'=>'layout.partiels.slidebarbenevole',
         'Responsable'=>'layout.partiels.slidebarstructure',
         'OSCN_structure'=>'layout.partiels.slidebarcharge',
-        'OSCN_administrateur'=>'layout.partiels.slidebaradmin'
+        'OSCN_administrateur'=>'layout.partiels.slidebaradmin',
+        'Enroleur'=>'layout.partiels.slidebarenroleur',
+        'Ministre'=>'layout.partiels.slidebarministre',
     ];
     $user = Auth::user();
     $role = Auth::user()->role->nom;
@@ -46,6 +54,29 @@
         'structure.missions.terminee',
         'structure.missions.parametree',
     ];
+
+    $missionenroleur=[
+
+        'enroleur.missions.index',
+        'enroleur.missions.create',
+        'enroleur.missions.show',
+        'enroleur.missions.acceptée',
+        'enroleur.profile',
+        'enroleur.missions.refusée',
+        'enroleur.missions.terminee',
+        'enroleur.missions.parametree',
+
+
+
+
+    ];
+
+    $gestionenroleur=[
+     'enroleur.ajoutbenevevole',
+     'enroleur.show_benevoles',
+     'enroleur.liste_benevoles',
+
+];
     $missions = [
         'missions.disponibles',
         'missions.show_mission',
@@ -54,14 +85,27 @@
         'missions.terminees',
         'missions.refusees',
     ];
+
+
+    $missionsministre = [
+        'missions.disponibles',
+        'missions.show_mission',
+        'missions.postulees',
+        'missions.en_cours',
+        'missions.terminees',
+        'missions.refusees',
+    ];
+
 @endphp
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
+    <link href="{{ mix('css/app.css') }}" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
     <link href="https://fonts.gstatic.com" rel="preconnect">
     <link
         href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
@@ -74,9 +118,13 @@
     <link href="{{ asset('assets/vendor/quill/quill.bubble.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/remixicon/remixicon.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/simple-datatables/style.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/style_origin.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/wizard.css') }}" rel="stylesheet" id="bootstrap-css">
+
     <script src="{{asset('assets/js/jquery.js')}}"></script>
+
     <title>@yield('title1')</title>
+
 </head>
 
 @include('layout.partiels.header')
@@ -122,7 +170,7 @@
 <!-- Template Main JS File -->
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
-
+@livewireStyles
 <script>
     setTimeout(function() {
         $('#success-alert').fadeOut('slow');

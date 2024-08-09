@@ -33,7 +33,10 @@ class Mission extends Model
        'structure_note',
        'rapport_oscn',
         'rapport_chef_equipe',
-          'chef'
+          'chef',
+          'raison',
+          'specification_age'
+
 
     ];
     /**
@@ -48,8 +51,9 @@ class Mission extends Model
             'date_debut' => 'datetime',
             'date_fin' => 'datetime',
             'conditions' => 'array',
-            'types' => 'array',
-            'sexe' => 'array',
+
+            'specification_age' => 'array',
+
 
         ];
     }

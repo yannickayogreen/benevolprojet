@@ -9,6 +9,7 @@ use App\Models\Structure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use App\Notifications\message;
 
 
 class StructureController extends Controller
@@ -31,7 +32,7 @@ public function voir_rapport($id){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
-        $missions=null;
+        $missions = [];
         if($user->structure->missions!==null){
             $missions=$user->structure->missions->where('statut', 'EN ATTENTE')
             ->sortByDesc('id');
@@ -44,7 +45,7 @@ public function voir_rapport($id){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
-        $missions=null;
+        $missions = [];
         if ($user->structure && $user->structure->missions->isNotEmpty()) {
             $missions = $user->structure->missions()
                 ->where(function ($query) {
@@ -61,7 +62,7 @@ public function voir_rapport($id){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
-        $missions=null;
+        $missions = [];
         if($user->structure->missions!==null){
             $missions=$user->structure->missions->where('statut', 'REFUSEE')
             ->sortByDesc('id');
@@ -72,7 +73,7 @@ public function voir_rapport($id){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
-        $missions=null;
+        $missions = [];
         if($user->structure->missions!==null){
             $missions = $user->structure->missions()
             ->whereIn('statut', ['CLOTUREE', 'TERMINEE'])
@@ -90,7 +91,7 @@ public function voir_rapport($id){
         $page=['mission','index'];
         //$user=Auth::user();
         $user=Auth::user();
-        $missions=null;
+        $missions = [];
         if($user->structure->missions!==null){
             $missions=$user->structure->missions->where('statut', 'EN ATTENTE')
             ->sortByDesc('id');
@@ -189,6 +190,11 @@ public function voir_rapport($id){
         ->latest()
         ->take(5)
         ->get();
+
+
+
+
+
         return view('structure.Dashboard',compact('benevoles','missions','missionsaccepte','missionsrefusee','totalUsers','users','missionsrecent'));
     }
     public function create_mission(Request $request){
@@ -219,10 +225,10 @@ public function voir_rapport($id){
         $effectif=$request->input('effectif');
         $conditions=$request->input('options', []);
         $categories=$request->input('categories', []);
-        $types=$request->input('types', []);
+        $types=$request->input('types');
 
 
-        $sexe=$request->input('sexe', []);
+        $sexe=$request->input('sexe');
         $mission=Mission::create([
             'structure_id'=>$user->structure->id,
             'reference'=>[
@@ -243,6 +249,30 @@ public function voir_rapport($id){
             $categorie=Categorie::find($categorie);
             $categorie->missions()->attach($mission->id);
         }
+
+
+        $adminnotif=User::where('role_id',['1'])->get();
+        $charge_strtucture=User::where('role_id','2')->get();
+        foreach($adminnotif as $users){
+            $users->notify(new message(
+                $user->structure->nom." vient de proposer une mission.",
+                "bi bi-bank",
+                "text-primary",
+                "/liste_mission_en_attente"
+            ));
+        }
+            foreach($charge_strtucture as $users){
+                $users->notify(new message(
+                    $user->structure->nom." vient de proposer une mission.",
+                    "bi bi-bank",
+                    "text-primary",
+                    "/liste_mission_en_attente"
+
+                ));
+
+
+        }
+
         return redirect()->route('structure.missions.index')->with('success','Mission ajoutée avec succès');
     }
     public function show_mission(Mission $mission){
@@ -273,13 +303,31 @@ public function voir_rapport($id){
 
         $mission->statut='TERMINEE';
         $mission->rapport_structure=$path;
+
+
+
+
+
         $mission->save();
+
+        $charge_strtucture=User::where('role_id','2')->get();
+        foreach($charge_strtucture as $users){
+            $users->notify(new message(
+               "Veuillez clôturer la mission ".$mission->titre,
+                "bi bi-door-closed",
+                "text-danger",
+                "/liste_mission_terminer"
+            ));
+        }
+
          return redirect()->back()->with('success','Mission terminée');
     }
     public function choose_chief(Mission $mission, User $user){
         $mission->chef=1;
         $mission->save();
         $mission->users()->updateExistingPivot($user->id,['chef'=>true]);
+
+
         return redirect()->back()->with('success','Bénévole-chef choisi');
     }
     public function accept_user(Mission $mission, User $user){

@@ -39,7 +39,7 @@
                     <i class="bi bi-journal-richtext"></i>
                   </div>
                   <div class="ps-3">
-                    <h6>{{  $missions  }}</h6>
+                    <h6>{{  $mission  }}</h6>
                   </div>
                 </div>
               </div>
@@ -92,42 +92,33 @@
                 <table class="table table-borderless datatable">
                   <thead>
                     <tr>
-                      <th scope="col">#</th>
-                      <th scope="col">Titre</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">effectif</th>
-                      <th scope="col">Status</th>
+                        <th>#</th>
+                        <th>Nom de la structure</th>
+                        <th>Intitulé</th>
+                        <th>Lieu</th>
+                        <th>Période</th>
+                        <th>Action</th>
                     </tr>
                   </thead>
                   <tbody>
+                    @foreach ($missions as $mission)
                     <tr>
-                      <th scope="row"><a href="#">#1</a></th>
-                      <td>Brandon Jacob</td>
-                      <td><a href="#" class="text-primary">At praesentium minu</a></td>
-                      <td>64</td>
-                      <td>
-                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Inscrivez-vous</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <th scope="row"><a href="#">#2</a></th>
-                      <td>Bridie Kessler</td>
-                      <td><a href="#" class="text-primary">Blanditiis dolor omnis similique</a></td>
-                      <td>47</td>
-                      <td>
-                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Inscrivez-vous</span>
-                      </td>
-                    </tr>
+                        <td>{{ $loop->index + 1 }}</td>
+                        <td>{{ $mission->structure->nom }}</td>
+                        <td>{{ $mission->titre }}</td>
+                        <td>{{ $mission->lieu }}</td>
+                        <td>Du {{ $mission->date_debut->format('d-m-Y') }} au
+                            {{ $mission->date_fin->format('d-m-Y') }}</td>
 
-                    <tr>
-                      <th scope="row"><a href="#">#2644</a></th>
-                      <td>Raheem Lehner</td>
-                      <td><a href="#" class="text-primary">Sunt similique distinctio</a></td>
-                      <td>165</td>
-                      <td>
-                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Inscrivez-vous</span>
-                      </td>
+
+                                <td><a class="btn btn-primary m-1"
+                                    href="{{ route('missions.show_mission', $mission->id) }}" ><strong><i class="bi bi-info"></i></strong></a>
+
+
+
+                                </td>
                     </tr>
+                @endforeach
                   </tbody>
                 </table>
               </div>

@@ -220,7 +220,7 @@
                 </div>
                 <div class="row  mt-3">
                     <div class="col-md-6">
-                        <label for="email" class="form-label"><strong>Etes-vous ivoirien ? </strong></label>
+                        <label for="email" class="form-label"><strong>Avez-vous la nationalité ivoirienne  ? </strong></label>
 
                         <div class="row">
                             <div class="col">
@@ -240,25 +240,38 @@
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
+
+
                     <div class="col-md-6">
-                        <label for="email" class="form-label"><strong>avez-vous handicapé ? </strong> </label>
+                        <label for="handicap" class="form-label"><strong>Êtes-vous en situation de handicap ?</strong> <span class="error">(*)</span></label>
                         <div class="row">
                             <div class="col">
-                                <input class="form-check-input" type="radio" wire:model="handicap"
-                                    id="gridRadios3" value="Oui" checked>
+                                <input class="form-check-input" type="radio" wire:model="handicap" id="gridRadios3" value="Oui">
                                 <label class="form-check-label" for="gridRadios3">Oui</label>
                             </div>
                             <div class="col">
-                                <input class="form-check-input" type="radio" wire:model="handicap"
-                                    id="gridRadios4" value="Non">
+                                <input class="form-check-input" type="radio" wire:model="handicap" id="gridRadios4" value="Non">
                                 <label class="form-check-label" for="gridRadios4">Non</label>
-
                             </div>
-
                         </div>
                         @error('handicap')
                             <span class="error">{{ $message }}</span>
                         @enderror
+                    </div>
+
+                    <div x-data="{ handicap: @entangle('handicap') }">
+                        <div x-show="handicap === 'Oui'" id="parentFieldss">
+                            <br />
+                            <div class="col-md-6">
+                                <label for="type_handicap" class="form-label"><strong>Type de handicap </strong> <span class="error">(*)</span></label>
+                                <select wire:model="type_handicap" class="form-control">
+                                    <option value="">Choisir un type de handicap </option>
+                                    <option value="Handicap physique ou moteur">Handicap physique ou moteur </option>
+                                    <option value="Handicap sensoriel">Handicap sensoriel</option>
+                                    <option value="Handicap psychique ou mental">Handicap psychique ou mental </option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <br>
@@ -374,9 +387,9 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Date de naissance :</strong></td>
+                                    <td><strong> Age :</strong></td>
                                     <td>
-                                        {{ $date_naissance }}
+                                        {{ $age }}
                                     </td>
                                 </tr>
                                 <tr>

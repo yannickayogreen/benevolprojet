@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
+
+
     // Afficher la liste des acteurs
     public function index()
     {
@@ -32,16 +34,22 @@ class AdminController extends Controller
 
     public function ListeUser(){
 
-        $acteurs = User::whereIn('role_id', [1, 2, 3, 6])->get();
+        $acteurs = User::whereIn('role_id', [1, 2,6])->get();
         return view('OSCN.Acteurs.Liste_acteur', compact('acteurs'));
 
+    }
+    public function parametrer_enroler () {
+
+        $acteurs = User::whereIn('role_id', [3])->get();
+
+        return view('OSCN.Enroleurs.parametrer_enroler',compact('acteurs'));
     }
     // Formulaire de création d'un acteur
     public function create()
     {
         $roles = Role::whereIn('id', [1, 2, 3, 6])->get();;
-        $categories=Categorie::all();
-        return view('OSCN.Acteurs.Ajout_acteur',compact('roles','categories'));
+
+        return view('OSCN.Acteurs.Ajout_acteur',compact('roles'));
     }
 
     // Enregistrer un nouvel acteur
@@ -60,7 +68,7 @@ class AdminController extends Controller
 
         $user=User::create([
              'role_id'=>$request->post('role_id'),
-             'password'=>$request->post('password'),
+             'password'=>Hash::make($request->post('password')),
              'nom'=>$request->post('nom'),
              'prenoms'=>$request->post('prenoms'),
              'email'=>$request->post('email'),
@@ -68,9 +76,7 @@ class AdminController extends Controller
         ]
         );
 
-        foreach ($request->post('categories', []) as $categorie) {
-            $user->categories()->attach($categorie);
-        }
+
         return redirect('/Ajoute_acteurView')->with('success', 'Acteur ajouté avec succès');
 
     }
@@ -78,7 +84,8 @@ class AdminController extends Controller
     // Formulaire de modification d'un acteur
     public function edit($id)
     {
-        $roles = Role::all();
+        $roles = Role::whereIn('id', [1, 2, 3, 6])->get();;
+
         $acteur=User::where('id',$id)->first();
 
         return view('OSCN.Acteurs.Edit_acteur', compact('acteur','roles'));

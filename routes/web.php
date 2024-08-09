@@ -6,7 +6,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BenevoleController;
 use App\Http\Controllers\AdministrateurController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\EnroleurController;
 use App\Http\Controllers\ChargeStructurController;
+use App\Http\Controllers\MinistreController;
 use App\Models\User;
 
 
@@ -83,6 +85,8 @@ Route::post('/update_password', [BenevoleController::class, 'updatePassword'])->
 
 //Route::get('/dashboard_administrateur', [AdministrateurController::class, 'index']);
 
+Route::get('/parametrer_enroler', [AdminController::class,'parametrer_enroler'])->name('parametrer_enroler');
+
 Route::get('/dashboard_administrateur', [AdminController::class,'index'])->name('dashboard_administrateur');
 Route::get('/Liste_acteur', [AdminController::class,'ListeUser'])->name('liste_acteur');
 Route::get('/edit_acteurView/{id}', [AdminController::class,'edit'])->name('edit_acteurView');
@@ -120,9 +124,7 @@ Route::get('/ajout_enroler', function(){
     return view('OSCN.Enroleurs.add_enroleurs');
 });
 
-Route::get('/parametrer_enroler', function(){
-    return view('OSCN.Enroleurs.parametrer_enroler');
-});
+
 
 Route::get('/parametrer_structure_admin', [AdminController::class,'liste_structure_admin']);
 
@@ -178,7 +180,9 @@ Route::any('Supprimer_catégorie/{id}', [ChargeStructurController::class, 'delet
 Route::get('/import_benevole',[ChargeStructurController::class,'import_benevole']);
 Route::post('/importer_benevole',[ChargeStructurController::class,'importer_benevole']);
 
-Route::get('/update_statut_mission/{id}/{valeur}', [ChargeStructurController::class, 'updateStatus'])->name('missions.accepter');
+Route::any('/update_statut_mission/{id}/{valeur}', [ChargeStructurController::class, 'updateStatus'])->name('missions.accepter');
+Route::any('/update_repport/{id}', [ChargeStructurController::class, 'update_repport']);
+
 
 Route::get('/missions/disponibles', [BenevoleController::class, 'missions_dispo'])->name('missions.disponibles');
 Route::get('/missions/show/{id}', [BenevoleController::class, 'show_mission'])->name('missions.show_mission');
@@ -196,14 +200,58 @@ Route::post('/missions/pointage', [BenevoleController::class, 'store'])->name('m
 Route::post('/rapport_chef_equipe/{mission}', [BenevoleController::class, 'rapport_chef_equipe'])->name('rapport_chef_equipe');
 
 Route::get('/template_benevole', [BenevoleController::class, 'template_structure'])->name('template_benevole');
+Route::get('/generate-pdf/{id}', [BenevoleController::class, 'generatePdf']);
+Route::get('/mesattestations', [BenevoleController::class, 'mesattestations']);
+Route::get('/mesnotification', [BenevoleController::class, 'mesnotification']);
+
+Route::prefix('enroleur')->group(function () {
+    Route::get('/dashboard',[EnroleurController::class,'index'])->name('enroleur.dashboard');
+    Route::get('missions', [EnroleurController::class, 'index_missions'])->name('enroleur.missions.index');
+    Route::get('missions/acceptee', [EnroleurController::class, 'index_missions_acceptée'])->name('enroleur.missions.acceptée');
+    Route::get('missions/refusee', [EnroleurController::class, 'index_missions_refusée'])->name('enroleur.missions.refusée');
+    Route::get('missions/terminee', [EnroleurController::class, 'index_missions_terminee'])->name('enroleur.missions.terminee');
+    Route::get('missions/parametree', [EnroleurController::class, 'index_missions_parametree'])->name('enroleur.missions.parametree');
+    Route::get('missions/{mission}/edit', [EnroleurController::class, 'editer_mission'])->name('enroleur.missions.edit');
+    Route::any('missions/{mission}/update', [EnroleurController::class, 'update_mission'])->name('enroleur.missions.update');
+    Route::any('missions/create', [EnroleurController::class, 'create_mission'])->name('enroleur.missions.create');
+    Route::post('missions', [EnroleurController::class, 'create_mission'])->name('enroleur.missions.store');
+    Route::get('missions/{mission}', [EnroleurController::class, 'show_mission'])->name('enroleur.missions.show');
+    Route::put('missions/{mission}/launch', [EnroleurController::class, 'launch_mission'])->name('enroleur.missions.launch');
+    Route::post('missions/{mission}/stop', [EnroleurController::class, 'stop_mission'])->name('enroleur.missions.stop');
+    Route::get('missions/{mission}/user/{user}/chief', [EnroleurController::class, 'choose_chief'])->name('enroleur.missions.choose_chief');
+    Route::put('missions/{mission}/user/{user}/accept', [EnroleurController::class, 'accept_user'])->name('enroleur.missions.accept_user');
+    Route::put('missions/{mission}/user/{user}/refuse', [EnroleurController::class, 'refuse_user'])->name('enroleur.missions.refuse_user');
+    Route::get('missions/{mission}/user/{user}', [EnroleurController::class, 'show_user'])->name('enroleur.missions.show_user');
+    Route::get('template', [EnroleurController::class, 'template_structure'])->name('enroleur.template');
+    Route::get('/addbenevole', [EnroleurController::class, 'addbenevole'])->name('enroleur.ajoutbenevevole');
+    Route::get('/liste_benevoles', [EnroleurController::class, 'liste_benevoles'])->name('enroleur.liste_benevoles');
+    Route::get('/show_benevoles/{user}', [EnroleurController::class, 'show_benevoles'])->name('enroleur.show_benevoles');
+    Route::get('/edit_benevoles/{user}', [EnroleurController::class, 'edit_benevoles'])->name('enroleur.edit_benevoles');
+    Route::any('/update_benevole_enroleur/{id}', [EnroleurController::class, 'update_benevoles'])->name('enroleur.edit_benevole');
 
 
+});
+
+
+/**** MINISTRE  */
+
+
+Route::prefix('ministre')->group(function () {
+
+    Route::get('/dashboard',[MinistreController::class,'index'])->name('ministre.dashboard');
+    Route::get('missions', [MinistreController::class, 'index_missions'])->name('ministre.missions.index');
+    Route::get('statistique_mission', [MinistreController::class, 'statistiques_missions'])->name('ministre.statistique_mission');
+
+
+
+
+
+
+});
 
 $mesroutes=['mesattestations'];
 
-Route::get('/mesattestations', function(){
-    return view('benevole.mesattestations');
-});
+
 
 Route::get('/faq', function(){
     return view('benevole.faq');

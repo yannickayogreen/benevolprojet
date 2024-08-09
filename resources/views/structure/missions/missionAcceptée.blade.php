@@ -57,11 +57,11 @@
                                             <td>
                                                 <a class="btn btn-primary btn-sm"
                                                     href="{{ route('structure.missions.show', $mission->id) }}"><i
-                                                        class="bi bi-eye-fill"> Voir plus</i></a>
+                                                        class="bi bi-eye-fill"> </i></a>
                                                                 @if ($mission->statut == "EN COURS")
 
                                                                 <button type="button" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#reportModal-{{ $mission->id }}">
-                                                                    <i class="bi bi-file-earmark-text"> Terminer la mission </i>
+                                                                    <i class="bi bi-file-earmark-text">   </i>
                                                                 </button>
                                                                 <!-- Modal -->
 <div class="modal fade" id="reportModal-{{ $mission->id }}" tabindex="-1" aria-labelledby="reportModalLabel-{{ $mission->id }}" aria-hidden="true">

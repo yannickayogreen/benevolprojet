@@ -46,6 +46,8 @@ class User extends Authenticatable
         'CV',
         'region',
         'ville',
+        'type_inscription',
+
 
 
     ];
@@ -73,6 +75,7 @@ class User extends Authenticatable
             'handicap' => 'boolean',
             'scolarise' => 'boolean',
             'old_benevole' => 'boolean',
+
         ];
     }
     public function role(){
