@@ -18,6 +18,7 @@ class Mission extends Model
         'structure_id',
         'titre',
         'description',
+        'situation_pro',
         'statut',
         'rapport',
         'lieu',
@@ -32,10 +33,10 @@ class Mission extends Model
        'mission_note',
        'structure_note',
        'rapport_oscn',
-        'rapport_chef_equipe',
-          'chef',
-          'raison',
-          'specification_age'
+       'rapport_chef_equipe',
+       'chef',
+       'raison',
+       'specification_age'
 
 
     ];
@@ -51,6 +52,7 @@ class Mission extends Model
             'date_debut' => 'datetime',
             'date_fin' => 'datetime',
             'conditions' => 'array',
+            'situation_pro' => 'array',
 
             'specification_age' => 'array',
 

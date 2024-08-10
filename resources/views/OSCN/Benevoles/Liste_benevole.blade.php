@@ -18,9 +18,9 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Nom/Prénoms</th>
-                                    <th>Email</th>
-                                    <th>Contact</th>
-                                    <th>Rôle</th>
+                                    <th>Région</th>
+                                    <th>Ville</th>
+                                    <th>Role</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -29,10 +29,13 @@
                                     <tr>
                                         <td>{{ $acteur->id }}</td>
                                         <td>{{ $acteur->nom }} {{$acteur->prenoms}}</td>
-                                        <td>{{ $acteur->email }}</td>
-                                        <td>{{ $acteur->contact }}</td>
+                                        <td>{{ $acteur->region }}</td>
+                                        <td>{{ $acteur->ville }}</td>
                                         <td>{{ $acteur->role->nom }}</td> <!-- Assurez-vous que la relation est définie -->
                                         <td>
+                                            <a class="btn btn-primary btn-sm"
+                                            href="/viewdetailbenevole/{{ $acteur->id}}"><i
+                                                class="bi bi-eye-fill"> </i></a>
                                             <div class="btn-group mr-2" role="group" aria-label="First group">
                                                 <a href="/editer_benevole/{{ $acteur->id}}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
                                             </div>

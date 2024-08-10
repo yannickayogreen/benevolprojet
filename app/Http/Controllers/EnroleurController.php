@@ -196,6 +196,9 @@ class EnroleurController extends Controller
         $types = $request->input('types');
         $sexe = $request->input('sexe');
         $specification_age = $request->input('specification_age', []);
+        $situation_pro=$request->input('situation_pro', []);
+
+
 
         $mission = Mission::create([
             'structure_id' => $user->structure->id,
@@ -205,6 +208,7 @@ class EnroleurController extends Controller
             'lieu' => $lieu,
             'statut' => 'EN ATTENTE',
             'date_debut' => $date_debut,
+            'situation_pro'=>$situation_pro,
             'date_fin' => $date_fin,
             'effectif' => $effectif,
             'conditions' => $conditions,

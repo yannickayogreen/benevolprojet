@@ -29,6 +29,8 @@ return new class extends Migration
             $table->string('piece')->nullable();
             $table->string('num_piece')->nullable();
             $table->string('lieu_residence')->nullable();
+            $table->string('type_handicap')->nullable();
+            $table->string('photo')->default('profile_photos/profile.jpg');
             $table->string('handicap')->nullable();
             $table->string('scolarise')->nullable();
             $table->string('diplome')->nullable();

@@ -15,7 +15,7 @@ use App\Models\User;
 // Route::match(['get','post'],'/structure/login',[StructureController::class,'login'])->name('structure.login');
 // Route::match(['get','post'],'/structure/forgot_password',[StructureController::class,'forgot_password'])->name('structure.forgot_password');
 // Route::match(['get','post'],'/structure/reset_password/{token?}',[StructureController::class,'reset_password'])->name('structure.reset_password');
-
+Route::middleware(['Isconnect'])->group(function () {
 Route::get('/structure/dashboard',[StructureController::class,'index'])->name('structure.dashboard');
 Route::get('/structure/profile',[StructureController::class,'profile'])->name('structure.profile');
 Route::get('/structure/missions/acceptee',[StructureController::class,'index_missions_acceptée'])->name('structure.missions.acceptee');
@@ -42,32 +42,6 @@ Route::get('/structure/missions/index',[StructureController::class,'index_missio
 Route::get('/voir_rapport/{id}',[StructureController::class,'voir_rapport'])->name('voir_rapport');
 Route::get('/template_structure',[StructureController::class,'template_structure'])->name('template_structure');
 
-
-
-Route::get('/', function () {
-
-    return view('Auth.login');
-
-
-});
-
-
-Route::get('/create_compte',[AuthController::class,'create_compte']);
-Route::get('/create_structure',[AuthController::class,'create_structure']);
-Route::get('/BenevoleCocan',[AuthController::class,'Benevole_compte']);
-Route::post('/create_benevole',[AuthController::class,'create_benevole']);
-
-
-
-
-
-Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
-Route::any('/login',[AuthController::class,'login'])->name("login");
-Route::get('/logout',[AuthController::class,'logout'])->name("logout");
-Route::get('/forgot-password',[AuthController::class,'forgot_password'])->name('password.request');
-Route::post('/forgot-password',[AuthController::class,'forgot_password'])->name("password.email");
-Route::get('/reset-password/{token}',[AuthController::class,'reset_password'])->name('password.reset');
-Route::post('/reset-password',[AuthController::class,'reset_password'])->name('password.update');
 
 
 
@@ -106,17 +80,15 @@ Route::any('/detail_mission_vip/{id}', [AdminController::class,'detail_mission_v
 Route::get('/ajouter_mission_vip_view', [AdminController::class,'ajouter_mission_vip_view'])->name('ajouter_mission_vip_view');
 Route::post('/ajouter_mission_vip', [AdminController::class,'ajouter_mission_vip'])->name('ajouter_mission_vip');
 Route::get('/parametrer_mission_vip_view', [AdminController::class,'parametrer_mission_vip_view'])->name('parametrer_mission_vip_view');
-
 Route::post('/add_structrue_post', [AdminController::class,'add_structrue_post'])->name('add_structrue_post');
 Route::post('/valide_structure', [AdminController::class,'valide_structure'])->name('valide_structure');
 Route::get('/valide_attente', [AdminController::class,'valide_attente'])->name('valide_attente');
 Route::get('/detail_attente/{id}', [AdminController::class,'detail_attente'])->name('detail_attente');
 Route::get('/valide_structure/{id}/{valeur}', [AdminController::class,'valide_structure'])->name('valide_structure1');
-
 Route::get('/editer_mission_vip/{id}', [AdminController::class,'editer_mission_vip'])->name('editer_mission_vip');
 Route::post('/update_mission_vip/{id}', [AdminController::class,'update_mission_vip'])->name('update_mission_vip');
-
 Route::get('/voir_doc/{id}', [AdminController::class,'voir_doc'])->name('voir_doc');
+
 
 
 
@@ -124,6 +96,14 @@ Route::get('/ajout_enroler', function(){
     return view('OSCN.Enroleurs.add_enroleurs');
 });
 
+
+
+
+Route::get('/statistique_benevole', [AdminController::class,'statistique_benevole']);
+Route::get('/statistique_missions', [AdminController::class, 'statistique_missions']);
+Route::get('/statistique_region_admin_view', [AdminController::class, 'stat_regionview']);
+Route::post('/statistique_region_admin', [AdminController::class, 'stat_region']);
+Route::get('/viewdetailbenevole/{id}', [AdminController::class, 'viewdetailbenevole']);
 
 
 Route::get('/parametrer_structure_admin', [AdminController::class,'liste_structure_admin']);
@@ -241,15 +221,37 @@ Route::prefix('ministre')->group(function () {
     Route::get('/dashboard',[MinistreController::class,'index'])->name('ministre.dashboard');
     Route::get('missions', [MinistreController::class, 'index_missions'])->name('ministre.missions.index');
     Route::get('statistique_mission', [MinistreController::class, 'statistiques_missions'])->name('ministre.statistique_mission');
+    Route::get('/generale', [MinistreController::class, 'statistiques_generale'])->name('ministre.generale');
 
-
-
-
+    Route::get('/stat_regionview', [MinistreController::class, 'stat_regionview'])->name('ministre.stat_regionview');
+    Route::post('/stat_region', [MinistreController::class, 'stat_region'])->name('ministre.stat_region');
 
 
 });
 
+});
 $mesroutes=['mesattestations'];
+
+
+Route::get('/', function () {
+
+    return view('Auth.login');
+
+});
+
+
+Route::get('/create_compte',[AuthController::class,'create_compte']);
+Route::get('/create_structure',[AuthController::class,'create_structure']);
+Route::get('/BenevoleCocan',[AuthController::class,'Benevole_compte']);
+Route::post('/create_benevole',[AuthController::class,'create_benevole']);
+Route::post('/inscription',[AuthController::class,'inscription'])->name("inscription");
+Route::any('/login',[AuthController::class,'login'])->name("login");
+Route::get('/logout',[AuthController::class,'logout'])->name("logout");
+Route::get('/forgot-password',[AuthController::class,'forgot_password'])->name('password.request');
+Route::post('/forgot-password',[AuthController::class,'forgot_password'])->name("password.email");
+Route::get('/reset-password/{token}',[AuthController::class,'reset_password'])->name('password.reset');
+Route::post('/reset-password',[AuthController::class,'reset_password'])->name('password.update');
+
 
 
 
@@ -264,14 +266,7 @@ Route::get('/statistique_360', function(){
     return view('OSCN.Statistiques.statistique');
 });
 
-Route::get('/statistique_benevole', function(){
-    return view('OSCN.Statistiques.benevoles');
-});
 
-
-Route::get('/statistique_missions', function(){
-    return view('OSCN.Statistiques.mission');
-});
 
 
 Route::get('/statistique_structure', function(){

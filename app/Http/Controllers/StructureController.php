@@ -225,6 +225,9 @@ public function voir_rapport($id){
         $effectif=$request->input('effectif');
         $conditions=$request->input('options', []);
         $categories=$request->input('categories', []);
+        $situation_pro=$request->input('situation_pro', []);
+
+
         $types=$request->input('types');
 
 
@@ -237,6 +240,7 @@ public function voir_rapport($id){
             'titre'=>$titre,
             'description'=>$description,
             'lieu'=>$lieu,
+            'situation_pro'=>$situation_pro,
             'statut'=>'EN ATTENTE',
             'date_debut'=>$date_debut,
             'date_fin'=>$date_fin,

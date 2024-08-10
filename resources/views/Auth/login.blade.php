@@ -8,7 +8,7 @@
             <div id="carouselExample" class="carousel slide col-8 d-none d-md-flex" data-ride="carousel" data-interval="4000">
                 <div class="carousel-inner" style="height: 100vh;">
                     <div class="carousel-item active" style="
-                        background-image: url('{{ asset('assets/img/I1.jpg') }}');
+                        background-image: url('{{ asset('assets/img/login/img1.png') }}');
                         background-size: cover;
                         background-repeat: no-repeat;
                         background-position: center;
@@ -18,7 +18,7 @@
                     ">
                     </div>
                     <div class="carousel-item" style="
-                        background-image: url('{{ asset('assets/img/I2.jpg') }}');
+                        background-image: url('{{ asset('assets/img/login/img2.png') }}');
                         background-size: cover;
                         background-repeat: no-repeat;
                         background-position: center;
@@ -26,10 +26,50 @@
                         background-position-y: 100%;
                         height: 100vh;
                     ">
+
                     </div>
+
+                    <div class="carousel-item" style="
+                    background-image: url('{{ asset('assets/img/login/img4.jpg') }}');
+                    background-size: cover;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-position-x: 20%;
+                    background-position-y: 10%;
+                    height: 100vh;
+                ">
+
+                </div>
+
+
+                <div class="carousel-item" style="
+                background-image: url('{{ asset('assets/img/login/img5.jpg') }}');
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center;
+                background-position-x: 90%;
+                background-position-y: 100%;
+                height: 100vh;
+            ">
+
+            </div>
+
+            <div class="carousel-item" style="
+            background-image: url('{{ asset('assets/img/login/img6.jpg') }}');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-position-x: 90%;
+            background-position-y: 100%;
+            height: 100vh;
+        ">
+
+        </div>
 
                 </div>
             </div>
+
+
 
 
             <div class="col-md-4 d-flex align-items-center justify-content-center">

@@ -54,41 +54,10 @@
         </li>
 
 
-        <li class="nav-item">
-            <a class="nav-link collapsed" data-bs-target="#components-nav1" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-people-fill"></i><span>Gestion des bénévoles</span><i
-                    class="bi bi-chevron-down ms-auto"></i>
-            </a>
-            <ul id="components-nav1" class="nav-content collapse " data-bs-parent="#sidebar-nav">
-                <li>
-                    <a href="{{ route('structure.missions.index') }}">
-                        <i class="bi bi-circle"></i><span>Inscrits / Missions</span>
-                    </a>
-                </li>
-
-            </ul>
-        </li>
 
 
-        <li class="nav-item">
-            <a class="nav-link collapsed" data-bs-target="#components-nav2" data-bs-toggle="collapse" href="#">
-                <i class="bi bi-graph-up"></i><span>Les statistiques</span><i
-                    class="bi bi-chevron-down ms-auto"></i>
-            </a>
-            <ul id="components-nav2" class="nav-content collapse " data-bs-parent="#sidebar-nav">
-                <li>
-                    <a href="{{ route('structure.missions.index') }}">
-                        <i class="bi bi-circle"></i><span>Benevoles</span>
-                    </a>
-                    <a href="{{ route('structure.missions.index') }}">
-                        <i class="bi bi-circle"></i><span>Missions</span>
-                    </a>
-                </li>
 
 
-            </ul>
-
-        </li>
         <li class="nav-heading">Options</li>
 
         <li class="nav-item">
@@ -99,7 +68,7 @@
         </li><!-- End Profile Page Nav -->
 
         <li class="nav-item">
-          <a class="nav-link collapsed" href="faq.html">
+          <a class="nav-link collapsed" href="/faq">
             <i class="bi bi-question-circle"></i>
             <span>F.A.Q</span>
           </a>

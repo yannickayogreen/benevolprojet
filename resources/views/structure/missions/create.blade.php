@@ -136,8 +136,8 @@
                                         <select type="text" name="types" class="form-control"
                                             id="inputAddress" >
                                             <option value=""> Choisir un type </option>
-                                                <option value="Masculin">Handicapé(e)</option>
-                                                <option value="Féminin">Non-handicapé(e)</option>
+                                                <option value="Oui">Handicapé(e)</option>
+                                                <option value="Non">Non-handicapé(e)</option>
                                                 <option value="Mixte">Mixte</option>
                                               </select>
 
@@ -157,7 +157,7 @@
                                             id="inputAddress" >
                                             <option value=""> Choisir un sexe </option>
                                                 <option value="Masculin">Masculin</option>
-                                                <option value="Féminin">Féminin</option>
+                                                <option value="Feminin">Féminin</option>
                                                 <option value="Mixte">Mixte</option>
                                               </select>
 
@@ -253,13 +253,13 @@
                                             <select type="text" name="niveau_debut" class="form-control"
                                             id="inputAddress" >
                                             <option value=""> Choisir un niveau </option>
-                                                <option value="Cours preparatoire">Cours preparatoires</option>
-                                                <option value="Cours élémentaires">Cours élémentaires</option>
-                                                <option value="Cours moyens">Cours moyens</option>
-                                                <option value="Secondaire prémier cycle">Secondaire prémier cycle</option>
-                                                <option value="Secondaire sécond cycle">Secondaire sécond cycle</option>
-                                                <option value="Université et grande école">Université et grande école</option>
-                                            </select>
+                                            <option value="Cours preparatoire">Cours preparatoires (CP1 - CP2)</option>
+                                            <option value="Cours élémentaires">Cours élémentaires (CE1 - CE2)</option>
+                                            <option value="Cours moyens">Cours moyens (CM1-CM2)</option>
+                                            <option value="Secondaire prémier cycle">Secondaire prémier cycle (6ème - 3ème)</option>
+                                            <option value="Secondaire sécond cycle">Secondaire sécond cycle (2nde - Terminale)</option>
+                                            <option value="Université et grande école">Université et grande école (1ère année - Doctorat)</option>
+                                        </select>
                                         </div>
                                     </div>
                                     <div class="col">
@@ -281,7 +281,44 @@
                             </div>
                                 <br>
 
+                                <div class="row">
+                                    <label for="conditions"><strong>Situation professionnelle </strong></label>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition1" name="situation_pro[]" value="Eleve">
+                                            <label class="form-check-label" for="condition1">Elève</label>
+                                        </div>
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition2" name="situation_pro[]" value="Etudiant">
+                                            <label class="form-check-label" for="condition2">Etudiant</label>
+                                        </div>
 
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition3" name="situation_pro[]" value="Travailleur">
+                                            <label class="form-check-label" for="condition3">Travailleur</label>
+                                        </div>
+                                        @error('conditions')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <div class="form-check mt-2">
+                                            <input class="form-check-input @error('conditions') is-invalid @enderror"
+                                                type="checkbox" id="condition1" name="situation_pro[]" value="Sans emploi">
+                                            <label class="form-check-label" for="condition1">Sans emploi</label>
+                                        </div>
+
+                                        @error('conditions')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+
+                                </div>
+
+                                <br>
                                 <!-- Submit Button -->
                                 <div class="d-flex justify-content-center align-items-center mt-3 mb-3">
                                     <button type="submit" class="btn btn-primary w-75">Soumettre</button>

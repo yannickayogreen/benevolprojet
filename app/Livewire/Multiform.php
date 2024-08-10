@@ -148,6 +148,8 @@ class Multiform extends Component
             'lieu_residence' =>Region::find($this->region)->labelle.'/'.$this->ville,
             'handicap' => $this->handicap,
             'type_handicap' => $this->type_handicap,
+            'situation_pro' => $this->situation_pro,
+
             'email' => $this->email,
             'password' => bcrypt($this->password),
             'ville' => $this->ville,

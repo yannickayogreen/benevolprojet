@@ -35,6 +35,7 @@ class User extends Authenticatable
         'scolarise',
         'diplome',
         'situation_pro',
+        'type_handicap',
         'situation_acad',
         'langue',
         'disponibilite',
@@ -47,6 +48,7 @@ class User extends Authenticatable
         'region',
         'ville',
         'type_inscription',
+        'photo'
 
 
 
@@ -60,6 +62,17 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+
+    public function getProfilePhotoUrlAttribute()
+    {
+        if ($this->photo) {
+            return asset('storage/' . $this->photo);
+        }
+
+        // Return default image if no profile photo is set
+        return asset('img/profile-img.jpg');
+    }
 
     /**
      * Get the attributes that should be cast.

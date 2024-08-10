@@ -3,6 +3,8 @@
 @section('bigTitle', 'Statistiques')
 @section('title2', 'Statistiques-Bénévoles ')
 @section('content')
+
+
 <section class="section">
     <div class="row">
 <!---------------------------------------------- Bénévoles inscrits par mois----------------------------------------------------------->
@@ -19,13 +21,43 @@
             <canvas id="barChart" style="max-height: 400px;"></canvas>
             <script>
               document.addEventListener("DOMContentLoaded", () => {
+
+
+
+                var missionscloturee = @json($userparmois);
+                    var missionscloturee12 = missionscloturee[1];
+                    var missionscloturee1 = missionscloturee[2];
+                    var missionscloturee2 =missionscloturee[3];
+                    var missionscloturee3 = missionscloturee[4];
+                    var missionscloturee4 = missionscloturee[5];
+                    var missionscloturee5 = missionscloturee[6];
+                    var missionscloturee6 = missionscloturee[7];
+                    var missionscloturee7 = missionscloturee[8];
+                    var missionscloturee8 = missionscloturee[9];
+                    var missionscloturee9 = missionscloturee[10];
+                    var missionscloturee10 = missionscloturee[11];
+                    var missionscloturee11 = missionscloturee[12];
+
                 new Chart(document.querySelector('#barChart'), {
                   type: 'bar',
                   data: {
                     labels: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
                     datasets: [{
                       label: 'Par mois',
-                      data: [65, 59, 80, 81, 56, 55, 40, 65, 59, 80, 81, 56, 55, 40],
+                      data: [
+                        missionscloturee12,
+                          missionscloturee1,
+                          missionscloturee2,
+                          missionscloturee3,
+                          missionscloturee4,
+                          missionscloturee5,
+                          missionscloturee6,
+                          missionscloturee7,
+                          missionscloturee8,
+                          missionscloturee9,
+                          missionscloturee10,
+                          missionscloturee11,
+                      ],
                       backgroundColor: [
                         'rgba(255, 99, 132, 0.2)',
                         'rgba(255, 159, 64, 0.2)',
@@ -54,7 +86,7 @@
                         'rgb(54, 162, 235)',
                         'rgb(201, 203, 207)'
                       ],
-                      borderWidth: 1
+                      borderWidth: 2
                     }]
                   },
                   options: {
@@ -87,72 +119,7 @@
 <!---------------------------------------------- Bénévoles inscrits par statut----------------------------------------------------------->
 <!---------------------------------------------- Bénévoles inscrits par statut----------------------------------------------------------->
 
-      <div class="col-lg-12">
-        <div class="card">
-          <div class="card-body">
-            <h5 class="card-title">Vue des bénévoles selon leurs activités par mois</h5>
 
-            <!-- Column Chart -->
-            <div id="columnChart"></div>
-
-            <script>
-              document.addEventListener("DOMContentLoaded", () => {
-                new ApexCharts(document.querySelector("#columnChart"), {
-                  series: [{
-                    name: 'Jamais inscrit à une mission',
-                    data: [44, 55, 57, 56, 61, 58, 63, 60, 66, 57, 98, 21]
-                  }, {
-                    name: 'Déjà inscrit à une mission',
-                    data: [76, 85, 101, 98, 87, 105, 91, 114, 94, 78, 90, 56]
-                  }, {
-                    name: 'Retenus pour au moins 1 mission',
-                    data: [35, 41, 36, 26, 45, 48, 52, 53, 41, 23, 45, 78]
-                  }],
-                  chart: {
-                    type: 'bar',
-                    height: 350
-                  },
-                  plotOptions: {
-                    bar: {
-                      horizontal: false,
-                      columnWidth: '55%',
-                      endingShape: 'rounded'
-                    },
-                  },
-                  dataLabels: {
-                    enabled: false
-                  },
-                  stroke: {
-                    show: true,
-                    width: 2,
-                    colors: ['transparent']
-                  },
-                  xaxis: {
-                    categories: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
-                  },
-                  yaxis: {
-                    title: {
-                      text: ' (Bénévoles)'
-                    }
-                  },
-                  fill: {
-                    opacity: 1
-                  },
-                  tooltip: {
-                    y: {
-                      formatter: function(val) {
-                        return "" + val + " Bénévoles"
-                      }
-                    }
-                  }
-                }).render();
-              });
-            </script>
-            <!-- End Column Chart -->
-
-          </div>
-        </div>
-      </div>
 <!---------------------------------------------- Bénévoles inscrits par statut----------------------------------------------------------->
 <!---------------------------------------------- Bénévoles inscrits par statut----------------------------------------------------------->
 <!---------------------------------------------- Bénévoles inscrits par statut----------------------------------------------------------->
@@ -169,8 +136,14 @@
 
             <script>
               document.addEventListener("DOMContentLoaded", () => {
+
+
+            var hommeavechandicap = @json($hommeavechandicap);
+            var hommesanshand = @json($hommesanshandicap);
+            var femmeavechandicap = @json($femmeavechandicap);
+            var femmesanshandicap = @json($femmesanshandicap);
                 new ApexCharts(document.querySelector("#pieChart"), {
-                  series: [44, 55, 13, 22],
+                  series: [hommesanshand, femmesanshandicap, hommeavechandicap, femmeavechandicap],
                   chart: {
                     height: 400,
                     type: 'pie',
@@ -204,8 +177,16 @@
 
             <script>
               document.addEventListener("DOMContentLoaded", () => {
+
+        var eleve = @json($eleve);
+        var etudiant = @json($etudiant);
+        var travailleur = @json($travailleur);
+        var sansemploi = @json($sansemploi);
+
+        console.log(eleve, etudiant, travailleur, sansemploi);
+
                 new ApexCharts(document.querySelector("#donutChart"), {
-                  series: [44, 55, 13, 22],
+                  series: [eleve, etudiant, travailleur, sansemploi],
                   chart: {
                     height: 400,
                     type: 'donut',
@@ -235,13 +216,18 @@
   <div class="card-body">
     <h5 class="card-title">Vue des bénévoles par provenance</h5>
 
+
+
     <!-- Radial Bar Chart -->
     <div id="radialBarChart"></div>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        var total = @json($total);
+    var plateforme = @json($plateforme);
+    var enroleur = @json($enroleur);
         new ApexCharts(document.querySelector("#radialBarChart"), {
-          series: [44, 55, 67, 83],
+          series: [plateforme, enroleur],
           chart: {
             height: 500,
             type: 'radialBar',
@@ -263,13 +249,13 @@
                   label: 'Total des bénévoles',
                   formatter: function(w) {
                     // By default this function returns the average of all series. The below is just an example to show the use of custom formatter function
-                    return 249
+                    return total
                   }
                 }
               }
             }
           },
-          labels: ['Plateforme', 'Entités ministérielles', 'Enrôleurs', 'Autres'],
+          labels: ['Plateforme', 'Enrôleurs'],
         }).render();
       });
     </script>
@@ -289,6 +275,7 @@
 
     </div>
   </section>
+
 
 
 

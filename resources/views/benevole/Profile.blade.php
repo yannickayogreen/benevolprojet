@@ -11,7 +11,7 @@
             <div class="card">
                 <div class="card-body profile-card pt-4 d-flex flex-column align-items-center">
 
-                    <img src="assets/img/profile-img.jpg" alt="Profile" class="rounded-circle">
+                    <img src="{{ asset('storage/' . Auth::user()->photo) }}"  alt="Profile" class="rounded-circle">
                     <h2>{{ $user->nom }} {{ $user->prenoms }}</h2>
                 </div>
             </div>
@@ -72,6 +72,9 @@
                                 <div class="col-lg-9 col-md-8">{{ $user->contact }}</div>
                             </div>
 
+                            @if (Auth::user()->role_id==4)
+
+
                             <div class="row">
                                 <div class="col-lg-3 col-md-4 label">Categorie de compétences</div>
                                 <div class="col-lg-9 col-md-8">
@@ -86,10 +89,10 @@
 
                                 </div>
                             </div>
-
+                            @endif
                             <div class="row">
                                 <div class="col-lg-3 col-md-4 label">Lieu de residence </div>
-                                <div class="col-lg-9 col-md-8">{{ $user->lieu_residence }}</div>
+                                <div class="col-lg-9 col-md-8">{{ $user->region }} / {{ $user->ville }}</div>
                             </div>
 
                             <div class="row">
@@ -101,10 +104,18 @@
 
                         <div class="tab-pane fade profile-edit pt-3" id="profile-edit">
                             <!-- Profile Edit Form -->
-                            <form method="POST" action="/update_profile_benevole">
+                            <form method="POST" action="/update_profile_benevole"  enctype="multipart/form-data">
                                 @csrf
 
 
+
+                                <div class="row mb-3">
+                                    <label for="fullName" class="col-md-4 col-lg-3 col-form-label"> Photo de profil </label>
+                                    <div class="col-md-8 col-lg-9">
+                                        <input name="photo" type="file" class="form-control" id="Nom"
+                                           >
+                                    </div>
+                                </div>
                                 <div class="row mb-3">
                                     <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Nom</label>
                                     <div class="col-md-8 col-lg-9">
@@ -149,7 +160,7 @@
                                     </div>
                                 </div>
 
-
+                                @if (Auth::user()->role_id==4)
                                 <div class="row mb-3">
                                     <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Sexe</label>
                                     <div class="col-md-8 col-lg-9">
@@ -339,6 +350,7 @@
                                             </select>
                                         </div>
                                     </div>
+                                    @endif
 
                                     <div class="text-center">
                                         <button type="submit" class="btn btn-primary">Sauvegarder</button>
@@ -364,7 +376,7 @@
                               <div class="row mb-3">
                                 <label for="nouveau_password" class="col-md-4 col-lg-3 col-form-label">Nouveau mot de passe</label>
                                 <div class="col-md-8 col-lg-9">
-                                  <input name="nouveau_password" type="password" class="form-control" id="nouveau_password">
+                                  <input name="password" type="password" class="form-control" id="nouveau_password">
                                 </div>
                               </div>
 

@@ -177,19 +177,28 @@ public function pointage_show($mission){
             'prenoms' => 'string|max:255',
             'contact' => 'string|max:255',
             'email' => 'string|email|max:255',
-            'lieu_naissance' => 'string|max:255',
-            'sexe' => 'string|in:Masculin,Feminin',
-            'nationnalite' => 'string|in:Oui,Non',
-            'scolarise' => 'string|in:Oui,Non',
-            'handicap' => 'string|in:Oui,Non',
-            'piece' => 'string|in:CNI,Attestation d’identité,Extrait de Naissance,Passport',
-            'num_piece' => 'string|max:255',
-            'lieu_residence' => 'string|max:255',
-            'situation_pro' => 'string|in:Travailleur,Etudiant,Elève',
+
+            'photo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+
 
         ]);
         /** @var \App\Models\User $user **/
         $user = Auth::user();
+
+        if ($request->hasFile('photo')) {
+            // Delete old profile photo if exists
+            if ($user->photo) {
+                Storage::delete($user->photo);
+            }
+
+            // Store the new profile photo
+            $path = $request->file('photo')->store('profile_photos', 'public');
+
+            // Update user's profile photo path in the database
+            $user->photo = $path;
+            $user->save();
+        }
+
         $user->nom = $request->post('nom');
         $user->prenoms = $request->post('prenoms');
         $user->contact = $request->post('contact');
@@ -333,20 +342,20 @@ foreach(Mission::where('statut','ACCEPTEE')->orderBy('id','desc')->get() as $mis
     {
         // Validation des champs
         $request->validate([
-            'current_password' => 'required',
+            'ancien_password' => 'required',
             'password' => 'required|min:6|confirmed',
         ]);
 
         // Vérification du mot de passe actuel
-        if (!Hash::check($request->post('current_password'), Auth::user()->password)) {
-            return redirect()->back()->withError(" l'ancien mot de passe est incorrect");
+        if (!Hash::check($request->post('ancien_password'), Auth::user()->password)) {
+            return redirect()->back()->with("errors"," l'ancien mot de passe est incorrect");
 
         }
 
         // Mise à jour du mot de passe
         /** @var \App\Models\User $user **/
         $user=Auth::user();
-        $user->update(['password' => Hash::make($request->newPassword)]);
+        $user->update(['password' => Hash::make($request->password)]);
 
         return redirect()->back()->with('success', 'Votre mot de passe a été mis à jour avec succès.');
 

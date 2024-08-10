@@ -25,9 +25,10 @@ return new class extends Migration
             $table->timestamp('date_fin')->nullable();
             $table->integer('effectif')->nullable();
             $table->json('conditions')->nullable();
+            $table->json('specification_age')->nullable();
             $table->string('types')->nullable();
             $table->string('sexe')->nullable();
-            $table->json('specification_age')->nullable();
+            $table->json('situation_pro')->nullable();
             $table->string('rapport_structure')->nullable();
             $table->string('mission_note')->nullable();
             $table->string('structure_note')->nullable();

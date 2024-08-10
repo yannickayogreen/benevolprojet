@@ -23,13 +23,13 @@
             </a>
             <ul id="components-nav1" class="nav-content collapse  {{in_array($route,$gestionenroleur) ? 'show' : ''}}  " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="{{ route('enroleur.ajoutbenevevole') }}"  class="{{$route=='enroleur.ajoutbenevevole' ? 'active' : ''}}">
-                        <i class="bi bi-circle"></i><span>Ajouter un bénévole</span>
+                    <a href="{{ route('ministre.stat_regionview') }}"  class="{{$route=='enroleur.ajoutbenevevole' ? 'active' : ''}}">
+                        <i class="bi bi-circle"></i><span>Par région</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('enroleur.liste_benevoles') }}" class="{{$route=='enroleur.liste_benevoles' ? 'active' : ''}}">
-                      <i class="bi bi-layout-text-window-reverse"></i><span>Liste des bénévoles</span>
+                    <a href="{{ route('ministre.generale') }}" class="{{$route=='enroleur.liste_benevoles' ? 'active' : ''}}">
+                      <i class="bi bi-layout-text-window-reverse"></i><span>En générale</span>
                     </a>
                   </li>
 

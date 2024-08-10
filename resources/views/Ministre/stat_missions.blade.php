@@ -27,25 +27,208 @@
 
             <script>
               document.addEventListener("DOMContentLoaded", () => {
+
+                var missions = @json($missionsproposé);
+                 var missionsproposé12 = missions[1];
+                    var missionsproposé1 = missions[2];
+                    var missionsproposé2 =missions[3];
+                    var missionsproposé3 = missions[4];
+                    var missionsproposé4 = missions[5];
+                    var missionsproposé5 = missions[6];
+                    var missionsproposé6 = missions[7];
+                    var missionsproposé7 = missions[8];
+                    var missionsproposé8 = missions[9];
+                    var missionsproposé9 = missions[10];
+                    var missionsproposé10 = missions[11];
+                    var missionsproposé11 = missions[12];
+
+
+
+
+                    var missionsvalide = @json($missionsvalidée);
+                 var missionsvalide12 = missionsvalide[1];
+                    var missionsvalide1 = missionsvalide[2];
+                    var missionsvalide2 =missionsvalide[3];
+                    var missionsvalide3 = missionsvalide[4];
+                    var missionsvalide4 = missionsvalide[5];
+                    var missionsvalide5 = missionsvalide[6];
+                    var missionsvalide6 = missionsvalide[7];
+                    var missionsvalide7 = missionsvalide[8];
+                    var missionsvalide8 = missionsvalide[9];
+                    var missionsvalide9 = missionsvalide[10];
+                    var missionsvalide10 = missionsvalide[11];
+                    var missionsvalide11 = missionsvalide[12];
+
+
+                    var missionsencours = @json($missionsencours);
+                 var missionsencours12 = missionsencours[1];
+                    var missionsencours1 = missionsencours[2];
+                    var missionsencours2 =missionsencours[3];
+                    var missionsencours3 = missionsencours[4];
+                    var missionsencours4 = missionsencours[5];
+                    var missionsencours5 = missionsencours[6];
+                    var missionsencours6 = missionsencours[7];
+                    var missionsencours7 = missionsencours[8];
+                    var missionsencours8 = missionsencours[9];
+                    var missionsencours9 = missionsencours[10];
+                    var missionsencours10 = missionsencours[11];
+                    var missionsencours11 = missionsencours[12];
+
+
+
+                    var missionsrefuse = @json($missionsrefuse);
+                 var missionsrefuse12 = missionsrefuse[1];
+                    var missionsrefuse1 = missionsrefuse[2];
+                    var missionsrefuse2 =missionsrefuse[3];
+                    var missionsrefuse3 = missionsrefuse[4];
+                    var missionsrefuse4 = missionsrefuse[5];
+                    var missionsrefuse5 = missionsrefuse[6];
+                    var missionsrefuse6 = missionsrefuse[7];
+                    var missionsrefuse7 = missionsrefuse[8];
+                    var missionsrefuse8 = missionsrefuse[9];
+                    var missionsrefuse9 = missionsrefuse[10];
+                    var missionsrefuse10 = missionsrefuse[11];
+                    var missionsrefuse11 = missionsrefuse[12];
+
+
+                    var missionsterminée = @json($missionsterminée);
+                    var missionsterminée12 = missionsterminée[1];
+                    var missionsterminée1 = missionsterminée[2];
+                    var missionsterminée2 =missionsterminée[3];
+                    var missionsterminée3 = missionsterminée[4];
+                    var missionsterminée4 = missionsterminée[5];
+                    var missionsterminée5 = missionsterminée[6];
+                    var missionsterminée6 = missionsterminée[7];
+                    var missionsterminée7 = missionsterminée[8];
+                    var missionsterminée8 = missionsterminée[9];
+                    var missionsterminée9 = missionsterminée[10];
+                    var missionsterminée10 = missionsterminée[11];
+                    var missionsterminée11 = missionsterminée[12];
+
+
+                    var missionscloturee = @json($missionscloturee);
+
+                    var missionscloturee12 = missionscloturee[1];
+                    var missionscloturee1 = missionscloturee[2];
+                    var missionscloturee2 =missionscloturee[3];
+                    var missionscloturee3 = missionscloturee[4];
+                    var missionscloturee4 = missionscloturee[5];
+                    var missionscloturee5 = missionscloturee[6];
+                    var missionscloturee6 = missionscloturee[7];
+                    var missionscloturee7 = missionscloturee[8];
+                    var missionscloturee8 = missionscloturee[9];
+                    var missionscloturee9 = missionscloturee[10];
+                    var missionscloturee10 = missionscloturee[11];
+                    var missionscloturee11 = missionscloturee[12];
+
+
+
+
+
                 new ApexCharts(document.querySelector("#columnChart"), {
+
                   series: [{
                     name: 'Proposées',
-                    data: [44, 55, 57, 56, 61, 58, 63, 60, 66, 57, 98, 21]
+                    data: [
+                            missionsproposé12,
+                            missionsproposé1,
+                            missionsproposé2,
+                            missionsproposé3,
+                            missionsproposé4,
+                            missionsproposé5,
+                            missionsproposé6,
+                            missionsproposé7,
+                            missionsproposé8,
+                            missionsproposé9,
+                            missionsproposé10,
+                            missionsproposé11,
+                        ],
                   }, {
                     name: 'Validées',
-                    data: [76, 85, 101, 98, 87, 105, 91, 114, 94, 78, 90, 56]
+                    data: [
+                        missionsvalide12,
+                            missionsvalide1,
+                            missionsvalide2,
+                            missionsvalide3,
+                            missionsvalide4,
+                            missionsvalide5,
+                            missionsvalide6,
+                            missionsvalide7,
+                            missionsvalide8,
+                            missionsvalide9,
+                            missionsvalide10,
+                            missionsvalide11,
+                    ]
                   }, {
                     name: 'Rejetées',
-                    data: [76, 85, 101, 98, 87, 105, 91, 114, 94, 78, 90, 56]
+                    data: [
+
+                    missionsrefuse12,
+                          missionsrefuse1,
+                          missionsrefuse2,
+                          missionsrefuse3,
+                          missionsrefuse4,
+                          missionsrefuse5,
+                          missionsrefuse6,
+                          missionsrefuse7,
+                          missionsrefuse8,
+                          missionsrefuse9,
+                          missionsrefuse10,
+                          missionsrefuse11,
+
+                    ]
                   }, {
                     name: 'En exécution',
-                    data: [76, 85, 101, 98, 87, 105, 91, 114, 94, 78, 90, 56]
+                    data: [
+
+                          missionsencours12,
+                          missionsencours1,
+                          missionsencours2,
+                          missionsencours3,
+                          missionsencours4,
+                          missionsencours5,
+                          missionsencours6,
+                          missionsencours7,
+                          missionsencours8,
+                          missionsencours9,
+                          missionsencours10,
+                          missionsencours11,
+                    ]
                   }, {
                     name: 'Terminées',
-                    data: [76, 85, 101, 98, 87, 105, 91, 114, 94, 78, 90, 56]
+                    data: [
+
+                         missionsterminée12,
+                          missionsterminée1,
+                          missionsterminée2,
+                          missionsterminée3,
+                          missionsterminée4,
+                          missionsterminée5,
+                          missionsterminée6,
+                          missionsterminée7,
+                          missionsterminée8,
+                          missionsterminée9,
+                          missionsterminée10,
+                          missionsterminée11,
+
+                    ]
                   }, {
                     name: 'Clôturées',
-                    data: [35, 41, 36, 26, 45, 48, 52, 53, 41, 23, 45, 78]
+                    data: [
+
+                         missionscloturee12,
+                          missionscloturee1,
+                          missionscloturee2,
+                          missionscloturee3,
+                          missionscloturee4,
+                          missionscloturee5,
+                          missionscloturee6,
+                          missionscloturee7,
+                          missionscloturee8,
+                          missionscloturee9,
+                          missionscloturee10,
+                          missionscloturee11,
+                    ]
                   }],
                   chart: {
                     type: 'bar',
@@ -111,6 +294,10 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+
+        var handicap = @json($handicap);
+        var nonhandicap = @json($nonhandicap);
+
         echarts.init(document.querySelector("#pieChart")).setOption({
           title: {
             text: 'Indicateurs',
@@ -129,11 +316,11 @@
             type: 'pie',
             radius: '50%',
             data: [{
-                value: 1048,
+                value: handicap,
                 name: 'Avec un handicap'
               },
               {
-                value: 735,
+                value: nonhandicap,
                 name: 'Sans un handicap'
               }
             ],
@@ -165,9 +352,17 @@
     <div id="barChart"></div>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+
+
+
+        var eleve = @json($eleve);
+        var etudiant = @json($etudiant);
+        var travailleur = @json($travailleur);
+        var sansemploi = @json($sansemploi);
+
         new ApexCharts(document.querySelector("#barChart"), {
           series: [{
-            data: [690, 1100, 1200, 1380]
+            data: [eleve, etudiant, travailleur, sansemploi]
           }],
           chart: {
             type: 'bar',
@@ -206,8 +401,13 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+
+        var masculin = @json($masculin);
+        var feminin = @json($feminin);
+        var mixte = @json($mixte);
+
         new ApexCharts(document.querySelector("#donutChart"), {
-          series: [44, 55, 43],
+          series: [mixte, masculin, feminin],
           chart: {
             height: 500,
             type: 'donut',

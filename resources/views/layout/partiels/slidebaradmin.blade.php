@@ -139,20 +139,15 @@
         </li>
 
         <!-- End Components Nav -->
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="#">
-                <i class="bi bi-journal-text"></i>
-                <span>Initier envoie des attestations</span>
-            </a>
-        </li>
+
         <li class="nav-item">
             <a class="nav-link collapsed" data-bs-target="#charts-nav" data-bs-toggle="collapse" href="#">
                 <i class="bi bi-bar-chart"></i><span>Statistiques</span><i class="bi bi-chevron-down ms-auto"></i>
             </a>
             <ul id="charts-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="/statistique_360">
-                        <i class="bi bi-clipboard-data"></i><span>Statistiques 360°</span>
+                    <a href="/statistique_region_admin_view">
+                        <i class="bi bi-clipboard-data"></i><span>Statistiques Bénévoles par region</span>
                     </a>
                 </li>
                 <li>
@@ -165,11 +160,7 @@
                         <i class="bi bi-clipboard-data"></i><span>Missions</span>
                     </a>
                 </li>
-                <li>
-                    <a href="/statistique_structure">
-                        <i class="bi bi-clipboard-data"></i><span>Structures d'accueil</span>
-                    </a>
-                </li>
+
             </ul>
         </li><!-- End Charts Nav -->
 

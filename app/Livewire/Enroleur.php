@@ -139,6 +139,8 @@ class Enroleur extends Component
             'prenoms' => $this->prenoms,
             'age' => $this->age,
             'lieu_naissance' => $this->lieu_naissance,
+            'situation_pro' => $this->situation_pro,
+
             'sexe' => $this->sexe,
             'nationnalite' => $this->nationnalite,
             'contact' => $this->contact,

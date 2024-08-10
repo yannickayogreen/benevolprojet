@@ -269,6 +269,7 @@
                                     <option value="Handicap physique ou moteur">Handicap physique ou moteur </option>
                                     <option value="Handicap sensoriel">Handicap sensoriel</option>
                                     <option value="Handicap psychique ou mental">Handicap psychique ou mental </option>
+
                                 </select>
                             </div>
                         </div>
@@ -293,6 +294,18 @@
                         </div>
                         @endforeach
 
+
+
+                        <div class="col-md-12">
+                            <label for="type_handicap" class="form-label"><strong>Situation professionnelle </strong> <span class="error">(*)</span></label>
+                            <select wire:model="situation_pro" class="form-control">
+                                <option value="">Choisir une situation proféssionnelle </option>
+                                <option value="Elève">Elève </option>
+                                <option value="Etudiant">Etudiant</option>
+                                <option value="Travailleur">Travailleur </option>
+                                <option value="Sans emploi"> Sans emploi </option>
+                            </select>
+                        </div>
 
                     </div>
                 </div>
