@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use App\Notifications\message;
+use App\Events\NotificationEvent;
 
 
 class StructureController extends Controller
@@ -257,6 +258,7 @@ public function voir_rapport($id){
 
         $adminnotif=User::where('role_id',['1'])->get();
         $charge_strtucture=User::where('role_id','2')->get();
+
         foreach($adminnotif as $users){
             $users->notify(new message(
                 $user->structure->nom." vient de proposer une mission.",
@@ -275,6 +277,7 @@ public function voir_rapport($id){
                 ));
 
 
+
         }
 
         return redirect()->route('structure.missions.index')->with('success','Mission ajoutée avec succès');
@@ -282,6 +285,11 @@ public function voir_rapport($id){
     public function show_mission(Mission $mission){
 
         $page=['mission','show'];
+
+
+
+
+
 
 
         return view('structure.missions.show',['mission'=>$mission,'page'=>$page]);

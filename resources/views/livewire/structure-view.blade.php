@@ -44,17 +44,17 @@
             <div class="step" id="step1">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="nom" class="form-label"><strong> Nom </strong> </label>
+                        <label for="nom" class="form-label"><strong> Nom (s)</strong> <span> *</span> </label>
                         <input type="text" wire:model="nomstructure" class="form-control" id="nom"
-                            placeholder="Entrer le nom de la structure">
+                            placeholder="Saisissez le nom de la structure">
                         @error('nomstructure')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="prenoms" class="form-label"><strong>Contact  </strong> </label>
+                        <label for="prenoms" class="form-label"><strong>Contact  </strong> <span> *</span> </label>
                         <input type="number" wire:model="contactstructure" class="form-control" id="prenoms"
-                            placeholder="Entrer le contact de la structure">
+                            placeholder="Saisissez le contact de la structure">
                         @error('contactstructure')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -63,17 +63,17 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="date_naissance" class="form-label"><strong>Lien du site</strong> </label>
+                        <label for="date_naissance" class="form-label"><strong>Lien du site</strong>  </label>
                         <input type="text" wire:model="lien" class="form-control" id="contact"
-                            placeholder="Entrer le lien du site">
+                            placeholder="Saisissez le lien du site">
                         @error('lien')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="domaine" class="form-label"> <strong>Domaine de travail </strong></label>
+                        <label for="domaine" class="form-label"> <strong>Domaine de travail </strong> <span> *</span></label>
                         <input type="text" wire:model="domaine" class="form-control" id="lieu_naissance"
-                            placeholder="Entrer le nom d' un domaine">
+                            placeholder="Saisissez le nom d' un domaine">
                         @error('domaine')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -84,9 +84,9 @@
 
 
                         <div class="col-md-6">
-                            <label for="constitution_officiel" class="form-label"><strong>Document de constitution officiel de l'organisation </strong></label>
+                            <label for="constitution_officiel" class="form-label"><strong>Document de constitution officiel de l'organisation </strong> <span> *</span></label>
                             <input type="file" wire:model="constitution_officiel" class="form-control" id="contact"
-                                placeholder="Entrer votre contact">
+                                placeholder="Saisissez votre contact">
                             @error('constitution_officiel')
                                 <span class="error">{{ $message }}</span>
                             @enderror
@@ -107,17 +107,17 @@
 
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="nom" class="form-label"><strong> Nom</strong> </label>
+                        <label for="nom" class="form-label"><strong> Nom(s)</strong> <span> *</span> </label>
                         <input type="text" wire:model="nom" class="form-control" id="nom"
-                            placeholder="Entrer votre nom">
+                            placeholder="Saisissez votre nom">
                         @error('nom')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="prenoms" class="form-label"><strong>Prénom </strong> </label>
+                        <label for="prenoms" class="form-label"><strong>Prénom(s) </strong> <span> *</span> </label>
                         <input type="text" wire:model="prenoms" class="form-control" id="prenoms"
-                            placeholder="Entrer votre prénom">
+                            placeholder="Saisissez votre prénom">
                         @error('prenoms')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -126,19 +126,19 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="age" class="form-label"><strong>L'age</strong> </label>
+                        <label for="age" class="form-label"><strong>L'age</strong> <span> *</span></label>
                         <select type="text" wire:model="age" class="form-control"
                         id="inputAddress" required>
-                        <option value=""> Choisir un age </option>
+                        <option value=""> Choisissez un age </option>
                         @for($i=14 ;$i<80 ;$i++)
                             <option value="{{ $i }}">{{ $i }} ans</option>
                         @endfor
                     </select>
                 </div>
                     <div class="col-md-6">
-                        <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
+                        <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong> <span> *</span></label>
                         <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance"
-                            placeholder="Entrer votre lieu de naissance">
+                            placeholder="Saisissez votre lieu de naissance">
                         @error('lieu_naissance')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -148,15 +148,15 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="contact" class="form-label"><strong>Contact </strong></label>
+                        <label for="contact" class="form-label"><strong>Contact </strong> <span> *</span></label>
                         <input type="text" wire:model="contact" class="form-control" id="contact"
-                            placeholder="Entrer votre contact">
+                            placeholder="Saisissez votre contact">
                         @error('contact')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="sexe" class="form-label"> <strong>Sexe </strong></label>
+                        <label for="sexe" class="form-label"> <strong>Sexe </strong> <span> *</span></label>
                         <div class="row">
                             <div class="col">
                                 <input class="form-check-input" wire:model="sexe" type="radio" id="gridRadios1"
@@ -181,9 +181,9 @@
                     <br>
                     <div class="row  mt-3">
                         <div class="col-md-12">
-                            <label for="password" class="form-label"><strong>Entrer votre l'email </strong></label>
+                            <label for="password" class="form-label"><strong>Saisissez votre l'email </strong> <span> *</span></label>
                             <input type="email" wire:model="email" class="form-control" id="password"
-                                placeholder="Entrer votre mot de passe">
+                                placeholder="Saisissez votre mot de passe">
                             @error('email')
                                 <span class="error">{{ $message }}</span>
                             @enderror
@@ -192,15 +192,15 @@
 
                     <div class="row  mt-3">
                         <div class="col-md-6">
-                            <label for="password" class="form-label"><strong>Mot de passe </strong></label>
+                            <label for="password" class="form-label"><strong>Mot de passe </strong> <span> *</span></label>
                             <input type="password" wire:model="password" class="form-control" id="password"
-                                placeholder="Entrer votre mot de passe">
+                                placeholder="Saisissez votre mot de passe">
                             @error('password')
                                 <span class="error">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="col-md-6">
-                            <label for="password_confirmation" class="form-label"><strong>Confirmer mot de passe</strong>
+                            <label for="password_confirmation" class="form-label"><strong>Confirmer mot de passe</strong><span> *</span>
                             </label>
                             <input type="password" wire:model="password_confirmation" class="form-control"
                                 id="password_confirmation" placeholder="Confirmer votre mot de passe">

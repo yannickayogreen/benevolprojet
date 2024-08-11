@@ -11,10 +11,17 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\UsersExport;
 
 class AdminController extends Controller
 {
 
+
+    public function export()
+    {
+        return Excel::download(new UsersExport, 'users.xlsx');
+    }
 
     // Afficher la liste des acteurs
     public function index()

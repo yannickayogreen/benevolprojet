@@ -28,6 +28,8 @@
   <link href="{{asset('assets/vendor/quill/quill.bubble.css')}}" rel="stylesheet">
   <link href="{{asset('assets/vendor/remixicon/remixicon.css')}}" rel="stylesheet">
   <link href="{{asset('assets/vendor/simple-datatables/style.css')}}" rel="stylesheet">
+  <script src="{{asset('assets/js/jquery.js')}}"></script>
+
   @livewireStyles
   <link href="{{ asset('assets/css/wizard.css') }}" rel="stylesheet" id="bootstrap-css">
 </head>

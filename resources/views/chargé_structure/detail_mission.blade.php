@@ -167,6 +167,40 @@
                                 @endif
 
 
+                                @if($mission->statut=="TERMINEE")
+
+                                <tr>
+                                    <td><strong>Nombre de postulant </strong></td>
+                                    <td>{{ $nombrepostulant }} / {{ $mission->effectif }} </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Nombre de bénévoles retenus </strong></td>
+                                    <td>{{ $acceptedUserCount }} /{{ $mission->effectif }}</td>
+
+                                </tr>
+
+
+                                <tr>
+                                    <td><strong>Nombre de bénévoles rejetés </strong></td>
+                                    <td>{{$refuseUserCount }} /{{ $mission->effectif }}</td>
+
+                                </tr>
+
+
+                                <tr>
+                                    <td><strong>Nombre de bénévoles présents </strong></td>
+                                    <td>{{ $totalUsersPresent }} /{{ $mission->effectif }}</td>
+
+                                </tr>
+
+
+
+
+
+                                @endif
+
 
                             </tbody>
                         </table>

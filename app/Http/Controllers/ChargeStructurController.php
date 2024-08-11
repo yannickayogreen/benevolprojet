@@ -37,12 +37,15 @@ class ChargeStructurController extends Controller
         ->take(5)
         ->get();
 
+        $Mission=Mission::where('statut','TERMINEE')->orderBy('id','desc')->get();
 
 
 
 
         return view('chargé_structure.Dashboard',compact(
-            'benevoles','structures','missions','missionsrefusee','missionsaccepte','missionsattente','missionsrecent',
+            'benevoles','structures','missions','missionsrefusee','missionsaccepte',
+            'missionsattente','missionsrecent',
+            'Mission'
     ));
 
     }
@@ -249,6 +252,26 @@ class ChargeStructurController extends Controller
 
 
         $mission = Mission::find($id);
+
+
+
+        if($mission->statut=="TERMINEE"){
+
+
+            $nombrepostulant = $mission->users()->count();
+            $acceptedUserCount = $mission->users()->wherePivot('statut', 'ACCEPTEE')->count();
+            $refuseUserCount = $mission->users()->wherePivot('statut', 'REFUSEE')->count();
+
+
+            $totalUsersPresent = Pointage::where('mission_id', $mission->id)
+    ->select('users_id', DB::raw('count(*) as total'))
+    ->groupBy('users_id')
+    ->havingRaw('count(*) > 0')
+    ->count();
+            return view('chargé_structure.detail_mission',compact('mission','nombrepostulant','acceptedUserCount','refuseUserCount','totalUsersPresent'));
+
+        }
+
 
         return view('chargé_structure.detail_mission',compact('mission'));
 

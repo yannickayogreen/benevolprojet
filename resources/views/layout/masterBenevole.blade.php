@@ -171,12 +171,22 @@
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
 @livewireStyles
+@livewireScripts
+<script src="{{ mix('js/app.js') }}" ></script>
 <script>
+
     setTimeout(function() {
         $('#success-alert').fadeOut('slow');
     }, 5000); // 5 seconds
 </script>
 
+<script>
+    Echo.channel('notifications')
+        .listen('.mission.propose', (e) => {
+            console.log('ss received:', e);
+           // Livewire.emit('mission.propose', event.message, event.icon, event.color, event.link);
+        });
+</script>
 </body>
 
 </html>

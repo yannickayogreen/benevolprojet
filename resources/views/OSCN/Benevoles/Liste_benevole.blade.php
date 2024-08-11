@@ -11,6 +11,14 @@
                     <div class="card-body">
                         <h5 class="card-title">Liste des benevoles</h5>
 
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/export_benevole" type="text" name="generer_nbre" class="btn btn-success btn-sm">Télécharger la liste de bénévoles</a>
+
+
+            </div>
+
+        <br/>
+
                         <div class="table-responsive">
                         <!-- Table h stripped rows -->
                         <table class="table datatable">

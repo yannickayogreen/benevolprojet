@@ -89,6 +89,11 @@ Route::get('/editer_mission_vip/{id}', [AdminController::class,'editer_mission_v
 Route::post('/update_mission_vip/{id}', [AdminController::class,'update_mission_vip'])->name('update_mission_vip');
 Route::get('/voir_doc/{id}', [AdminController::class,'voir_doc'])->name('voir_doc');
 
+Route::get('/export_benevole', [AdminController::class,'export'])->name('export_benevole');
+
+
+
+
 
 
 

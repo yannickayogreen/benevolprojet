@@ -48,17 +48,17 @@
             <div class="step" id="step1">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="nom" class="form-label"><strong> Nom</strong> </label>
+                        <label for="nom" class="form-label"><strong> Nom(s)</strong><span> *</span> </label>
                         <input type="text" wire:model="nom" class="form-control" id="nom"
-                            placeholder="Entrer votre nom">
+                            placeholder="Saisissez votre nom">
                         @error('nom')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="prenoms" class="form-label"><strong>Prénom </strong> </label>
+                        <label for="prenoms" class="form-label"><strong>Prénom(s)</strong>  </strong><span> *</span></label>
                         <input type="text" wire:model="prenoms" class="form-control" id="prenoms"
-                            placeholder="Entrer votre prénom">
+                            placeholder="Saisissez votre prénom">
                         @error('prenoms')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -67,10 +67,10 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="age" class="form-label"><strong> Votre age</strong> </label>
+                        <label for="age" class="form-label"><strong> Votre age</strong> </strong><span> *</span> </label>
                         <select type="text" wire:model="age" class="form-control"
                         id="inputAddress" required>
-                        <option value="">Choisir un age </option>
+                        <option value="">Choisissez un age </option>
                         @for($i=14 ;$i<80 ;$i++)
                             <option value="{{ $i }}">{{ $i }} ans</option>
                         @endfor
@@ -80,18 +80,18 @@
                         <div x-show="age == 14" id="parentFields">
                             <br />
                             <div class="form-group">
-                                <label for="parentName">Nom et prenom du garant </label>
-                                <input type="text" wire:model="parentName" id="parentName" class="form-control" placeholder="Entrez nom et prénom du garant" />
+                                <label for="parentName">Nom et prenom du garant </strong><span> *</span> </label>
+                                <input type="text" wire:model="parentName" id="parentName" class="form-control" placeholder="Saisissez nom et prénom du garant" />
                             </div>
                             <br />
                             <div class="form-group">
-                                <label for="parentSurname">Numéro de CNI du garant </label>
-                                <input type="text" wire:model="cniparent" id="cniparent" class="form-control" placeholder="Entrez numéro de CNI du garant" />
+                                <label for="parentSurname">Numéro de CNI du garant  </strong><span> *</span></label>
+                                <input type="text" wire:model="cniparent" id="cniparent" class="form-control" placeholder="Saisissez numéro de CNI du garant" />
                             </div>
                             <br />
                             <div class="form-group">
-                                <label for="parentSurname">Téléphone du garant </label>
-                                <input type="text" wire:model="télephoneparent" id="cniparent" class="form-control" placeholder="Entrez téléphone du garant  " />
+                                <label for="parentSurname">Téléphone du garant </strong><span> *</span></label>
+                                <input type="text" wire:model="télephoneparent" id="cniparent" class="form-control" placeholder="Saisissez téléphone du garant  " />
                             </div>
 
                         </div>
@@ -100,9 +100,9 @@
 
 
                     <div class="col-md-6">
-                        <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong></label>
+                        <label for="lieu_naissance" class="form-label"> <strong>Lieu de naissance </strong><span> *</span> </strong></label>
                         <input type="text" wire:model="lieu_naissance" class="form-control" id="lieu_naissance"
-                            placeholder="Entrer votre lieu de naissance">
+                            placeholder="Saisissez votre lieu de naissance">
                         @error('lieu_naissance')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -111,9 +111,9 @@
                 <br>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="contact" class="form-label"><strong>Contact </strong></label>
+                        <label for="contact" class="form-label"><strong>Contact </strong> </strong><span> *</span> </label>
                         <input type="text" wire:model="contact" class="form-control" id="contact"
-                            placeholder="Entrer votre contact">
+                            placeholder="Saisissez votre contact">
                         @error('contact')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -121,7 +121,7 @@
 
                     <br>
                     <div class="col-md-4">
-                        <label for="sexe" class="form-label"> <strong>Sexe </strong></label>
+                        <label for="sexe" class="form-label"> <strong>Sexe </strong> </strong><span> *</span></label>
                         <div class="row">
                             <div class="col">
                                 <input class="form-check-input" wire:model="sexe" type="radio" id="gridRadios1"
@@ -156,23 +156,23 @@
             <div class="step" id="step2">
 
                 <div class="col-12">
-                    <label for="password" class="form-label"> <strong>Email </strong> </label>
+                    <label for="password" class="form-label"> <strong>Email </strong> </strong><span> *</span> </label>
                     <input type="email" wire:model="email" class="form-control" id="password"
-                        placeholder="Entrer votre email" required>
+                        placeholder="Saisissez votre email" required>
                     @error('email')
                         <span class="error">{{ $message }}</span>
                     @enderror
                 </div>
                 <br>
                 <div class="col-12">
-                    <h5 for="password" class="text-center"><strong>Lieu de residence</strong> </h5>
+                    <h5 for="password" class="text-center"><strong>Lieu de residence</strong>  </strong><span> *</span></h5>
                     <div class="row  mt-3">
                         <div class="col-md-6">
-                            <label for="inputAddress" class="form-label"><strong>Région </strong></label>
+                            <label for="inputAddress" class="form-label"><strong>Région </strong> </strong><span> *</span></label>
                             <select type="text" wire:model="region"
                                 wire:change="updatelisteVille($event.target.value)" class="form-control"
                                 id="inputAddress" required>
-                                <option value="">Choisir une région </option>
+                                <option value="">Choisissez une région </option>
 
                                 @foreach ($regions as $region)
                                     <option value="{{ $region->id }}">{{ $region->labelle }}</option>
@@ -184,9 +184,9 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for="inputAddress" class="form-label"> <strong> Ville</strong></label>
+                            <label for="inputAddress" class="form-label"> <strong> Ville</strong> </strong><span> *</span></label>
                             <select type="text" wire:model="ville" class="form-control" >
-                                <option value="">Choisir une ville </option>
+                                <option value="">Choisissez une ville </option>
 
                                 @foreach ($cities as $city)
                                     <option value="{{$city->labelle}}">{{ $city->labelle}}</option>
@@ -201,15 +201,15 @@
 
                 <div class="row  mt-3">
                     <div class="col-md-6">
-                        <label for="password" class="form-label"><strong>Mot de passe </strong></label>
+                        <label for="password" class="form-label"><strong>Mot de passe </strong> </strong><span> *</span> </label>
                         <input type="password" wire:model="password" class="form-control" id="password"
-                            placeholder="Entrer votre mot de passe">
+                            placeholder="Saisissez votre mot de passe">
                         @error('password')
                             <span class="error">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="password_confirmation" class="form-label"><strong>Confirmer mot de passe</strong>
+                        <label for="password_confirmation" class="form-label"><strong>Confirmer mot de passe</strong> </strong><span> *</span>
                         </label>
                         <input type="password" wire:model="password_confirmation" class="form-control"
                             id="password_confirmation" placeholder="Confirmer votre mot de passe">
@@ -220,7 +220,7 @@
                 </div>
                 <div class="row  mt-3">
                     <div class="col-md-6">
-                        <label for="email" class="form-label"><strong>Avez-vous la nationalité ivoirienne  ? </strong></label>
+                        <label for="email" class="form-label"><strong>Avez-vous la nationalité ivoirienne  ? </strong> </strong><span> *</span></label>
 
                         <div class="row">
                             <div class="col">
@@ -279,7 +279,7 @@
 
                 <div class="row">
                     <div class="col-12">
-                        <label for="inputNanme4" class="form-label"><strong>Compétences </strong> </label>
+                        <label for="inputNanme4" class="form-label"><strong>Compétences </strong> </strong><span> *</span> </label>
                         @foreach ($categories as $categorie)
                         <div class="row mb-3">
                             <div class="col-sm-10 offset-sm-1">
@@ -322,9 +322,9 @@
             <div class="step" id="step2">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="inputAddress" class="form-label"><strong>Pièce </strong></label>
+                        <label for="inputAddress" class="form-label"><strong>Pièce d'identité </strong></label>
                         <select type="text" wire:model="piece" class="form-control" id="inputAddress">
-                            <option value="">Choisir une pièce </option>
+                            <option value="">Choisissez une pièce </option>
                             <option value="CNI"> CNI </option>
                             <option value="Attestation d’identité">Attestation d’identité </option>
                             <option value="Extrait de Naissance">Extrait de Naissance </option>
@@ -339,7 +339,7 @@
                     <div class="col-md-6">
                         <label for="inputAddress" class="form-label"><strong>Numero de pièce </strong> </label>
                         <input type="text" wire:model="num_piece" class="form-control" id="inputAddress"
-                            placeholder="Entrez le numéro votre piece">
+                            placeholder="Saisissez le numéro votre piece">
                             @error('num_piece')
                             <span class="error">{{ $message }}</span>
                         @enderror
@@ -388,13 +388,13 @@
                             <tbody>
 
                                 <tr>
-                                    <td><strong>Nom :</strong></td>
+                                    <td><strong>Nom(s) :</strong></td>
                                     <td>
                                         {{ $nom }}
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Prénom :</strong></td>
+                                    <td><strong>Prénom(s) :</strong></td>
                                     <td>
                                         {{ $prenoms }}
                                     </td>
